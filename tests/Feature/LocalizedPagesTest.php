@@ -30,11 +30,11 @@ it('localizes reading times and publication dates on blog pages', function (stri
     ]);
 
     $this->withSession(['locale' => $locale]);
-    $index = $this->get('/blog')->assertSuccessful()
+    $index = $this->get(\App\Support\LocalizedUrl::to('/blog', $locale))->assertSuccessful()
         ->assertSee($oneMinute)
         ->assertSee($twoMinutes)
         ->assertSee($shortMonth);
-    $article = $this->get('/blog/'.$featured->slug)->assertSuccessful()
+    $article = $this->get(\App\Support\LocalizedUrl::to('/blog/'.$featured->slug, $locale))->assertSuccessful()
         ->assertSee($fiveMinutes)
         ->assertSee($fullDate)
         ->assertSee($shortMonth);
@@ -66,21 +66,21 @@ it('renders public database backed pages in every supported language', function 
     ]);
 
     $this->withSession(['locale' => $locale]);
-    $this->get('/')
+    $this->get(\App\Support\LocalizedUrl::to('/', $locale))
         ->assertSuccessful()
         ->assertSee(__('Browse tools by category', [], $locale))
         ->assertSee(__('PDF Tools', [], $locale));
 
-    $this->get('/tools?category=pdf&q=PDF')
+    $this->get(\App\Support\LocalizedUrl::to('/tools?category=pdf&q=PDF', $locale))
         ->assertSuccessful()
         ->assertSee(__('PDF Tools', [], $locale))
         ->assertSee('Original authored tool description')
-        ->assertSee('value="/tools?category=pdf&amp;q=PDF"', false);
+        ->assertSee('href="'.e(\App\Support\LocalizedUrl::to('/tools?category=pdf&q=PDF', $locale)).'"', false);
 
-    $this->get('/blog')->assertSuccessful()->assertSee(__('The Filenewer Blog', [], $locale));
-    $this->get('/pages')->assertSuccessful()->assertSee(__('Pages', [], $locale));
-    $this->get('/contact')->assertSuccessful()->assertSee(__('Contact Us', [], $locale));
-    $this->get('/forgot-password')->assertSuccessful()->assertSee(__('Forgot your password?', [], $locale));
+    $this->get(\App\Support\LocalizedUrl::to('/blog', $locale))->assertSuccessful()->assertSee(__('The Filenewer Blog', [], $locale));
+    $this->get(\App\Support\LocalizedUrl::to('/pages', $locale))->assertSuccessful()->assertSee(__('Pages', [], $locale));
+    $this->get(\App\Support\LocalizedUrl::to('/contact', $locale))->assertSuccessful()->assertSee(__('Contact Us', [], $locale));
+    $this->get(\App\Support\LocalizedUrl::to('/forgot-password', $locale))->assertSuccessful()->assertSee(__('Forgot your password?', [], $locale));
 })->with(['en', 'ar', 'fr', 'es', 'hi', 'zh_CN']);
 
 it('publishes matching JSON translation catalogs and framework messages', function (string $locale) {
@@ -118,18 +118,18 @@ it('translates tool cards FAQs metadata and JavaScript feedback', function (stri
     ]);
 
     $this->withSession(['locale' => $locale]);
-    $home = $this->get('/')->assertSuccessful();
+    $home = $this->get(\App\Support\LocalizedUrl::to('/', $locale))->assertSuccessful();
     $home->assertSee('<title>'.e(__('Filenewer – Free Online File Converter, PDF & Image Tools', [], $locale)).'</title>', false)
         ->assertSee(__('Is Filenewer free to use?', [], $locale))
         ->assertSee(__('Yes. All Filenewer tools are free to use, and you do not need to create an account to convert, compress, merge or split your files.', [], $locale))
         ->assertSee(__('Convert PDF to DOCX.', [], $locale));
 
-    $directory = $this->get('/tools?category=pdf-tools')->assertSuccessful();
+    $directory = $this->get(\App\Support\LocalizedUrl::to('/tools?category=pdf-tools', $locale))->assertSuccessful();
     $directory->assertSee(__('Convert, edit, compress and manage PDF files.', [], $locale))
         ->assertSee('data-name="'.e(Str::lower(__('PDF to Word', [], $locale).' PDF to Word')).'"', false)
         ->assertSee('/tools/pdf-to-word', false);
 
-    $converter = $this->get('/tools/'.$tool->slug)->assertSuccessful();
+    $converter = $this->get(\App\Support\LocalizedUrl::to('/tools/'.$tool->slug, $locale))->assertSuccessful();
     $converter->assertSee(__($tool->title, [], $locale))
         ->assertSee(__('Drop your PDF here', [], $locale))
         ->assertSee(__('Convert to Word', [], $locale))

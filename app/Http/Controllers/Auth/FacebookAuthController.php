@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
-use Laravel\Socialite\Facades\Socialite;
 use Illuminate\Support\Str;
+use Laravel\Socialite\Facades\Socialite;
 
 class FacebookAuthController extends Controller
 {
@@ -23,23 +23,23 @@ class FacebookAuthController extends Controller
             $facebookUser = Socialite::driver('facebook')->stateless()->user();
 
             $email = $facebookUser->email
-                ?? $facebookUser->id . '@facebook-user.local';
+                ?? $facebookUser->id.'@facebook-user.local';
 
             $user = User::where('provider_id', $facebookUser->id)
                 ->orWhere('email', $email)
                 ->first();
 
-            if (!$user) {
+            if (! $user) {
                 $user = User::create([
-                    'name'        => $facebookUser->name ?? 'Facebook User',
-                    'email'       => $email,
+                    'name' => $facebookUser->name ?? 'Facebook User',
+                    'email' => $email,
                     'provider_id' => $facebookUser->id,
-                    'provider'    => 'facebook',
-                    'avatar'      => $facebookUser->avatar,
-                    'password'    => bcrypt(Str::random(24)),
-                    'role_name'   => 'User',
-                    'status'      => 'Active',
-                    'join_date'   => now(),
+                    'provider' => 'facebook',
+                    'avatar' => $facebookUser->avatar,
+                    'password' => bcrypt(Str::random(24)),
+                    'role_name' => 'User',
+                    'status' => 'Active',
+                    'join_date' => now(),
                 ]);
             }
 
@@ -49,14 +49,14 @@ class FacebookAuthController extends Controller
 
             Auth::login($user);
 
-            return redirect()->route('home');
+            return redirect()->to(\App\Support\LocalizedUrl::to('/'));
         } catch (\Exception $e) {
 
             \Log::error('Facebook OAuth Error', [
                 'message' => $e->getMessage(),
             ]);
 
-            return redirect()->route('login')
+            return redirect()->to(\App\Support\LocalizedUrl::to('/login'))
                 ->withErrors('Facebook authentication failed.');
         }
     }

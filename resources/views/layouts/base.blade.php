@@ -2,10 +2,10 @@
 $baseUrl = rtrim(config('app.url'), '/');
 $language = config('app.supported_locales.'.app()->getLocale(), config('app.supported_locales.en'));
 
-// Canonical: fixed host from APP_URL, no query string, no trailing slash (except "/")
-$path = request()->getPathInfo();
-$path = $path === '/' ? '/' : rtrim($path, '/');
-$canonical = $canonicalUrl ?? ($baseUrl . $path);
+$seoLocales = \App\Support\LanguageSeo::locales($seoRecord ?? null);
+$isIndexable = \App\Support\LanguageSeo::indexable(request(), $seoRecord ?? null);
+$canonicalLocale = in_array(app()->getLocale(), $seoLocales, true) ? app()->getLocale() : 'en';
+$canonical = $canonicalUrl ?? \App\Support\LocalizedUrl::canonical(request(), $canonicalLocale);
 
 // Title: make sure the brand always appears
 $pageTitle = __(Str::squish($title ?? 'Filenewer – Online File Tools & Converters'));
@@ -20,7 +20,7 @@ $pageDescription = Str::limit(__(Str::squish(strip_tags($rawDescription))), 160,
 true);
 
 // Per-page overrides (pass via @extends('layouts.app', [...]) or from the controller)
-$robots = $robots ?? 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
+$robots = $robots ?? ($isIndexable ? 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' : 'noindex, follow');
 $ogImage = $ogImage ?? ($baseUrl . '/filenewer-thumbnail.png');
 $adsEnabled = $adsEnabled ?? true;
 
@@ -31,7 +31,8 @@ $sameAs = [
 ];
 
 $homeSchema = null;
-if (request()->is('/')) {
+$contentSchema = $isIndexable ? \App\Support\LanguageSeo::schema($seoRecord ?? null, $pageTitle, $pageDescription, $canonical) : null;
+if (\App\Support\LocalizedUrl::is(request(), '/')) {
 $organization = [
 '@type' => 'Organization',
 '@id' => $baseUrl . '/#organization',
@@ -51,8 +52,8 @@ $homeSchema = [
 '@graph' => [
 [
 '@type' => 'WebSite',
-'@id' => $baseUrl . '/#website',
-'url' => $baseUrl . '/',
+'@id' => $canonical . '#website',
+'url' => $canonical,
 'name' => 'Filenewer',
 'alternateName' => ['Filenewer.com'],
 'description' => $pageDescription,
@@ -76,6 +77,12 @@ $organization,
     <meta name="keywords" content="{{ $tags }}" />
     @endif
     <link rel="canonical" href="{{ $canonical }}" />
+    @if ($isIndexable)
+    @foreach ($seoLocales as $seoLocale)
+    <link rel="alternate" hreflang="{{ config('app.supported_locales.'.$seoLocale.'.language') }}" href="{{ \App\Support\LocalizedUrl::canonical(request(), $seoLocale) }}" />
+    @endforeach
+    <link rel="alternate" hreflang="x-default" href="{{ \App\Support\LocalizedUrl::canonical(request(), 'en') }}" />
+    @endif
     <meta name="robots" content="{{ $robots }}" />
     <meta property="og:title" content="{{ $pageTitle }}" />
     <meta property="og:description" content="{{ $pageDescription }}" />
@@ -83,11 +90,21 @@ $organization,
     <meta property="og:url" content="{{ $canonical }}" />
     <meta property="og:site_name" content="Filenewer" />
     <meta property="og:locale" content="{{ $language['regional'] }}" />
+    @if ($isIndexable)
+    @foreach ($seoLocales as $seoLocale)
+    @if ($seoLocale !== app()->getLocale())
+    <meta property="og:locale:alternate" content="{{ config('app.supported_locales.'.$seoLocale.'.regional') }}" />
+    @endif
+    @endforeach
+    @endif
     <meta property="og:image" content="{{ $ogImage }}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{{ $pageTitle }}" />
     <meta name="twitter:description" content="{{ $pageDescription }}" />
     <meta name="twitter:image" content="{{ $ogImage }}" />
+    @if ($contentSchema)
+    <script type="application/ld+json">{!! json_encode($contentSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}</script>
+    @endif
     @if ($homeSchema)
     <script type="application/ld+json">
         {!! json_encode($homeSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) !!}

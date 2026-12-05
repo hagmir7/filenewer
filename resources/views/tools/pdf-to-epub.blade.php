@@ -15,7 +15,7 @@
                 <div class="step-item {{ $n === '1' ? 'active' : '' }} flex items-center gap-2" id="step-{{ $n }}">
                     <div
                         class="step-dot w-6 h-6 rounded-full border-2 border-fn-text/20 bg-fn-surface flex items-center justify-center transition-all duration-300">
-                        <span class="text-sm font-bold">{{ __(Str::squish((string) $n)) }}</span>
+                        <span class="text-sm font-bold">{{ $n }}</span>
                     </div>
                     <span class="step-label text-sm font-semibold text-fn-text3 transition-colors">{{ __(Str::squish($label)) }}</span>
                 </div>
@@ -183,7 +183,7 @@
                                             data-dpi="{{ $dpi }}" data-label="{{ $dpi }} DPI · {{ $qlabel }}">
                                             <input type="radio" name="image_dpi" value="{{ $val }}" {{ $val==='150'
                                                 ? 'checked' : '' }} class="sr-only" />
-                                            <span class="text-xs font-bold">{{ __(Str::squish((string) $dpi)) }}</span>
+                                            <span class="text-xs font-bold">{{ $dpi }}</span>
                                             <span class="text-xs text-fn-text3 leading-none">{{ __(Str::squish((string) $qlabel)) }}</span>
                                         </label>
                                         @endforeach
@@ -415,7 +415,7 @@
             ['300', 'Best', 'Very Large', 'Print quality', 'bg-fn-amber/6 border-fn-amber/20', 'text-fn-amber'],
             ] as [$dpi, $quality, $size, $use, $bg, $color])
             <div class="flex flex-col items-center text-center p-3 border rounded-xl {{ $bg }}">
-                <span class="text-lg font-black {{ $color }}">{{ __(Str::squish((string) $dpi)) }}</span>
+                <span class="text-lg font-black {{ $color }}">{{ $dpi }}</span>
                 <span class="text-xs font-bold text-fn-text2 mt-0.5">{{ __('DPI') }}</span>
                 <span class="text-xs font-semibold {{ $color }} mt-1.5">{{ __(Str::squish((string) $quality)) }}</span>
                 <span class="text-xs text-fn-text3 mt-0.5">{{ __(Str::squish((string) $size)) }}</span>

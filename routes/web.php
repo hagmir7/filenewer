@@ -26,22 +26,7 @@ Route::get('/auth/github', [GithubAuthController::class, 'redirect'])->name('git
 
 Route::get('/auth/github/callback', [GithubAuthController::class, 'callback']);
 
-Route::get('/', [ToolController::class, 'index'])->name('home');
-
-Route::get('/home', function () {
-    return view('welcome');
-})->name('home');
-
 Route::get('/sitemap.xml', [SitemapController::class, 'index']);
-
-Route::get('login', [AuthController::class, 'login'])->name('login');
-Route::get('signup', [AuthController::class, 'signup'])->name('signup');
-
-Route::get('forgot-password', [AuthController::class, 'forgotPassword'])->name('forgot-password');
-
-Route::post('/signup', [AuthController::class, 'store'])->name('signup.store');
-Route::post('login', [AuthController::class, 'loginStore'])->name('login.store');
-Route::get('logout', [AuthController::class, 'logout'])->name('logout');
 
 // Route::get('/', [ExcelToPdfController::class, 'index'])->name('excel.index');
 Route::post('/convert', [ExcelToPdfController::class, 'convert'])->name('excel.convert');
@@ -52,19 +37,29 @@ Route::prefix('pdf-to-word')->name('tools.pdf-to-word.')->group(function () {
     Route::get('/download/{id}', [PdfToWordController::class, 'download'])->name('download');
 });
 
-Route::controller(ToolController::class)->prefix('tools')->group(function () {
-    Route::get('', 'index');
-    Route::get('{slug}', 'show');
-});
+$publicRoutes = function (): void {
+    Route::get('/', [ToolController::class, 'index'])->name('home');
+    Route::view('/home', 'welcome')->name('legacy.home');
+    Route::get('/login', [AuthController::class, 'login'])->name('login');
+    Route::get('/signup', [AuthController::class, 'signup'])->name('signup');
+    Route::get('/forgot-password', [AuthController::class, 'forgotPassword'])->name('forgot-password');
+    Route::post('/signup', [AuthController::class, 'store'])->name('signup.store');
+    Route::post('/login', [AuthController::class, 'loginStore'])->name('login.store');
+    Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/tools', [ToolController::class, 'index']);
+    Route::get('/tools/{slug}', [ToolController::class, 'show']);
+    Route::get('/contact', [ContactController::class, 'index'])->name('contact');
+    Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+    Route::get('/blog', [BlogController::class, 'index']);
+    Route::get('/blog/{slug}', [BlogController::class, 'show']);
+    Route::get('/pages', [PageController::class, 'index']);
+    Route::get('/pages/{slug}', [PageController::class, 'show']);
+};
 
-Route::controller(ContactController::class)->prefix('contact')->group(function () {
-    Route::get('', 'index')->name('contact');
-    Route::post('', 'store')->name('contact.store');
-});
+foreach (config('app.supported_locales') as $locale => $language) {
+    Route::prefix($locale === 'en' ? '' : $language['language'])
+        ->name($locale === 'en' ? '' : $locale.'.')
+        ->group($publicRoutes);
+}
 
-Route::get('blog', [BlogController::class, 'index']);
-Route::get('blog/{blog:slug}', [BlogController::class, 'show']);
-
-// Pages
-Route::get('pages', [PageController::class, 'index']);
-Route::get('pages/{slug}', [PageController::class, 'show']);
+Route::get('/en/{path?}', fn () => abort(404))->where('path', '.*');

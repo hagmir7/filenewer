@@ -11,6 +11,16 @@ beforeEach(function () {
     $this->withoutVite();
 });
 
+it('keeps numeric values out of translation catalogs and preserves literal numbers', function (string $locale) {
+    $catalog = json_decode(file_get_contents(lang_path($locale.'.json')), true, flags: JSON_THROW_ON_ERROR);
+    $numericKeys = array_filter(array_keys($catalog), fn (string|int $key): bool => ctype_digit((string) $key));
+    expect($numericKeys)->toBe([]);
+
+    foreach (array_merge(range(0, 31), [50, 72, 100, 128, 150, 200, 256, 512, 1704067200]) as $number) {
+        expect(__((string) $number, [], $locale))->toBe((string) $number);
+    }
+})->with(['en', 'ar', 'fr', 'es', 'hi', 'zh_CN']);
+
 it('has explicit translations for every audited detail message', function (string $locale) {
     $keys = json_decode(file_get_contents(base_path('tests/Fixtures/tool-detail-translation-keys.json')), true, flags: JSON_THROW_ON_ERROR);
     $catalog = json_decode(file_get_contents(lang_path($locale.'.json')), true, flags: JSON_THROW_ON_ERROR);
@@ -35,6 +45,17 @@ function toolInputContract(string $html): array
     $document->loadHTML($html, LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_NONET);
     $xpath = new DOMXPath($document);
     $contract = [];
+
+    foreach ($xpath->query('//main//*[contains(concat(" ", normalize-space(@class), " "), " step-item ")]') as $step) {
+        if (! preg_match('/^step-(\d+)$/', $step->getAttribute('id'), $number)) {
+            continue;
+        }
+
+        $counter = $xpath->query('.//*[contains(concat(" ", normalize-space(@class), " "), " step-dot ")]//span', $step)->item(0);
+        if ($counter !== null) {
+            expect(trim($counter->textContent))->toBe($number[1], 'Incorrect displayed counter on '.$step->getAttribute('id'));
+        }
+    }
 
     foreach ($xpath->query('//main//input | //main//select | //main//option | //main//button | //main//textarea') as $element) {
         if ($element->getAttribute('name') === '_token') {
@@ -73,7 +94,7 @@ it('renders every tool detail language without changing form contracts', functio
         ]));
 
         $english = $this->withSession(['locale' => 'en'])->get('/tools/'.$slug)->assertSuccessful();
-        $translated = $this->withSession(['locale' => $locale])->get('/tools/'.$slug)->assertSuccessful();
+        $translated = $this->withSession(['locale' => $locale])->get(\App\Support\LocalizedUrl::to('/tools/'.$slug, $locale))->assertSuccessful();
 
         expect(toolInputContract($translated->getContent()))
             ->toBe(toolInputContract($english->getContent()), "Changed control IDs or API values on {$slug} in {$locale}");

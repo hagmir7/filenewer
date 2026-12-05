@@ -26,7 +26,7 @@ class ToolController extends Controller
         $description = __('Convert, compress, edit and generate files instantly. 60+ free tools for PDF, images, Word documents, CSV data and more. No sign-up required.');
 
         // If URL contains /tools
-        if ($request->is('tools') || $request->is('tools/*')) {
+        if (\App\Support\LocalizedUrl::is($request, 'tools', 'tools/*')) {
             $title = __('Free Online File Tools - PDF, Image & Document | Filenewer');
             $description = __('Explore 60+ free online file tools to convert, compress, edit, merge, split, generate, and optimize PDFs, images, documents, spreadsheets, videos, and more. Fast, secure, and no registration required.');
         }

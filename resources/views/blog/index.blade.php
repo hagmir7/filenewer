@@ -40,7 +40,7 @@ $featuredReadTime = min(20, max(1, (int) ceil(str_word_count(strip_tags($feature
     <div class="max-w-6xl mx-auto px-6">
         <p class="text-fn-text3 text-sm font-semibold uppercase tracking-widest mb-5">{{ __('Featured Article') }}</p>
 
-        <a href="/blog/{{ $featured->slug }}"
+        <a href="{{ \App\Support\LocalizedUrl::to('/blog/'.($featured->slug)) }}"
             class="blog-card group block bg-fn-surface border border-fn-text/7 rounded-2xl overflow-hidden hover:border-fn-blue/30 hover:-translate-y-1 transition-all duration-300 shadow-lg">
             <div class="grid lg:grid-cols-2">
                 {{-- Image area --}}
@@ -173,7 +173,7 @@ $featuredReadTime = min(20, max(1, (int) ceil(str_word_count(strip_tags($feature
             : null;
             @endphp
 
-            <a href="/blog/{{ $blog->slug }}"
+            <a href="{{ \App\Support\LocalizedUrl::to('/blog/'.($blog->slug)) }}"
                 class="blog-card group flex flex-col bg-fn-surface border border-fn-text/7 rounded-2xl overflow-hidden hover:border-fn-blue/30 hover:-translate-y-1 transition-all duration-300">
 
                 {{-- Card image / header --}}

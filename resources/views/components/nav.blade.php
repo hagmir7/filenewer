@@ -1,19 +1,19 @@
 <nav id="site-nav" class="sticky top-0 z-50 border-b border-white/[0.07] backdrop-blur-xl bg-fn-bg/85">
     <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         <!-- Logo -->
-        <a href="/">
+        <a href="{{ \App\Support\LocalizedUrl::to('/') }}">
             <img src="/filenewer-logo.svg" alt="Filenewer" width="100" height="50" class="h-[40px] w-auto md:h-[57px]">
         </a>
 
         <!-- Desktop Links -->
         <ul class="hidden lg:flex items-center gap-8 list-none">
-            <li><a href="/#features"
+            <li><a href="{{ \App\Support\LocalizedUrl::to('/#features') }}"
                     class="text-fn-text2 text-sm font-medium hover:text-fn-text transition-colors">{{ __('Features') }}</a></li>
-            <li><a href="/tools"
+            <li><a href="{{ \App\Support\LocalizedUrl::to('/tools') }}"
                     class="text-fn-text2 text-sm font-medium hover:text-fn-text transition-colors">{{ __('Tools') }}</a></li>
-            <li><a href="/#security"
+            <li><a href="{{ \App\Support\LocalizedUrl::to('/#security') }}"
                     class="text-fn-text2 text-sm font-medium hover:text-fn-text transition-colors">{{ __('Security') }}</a></li>
-            <li><a href="/blog" class="text-fn-text2 text-sm font-medium hover:text-fn-text transition-colors">{{ __('Blog') }}</a>
+            <li><a href="{{ \App\Support\LocalizedUrl::to('/blog') }}" class="text-fn-text2 text-sm font-medium hover:text-fn-text transition-colors">{{ __('Blog') }}</a>
             </li>
         </ul>
 
@@ -22,7 +22,7 @@
             <x-language-switcher />
             @if (auth()->user())
 
-            <a href="{{ route('logout') }}"
+            <a href="{{ \App\Support\LocalizedUrl::to(route('logout', [], false)) }}"
                 class="inline-flex items-center gap-2 px-2 md:px-4 py-1 md:py-2 text-sm md:text-sm font-semibold text-fn-text2 border border-white/[0.07] rounded-lg hover:text-fn-red hover:border-fn-red/30 hover:bg-fn-red/5 transition-all">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -35,7 +35,7 @@
 
             @else
 
-            <a href="/login"
+            <a href="{{ \App\Support\LocalizedUrl::to('/login') }}"
                 class="hidden sm:inline-flex items-center px-2 md:px-4 py-1.5 md:py-2 text-sm md:text-sm font-semibold text-fn-text2 border border-white/[0.07] rounded-lg hover:text-fn-text hover:bg-fn-surface hover:border-white/[0.15] transition-all">
                 {{ __('Sign In') }}
             </a>
@@ -65,22 +65,22 @@
     <div id="mobile-menu" class="lg:hidden absolute inset-x-0 top-full origin-top border-b border-white/[0.07] bg-fn-bg/95 backdrop-blur-xl shadow-xl shadow-black/30
                transition-all duration-200 ease-out opacity-0 -translate-y-2 scale-95 invisible pointer-events-none">
         <ul class="max-w-6xl mx-auto px-6 py-4 flex flex-col list-none">
-            <li><a href="/#features"
+            <li><a href="{{ \App\Support\LocalizedUrl::to('/#features') }}"
                     class="block py-3 text-fn-text2 text-base font-medium hover:text-fn-text transition-colors">{{ __('Features') }}</a>
             </li>
-            <li><a href="/tools"
+            <li><a href="{{ \App\Support\LocalizedUrl::to('/tools') }}"
                     class="block py-3 text-fn-text2 text-base font-medium hover:text-fn-text transition-colors">{{ __('Tools') }}</a>
             </li>
-            <li><a href="/#security"
+            <li><a href="{{ \App\Support\LocalizedUrl::to('/#security') }}"
                     class="block py-3 text-fn-text2 text-base font-medium hover:text-fn-text transition-colors">{{ __('Security') }}</a>
             </li>
-            <li><a href="/blog"
+            <li><a href="{{ \App\Support\LocalizedUrl::to('/blog') }}"
                     class="block py-3 text-fn-text2 text-base font-medium hover:text-fn-text transition-colors">{{ __('Blog') }}</a>
             </li>
 
             @guest
             <li class="sm:hidden mt-2 pt-4 border-t border-white/[0.07]">
-                <a href="/login"
+                <a href="{{ \App\Support\LocalizedUrl::to('/login') }}"
                     class="block text-center px-4 py-2.5 text-sm font-semibold text-fn-text2 border border-white/[0.07] rounded-lg hover:text-fn-text hover:bg-fn-surface hover:border-white/[0.15] transition-all">
                     {{ __('Sign In') }}
                 </a>

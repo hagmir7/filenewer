@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
-use Laravel\Socialite\Facades\Socialite;
 use Illuminate\Support\Str;
+use Laravel\Socialite\Facades\Socialite;
 
 class GoogleAuthController extends Controller
 {
@@ -21,7 +21,7 @@ class GoogleAuthController extends Controller
             $googleUser = Socialite::driver('google')->stateless()->user();
 
             if (empty($googleUser->email)) {
-                return redirect()->route('login')
+                return redirect()->to(\App\Support\LocalizedUrl::to('/login'))
                     ->withErrors('No email returned from Google account.');
             }
 
@@ -29,23 +29,23 @@ class GoogleAuthController extends Controller
                 ->orWhere('email', $googleUser->email)
                 ->first();
 
-            if (!$user) {
+            if (! $user) {
                 $user = User::create([
-                    'name'      => $googleUser->name,
-                    'email'     => $googleUser->email,
+                    'name' => $googleUser->name,
+                    'email' => $googleUser->email,
                     'provider_id' => $googleUser->id,
-                    'provider'  => 'google',
-                    'avatar'    => $googleUser->avatar,
-                    'password'  => bcrypt(Str::random(24)),
+                    'provider' => 'google',
+                    'avatar' => $googleUser->avatar,
+                    'password' => bcrypt(Str::random(24)),
                     'role_name' => 'User',
-                    'status'    => 'Active',
+                    'status' => 'Active',
                     'join_date' => now(),
                 ]);
             } else {
-                if (!$user->provider_id) {
+                if (! $user->provider_id) {
                     $user->update([
                         'provider_id' => $googleUser->id,
-                        'provider'  => 'google',
+                        'provider' => 'google',
                     ]);
                 }
             }
@@ -56,13 +56,13 @@ class GoogleAuthController extends Controller
 
             Auth::login($user);
 
-            return redirect()->route('home');
+            return redirect()->to(\App\Support\LocalizedUrl::to('/'));
         } catch (\Exception $e) {
             \Log::error('Google OAuth Error', [
                 'message' => $e->getMessage(),
             ]);
 
-            return redirect()->route('login')
+            return redirect()->to(\App\Support\LocalizedUrl::to('/login'))
                 ->withErrors('Authentication failed. Please try again.');
         }
     }

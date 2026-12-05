@@ -11,37 +11,37 @@
 
 
 {{-- ══ CONVERTER CARD ══ --}}
-<section class="pb-16">
-    <div class="max-w-5xl mx-auto px-6">
-        <div class="bg-fn-surface border border-fn-text/8 rounded-2xl overflow-hidden shadow-2xl">
+<section id="merge-pdf-tool" class="pb-10 sm:pb-16">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6">
+        <div class="bg-fn-surface border border-fn-text/8 rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl">
 
             {{-- Step indicator --}}
-            <div class="flex items-center justify-center gap-0 px-8 py-5 border-b border-fn-text/7 bg-fn-surface2">
+            <div class="grid grid-cols-3 items-start gap-2 px-3 py-3 sm:flex sm:items-center sm:justify-center sm:gap-0 sm:px-8 sm:py-5 border-b border-fn-text/7 bg-fn-surface2">
                 @foreach([['1','Upload PDFs'],['2','Merging'],['3','Download']] as [$n, $label])
-                <div class="step-item {{ $n === '1' ? 'active' : '' }} flex items-center gap-2" id="step-{{ $n }}">
+                <div class="step-item {{ $n === '1' ? 'active' : '' }} min-w-0 flex flex-col items-center gap-1.5 sm:flex-row sm:gap-2" id="step-{{ $n }}">
                     <div
-                        class="step-dot w-6 h-6 rounded-full border-2 border-fn-text/20 bg-fn-surface flex items-center justify-center transition-all duration-300">
-                        <span class="text-sm font-bold">{{ __(Str::squish((string) $n)) }}</span>
+                        class="step-dot w-5 h-5 sm:w-6 sm:h-6 shrink-0 rounded-full border-2 border-fn-text/20 bg-fn-surface flex items-center justify-center transition-all duration-300">
+                        <span class="text-xs sm:text-sm font-bold">{{ $n }}</span>
                     </div>
-                    <span class="step-label text-sm font-semibold text-fn-text3 transition-colors">{{ __(Str::squish($label)) }}</span>
+                    <span class="step-label max-w-full text-center text-xs sm:text-sm leading-tight sm:whitespace-nowrap font-semibold text-fn-text3 transition-colors">{{ __(Str::squish($label)) }}</span>
                 </div>
                 @if($n !== '3')
-                <div class="w-10 h-px bg-fn-text/10 mx-2"></div>
+                <div class="hidden sm:block w-10 h-px bg-fn-text/10 mx-2 shrink-0"></div>
                 @endif
                 @endforeach
             </div>
 
-            <div class="p-8 lg:p-10">
+            <div class="p-3 sm:p-6 lg:p-10">
 
                 {{-- ── STATE: Upload ── --}}
                 <div id="state-upload">
 
                     {{-- Drop zone --}}
                     <div id="drop-zone"
-                        class="drop-zone border-2 border-dashed border-fn-text/15 rounded-2xl p-12 text-center cursor-pointer hover:border-fn-blue/40 hover:bg-fn-blue/4 relative">
-                        <div class="flex items-center justify-center mb-5">
+                        class="drop-zone border-2 border-dashed border-fn-text/15 rounded-xl sm:rounded-2xl p-5 sm:p-10 lg:p-12 text-center cursor-pointer hover:border-fn-blue/40 hover:bg-fn-blue/4 relative">
+                        <div class="flex items-center justify-center mb-3 sm:mb-5">
                             <div
-                                class="w-20 h-20 rounded-2xl bg-fn-red/10 border border-fn-red/20 flex items-center justify-center text-4xl">
+                                class="w-14 h-14 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl bg-fn-red/10 border border-fn-red/20 flex items-center justify-center text-3xl sm:text-4xl">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                     stroke-linejoin="round"
@@ -54,10 +54,10 @@
                                 </svg>
                             </div>
                         </div>
-                        <h2 class="text-lg font-bold mb-2">{{ __('Drop PDF files here') }}</h2>
-                        <p class="text-fn-text3 text-sm mb-6">{{ __('Drop 2 or more PDFs — or click to browse from your computer') }}</p>
+                        <h2 class="text-base sm:text-lg font-bold mb-2">{{ __('Drop PDF files here') }}</h2>
+                        <p class="text-fn-text3 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6">{{ __('Drop 2 or more PDFs — or click to browse from your computer') }}</p>
                         <div
-                            class="inline-flex items-center gap-2 px-5 py-2.5 bg-fn-blue hover:bg-fn-blue-l text-white text-sm font-semibold rounded-xl transition-all pointer-events-none">
+                            class="inline-flex w-full sm:w-auto min-h-11 items-center justify-center gap-2 px-3 sm:px-5 py-2.5 bg-fn-blue hover:bg-fn-blue-l text-white text-xs sm:text-sm font-semibold rounded-xl transition-all pointer-events-none">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -66,20 +66,20 @@
                             </svg>
                             {{ __('Choose PDF Files') }}
                         </div>
-                        <p class="text-fn-text3 text-sm mt-5">{{ __('Up to 50 files · 200MB limit') }}</p>
+                        <p class="text-fn-text3 text-xs sm:text-sm mt-3 sm:mt-5">{{ __('Up to 50 files · 200MB limit') }}</p>
                         <input type="file" id="file-input" accept=".pdf,application/pdf" multiple
                             class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
                     </div>
 
                     {{-- Files list --}}
                     <div id="files-list-wrap" class="hidden mt-5">
-                        <div class="flex items-center justify-between mb-3">
-                            <p class="text-sm font-semibold text-fn-text2">
-                                <span id="files-count">0</span> {{ __('file') }}<span id="files-plural">{{ app()->getLocale() === 'en' ? 's' : '' }}</span> {{ __('· drag to reorder') }}
+                        <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between mb-3">
+                            <p class="text-xs sm:text-sm font-semibold text-fn-text2 leading-relaxed">
+                                <span id="files-count">0</span> {{ __('file') }}<span id="files-plural">{{ app()->getLocale() === 'en' ? 's' : '' }}</span> <span class="hidden sm:inline">{{ __('· drag to reorder') }}</span>
                             </p>
-                            <div class="flex gap-2">
+                            <div class="flex gap-2 sm:shrink-0">
                                 <button type="button" id="btn-add-more"
-                                    class="flex items-center gap-1.5 px-3 py-1.5 bg-fn-surface border border-fn-text/10 text-fn-text3 hover:text-fn-text text-xs font-semibold rounded-lg transition-all">
+                                    class="flex flex-1 sm:flex-none min-h-11 sm:min-h-8 items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 bg-fn-surface border border-fn-text/10 text-fn-text3 hover:text-fn-text text-xs font-semibold rounded-lg transition-all">
                                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                         stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                         <line x1="12" y1="5" x2="12" y2="19" />
@@ -88,7 +88,7 @@
                                     {{ __('Add more') }}
                                 </button>
                                 <button type="button" id="btn-clear-all"
-                                    class="flex items-center gap-1.5 px-3 py-1.5 bg-fn-surface border border-fn-text/10 text-fn-text3 hover:text-fn-red text-xs font-semibold rounded-lg transition-all">
+                                    class="flex flex-1 sm:flex-none min-h-11 sm:min-h-8 items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 bg-fn-surface border border-fn-text/10 text-fn-text3 hover:text-fn-red text-xs font-semibold rounded-lg transition-all">
                                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                         stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                         <polyline points="3 6 5 6 21 6" />
@@ -111,7 +111,7 @@
                             ['opt-page-numbers','Add page numbers', 'Adds numbering at page bottom', false],
                             ] as [$tid, $tlabel, $tdesc, $tdefault])
                             <label class="flex items-start gap-2.5 cursor-pointer select-none">
-                                <div class="toggle-wrap relative w-8 h-4 mt-0.5">
+                                <div class="toggle-wrap relative w-8 h-4 mt-0.5 shrink-0">
                                     <input type="checkbox" id="{{ $tid }}" {{ $tdefault ? 'checked' : '' }}
                                         class="sr-only peer" />
                                     <div
@@ -121,7 +121,7 @@
                                         class="toggle-thumb absolute top-0.5 left-0.5 w-3 h-3 rounded-full bg-white shadow transition-transform peer-checked:translate-x-4">
                                     </div>
                                 </div>
-                                <div class="flex-1">
+                                <div class="flex-1 min-w-0">
                                     <p class="text-xs font-semibold text-fn-text2">{{ __(Str::squish((string) $tlabel)) }}</p>
                                     <p class="text-xs text-fn-text3 leading-tight mt-0.5">{{ __(Str::squish((string) $tdesc)) }}</p>
                                 </div>
@@ -134,21 +134,21 @@
                             <div>
                                 <label for="opt-filename" class="text-xs font-semibold text-fn-text2 block mb-1.5">
                                     {{ __('Output Filename') }}
-                                    <span class="font-normal text-fn-text3 ml-1">{{ __('(optional)') }}</span>
+                                    <span class="font-normal text-fn-text3 ms-1">{{ __('(optional)') }}</span>
                                 </label>
                                 <input type="text" id="opt-filename" placeholder="merged.pdf"
-                                    class="w-full bg-fn-surface border border-fn-text/10 text-fn-text text-sm rounded-lg px-3 py-2 font-sans focus:outline-none focus:border-fn-blue/40 placeholder:text-fn-text3/60" />
+                                    class="w-full min-h-11 bg-fn-surface border border-fn-text/10 text-fn-text text-sm rounded-lg px-3 py-2 font-sans focus:outline-none focus:border-fn-blue/40 placeholder:text-fn-text3/60" />
                             </div>
                             <div>
                                 <label for="opt-password" class="text-xs font-semibold text-fn-text2 block mb-1.5">
                                     {{ __('Password Protection') }}
-                                    <span class="font-normal text-fn-text3 ml-1">{{ __('(optional)') }}</span>
+                                    <span class="font-normal text-fn-text3 ms-1">{{ __('(optional)') }}</span>
                                 </label>
                                 <div class="relative">
                                     <input type="password" id="opt-password" placeholder="{{ __('Leave blank for no password') }}"
-                                        class="w-full bg-fn-surface border border-fn-text/10 text-fn-text text-sm rounded-lg px-3 py-2 pr-10 font-sans focus:outline-none focus:border-fn-blue/40 placeholder:text-fn-text3/60" />
+                                        class="w-full bg-fn-surface border border-fn-text/10 text-fn-text text-sm rounded-lg px-3 py-2 pe-12 min-h-11 font-sans focus:outline-none focus:border-fn-blue/40 placeholder:text-fn-text3/60" />
                                     <button type="button" id="toggle-password"
-                                        class="absolute right-2.5 top-1/2 -translate-y-1/2 text-fn-text3 hover:text-fn-text transition-colors">
+                                        class="absolute end-0 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center text-fn-text3 hover:text-fn-text transition-colors">
                                         <svg id="eye-show" width="15" height="15" viewBox="0 0 24 24" fill="none"
                                             stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                             stroke-linejoin="round">
@@ -183,7 +183,7 @@
 
                     {{-- Convert button --}}
                     <button id="convert-btn" type="button" disabled
-                        class="mt-6 w-full py-3.5 bg-fn-blue text-white font-bold text-base rounded-xl transition-all disabled:opacity-40 disabled:cursor-not-allowed hover:enabled:bg-fn-blue-l hover:enabled:-translate-y-0.5 flex items-center justify-center gap-2">
+                        class="mt-5 sm:mt-6 w-full min-h-11 px-3 py-3 sm:py-3.5 bg-fn-blue text-white font-bold text-sm sm:text-base rounded-xl transition-all disabled:opacity-40 disabled:cursor-not-allowed hover:enabled:bg-fn-blue-l hover:enabled:-translate-y-0.5 flex items-center justify-center gap-2">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M8 6l4-4 4 4" />
@@ -196,8 +196,8 @@
                 </div>
 
                 {{-- ── STATE: Converting ── --}}
-                <div id="state-converting" class="hidden text-center py-6">
-                    <div class="flex items-center justify-center gap-5 mb-8">
+                <div id="state-converting" class="hidden text-center py-4 sm:py-6">
+                    <div class="flex items-center justify-center gap-3 sm:gap-5 mb-5 sm:mb-8">
                         <div
                             class="w-16 h-16 rounded-2xl bg-fn-red/10 border border-fn-red/20 flex items-center justify-center text-3xl">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -236,20 +236,20 @@
                             </svg></div>
                     </div>
 
-                    <h2 class="text-xl font-bold mb-2">{{ __('Merging your PDFs…') }}</h2>
-                    <p class="text-fn-text3 text-sm mb-8">{{ __('Please wait, this usually takes just a few seconds') }}</p>
+                    <h2 class="text-lg sm:text-xl font-bold mb-2">{{ __('Merging your PDFs…') }}</h2>
+                    <p class="text-fn-text3 text-xs sm:text-sm mb-5 sm:mb-8">{{ __('Please wait, this usually takes just a few seconds') }}</p>
 
                     <div class="max-w-md mx-auto mb-3">
                         <div class="h-2 bg-fn-surface2 rounded-full overflow-hidden border border-fn-text/8">
                             <div class="progress-fill" id="progress-fill" style="width:0%"></div>
                         </div>
                     </div>
-                    <div class="flex items-center justify-between max-w-md mx-auto text-sm text-fn-text3 mb-8">
-                        <span id="progress-label">{{ __('Starting…') }}</span>
-                        <span id="progress-pct" class="font-mono font-semibold text-fn-text2">0%</span>
+                    <div class="flex items-start justify-between gap-3 max-w-md mx-auto text-xs sm:text-sm text-fn-text3 mb-5 sm:mb-8">
+                        <span id="progress-label" class="min-w-0 text-start break-words">{{ __('Starting…') }}</span>
+                        <span id="progress-pct" class="shrink-0 font-mono font-semibold text-fn-text2">0%</span>
                     </div>
 
-                    <div class="max-w-xs mx-auto flex flex-col gap-3 text-left">
+                    <div class="max-w-xs mx-auto flex flex-col gap-3 text-start">
                         @foreach([
                         ['proc-1','Uploading PDF files'],
                         ['proc-2','Reading pages & metadata'],
@@ -270,14 +270,14 @@
                                         stroke-dasharray="60" stroke-dashoffset="20" stroke-linecap="round" />
                                 </svg>
                             </div>
-                            <span class="text-sm text-fn-text3">{{ __(Str::squish($plabel)) }}</span>
+                            <span class="text-xs sm:text-sm text-fn-text3">{{ __(Str::squish($plabel)) }}</span>
                         </div>
                         @endforeach
                     </div>
                 </div>
 
                 {{-- ── STATE: Download ── --}}
-                <div id="state-download" class="hidden text-center py-6">
+                <div id="state-download" class="hidden text-center py-4 sm:py-6">
                     <div
                         class="w-20 h-20 rounded-2xl bg-fn-green/12 border border-fn-green/25 flex items-center justify-center text-4xl mx-auto mb-5">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
@@ -287,7 +287,7 @@
                             <path d="M3 3m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" />
                             <path d="M9 12l2 2l4 -4" />
                         </svg></div>
-                    <h2 class="text-2xl font-bold mb-2">{{ __('Merge Complete!') }}</h2>
+                    <h2 class="text-xl sm:text-2xl font-bold mb-2">{{ __('Merge Complete!') }}</h2>
                     <p class="text-fn-text2 text-sm mb-6">{{ __('Your merged PDF is ready.') }}</p>
 
                     {{-- Stats grid --}}
@@ -297,15 +297,15 @@
                         ['stat-pages','Total pages'],
                         ['stat-size','File size'],
                         ] as [$sid, $slabel])
-                        <div class="p-3 bg-fn-surface2 border border-fn-text/8 rounded-xl">
-                            <p class="text-xs text-fn-text3 mb-1">{{ __(Str::squish($slabel)) }}</p>
-                            <p class="text-lg font-bold text-fn-text" id="{{ $sid }}">—</p>
+                        <div class="min-w-0 p-2 sm:p-3 bg-fn-surface2 border border-fn-text/8 rounded-xl">
+                            <p class="text-[10px] sm:text-xs text-fn-text3 leading-snug mb-1">{{ __(Str::squish($slabel)) }}</p>
+                            <p class="text-sm sm:text-lg font-bold text-fn-text break-words" id="{{ $sid }}">—</p>
                         </div>
                         @endforeach
                     </div>
 
                     {{-- Bookmarks preview --}}
-                    <div id="bookmarks-preview" class="hidden max-w-2xl mx-auto mb-6 text-left">
+                    <div id="bookmarks-preview" class="hidden w-full max-w-2xl mx-auto mb-6 text-start">
                         <p class="text-sm font-semibold text-fn-text2 mb-2">{{ __('Bookmarks') }}</p>
                         <div class="bg-fn-surface2 border border-fn-text/8 rounded-xl overflow-auto max-h-48">
                             <table id="bookmarks-table" class="w-full text-xs"></table>
@@ -313,7 +313,7 @@
                     </div>
 
                     <div
-                        class="max-w-sm mx-auto p-4 bg-fn-surface2 border border-fn-green/15 rounded-xl flex items-center gap-4 mb-6 text-left">
+                        class="max-w-sm mx-auto p-3 sm:p-4 bg-fn-surface2 border border-fn-green/15 rounded-xl flex items-center gap-3 sm:gap-4 mb-6 text-start">
                         <div
                             class="w-12 h-12 rounded-xl bg-fn-red/12 border border-fn-red/20 flex items-center justify-center text-2xl shrink-0">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -327,13 +327,13 @@
                             </svg></div>
                         <div class="flex-1 min-w-0">
                             <p class="font-semibold text-sm truncate" id="output-name">merged.pdf</p>
-                            <p class="text-fn-text3 text-sm mt-0.5" id="output-size">{{ __('PDF Document') }}</p>
+                            <p class="text-fn-text3 text-xs sm:text-sm mt-0.5 break-words" id="output-size">{{ __('PDF Document') }}</p>
                         </div>
                         <span class="w-2 h-2 rounded-full bg-fn-green animate-pulse shrink-0"></span>
                     </div>
 
                     <a id="download-link" href="#" download="merged.pdf"
-                        class="inline-flex items-center gap-2.5 px-8 py-3.5 text-white font-bold text-base rounded-xl transition-all hover:-translate-y-0.5 mb-4"
+                        class="inline-flex w-full sm:w-auto min-h-11 items-center justify-center gap-2.5 px-4 sm:px-8 py-3 sm:py-3.5 text-white font-bold text-sm sm:text-base rounded-xl transition-all hover:-translate-y-0.5 mb-4"
                         style="background: oklch(67% 0.18 162);">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -346,7 +346,7 @@
 
                     <div class="flex items-center justify-center gap-3 flex-wrap">
                         <button type="button" onclick="resetConverter()"
-                            class="flex items-center gap-2 px-4 py-2 bg-fn-surface border border-fn-text/10 text-fn-text2 text-sm font-semibold rounded-xl hover:text-fn-text hover:bg-fn-surface2 transition-all">
+                            class="flex w-full sm:w-auto min-h-11 items-center justify-center gap-2 px-4 py-2 bg-fn-surface border border-fn-text/10 text-fn-text2 text-sm font-semibold rounded-xl hover:text-fn-text hover:bg-fn-surface2 transition-all">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="1 4 1 10 7 10" />
@@ -356,7 +356,7 @@
                         </button>
                     </div>
 
-                    <p class="mt-6 text-fn-text3 text-sm flex items-center justify-center gap-1.5">
+                    <p class="mt-6 text-fn-text3 text-xs sm:text-sm flex items-start sm:items-center justify-center gap-1.5">
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-fn-green">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -556,6 +556,47 @@
 
     #bookmarks-table tr:last-child td {
         border-bottom: none;
+    }
+
+    #merge-pdf-tool #bookmarks-table {
+        table-layout: fixed;
+    }
+
+    #merge-pdf-tool #bookmarks-table td {
+        overflow-wrap: anywhere;
+    }
+
+    @media (width < 40rem) {
+        #merge-pdf-tool .file-item {
+            display: grid;
+            grid-template-columns: auto auto minmax(0, 1fr);
+            gap: 8px;
+            padding: 12px;
+        }
+
+        #merge-pdf-tool .file-item .drag-handle {
+            display: none;
+        }
+
+        #merge-pdf-tool .file-item .file-icon {
+            width: 30px;
+            height: 30px;
+        }
+
+        #merge-pdf-tool .file-item .file-meta {
+            overflow-wrap: anywhere;
+        }
+
+        #merge-pdf-tool .file-item .file-actions {
+            grid-column: 1 / -1;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        #merge-pdf-tool .file-item .icon-btn {
+            width: 44px;
+            height: 44px;
+        }
     }
 </style>
 

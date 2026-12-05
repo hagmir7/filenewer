@@ -6,7 +6,7 @@
         class="hidden lg:flex lg:w-[45%] xl:w-[42%] relative flex-col justify-between p-12 bg-fn-surface border-e border-fn-text/7 overflow-hidden panel-glow panel-glow-b grid-bg">
 
         <!-- Logo -->
-        <a href="/">
+        <a href="{{ \App\Support\LocalizedUrl::to('/') }}">
             <img src="/filenewer-logo.svg" alt="{{ __('The Fastest Online File Tools') }}" width="100" height="50" class="h-[40px] w-auto md:h-[57px]">
         </a>
 
@@ -187,7 +187,7 @@
             </div>
 
             <!-- Form -->
-            <form class="space-y-4" action="{{ route('signup.store') }}" method="POST">
+            <form class="space-y-4" action="{{ \App\Support\LocalizedUrl::to(route('signup.store', [], false)) }}" method="POST">
                 @csrf
 
                 <!-- Name row -->
@@ -275,8 +275,8 @@
                         <input type="checkbox" id="terms" name="terms" {{ old('terms') ? 'checked' : '' }}
                             class="mt-0.5 w-4 h-4 rounded border {{ $errors->has('terms') ? 'border-red-500' : 'border-fn-text/20' }} bg-fn-surface cursor-pointer shrink-0 accent-fn-blue" />
                         <label for="terms" class="text-sm text-fn-text3 leading-relaxed cursor-pointer">
-                            {{ __('I agree to the') }} <a href="/pages/terms-of-service" class="text-fn-blue-l hover:underline">{{ __('Terms of Service') }}</a>
-                            {{ __('and') }} <a href="/pages/privacy-policy" class="text-fn-blue-l hover:underline">{{ __('Privacy Policy') }}</a>
+                            {{ __('I agree to the') }} <a href="{{ \App\Support\LocalizedUrl::to('/pages/terms-of-service') }}" class="text-fn-blue-l hover:underline">{{ __('Terms of Service') }}</a>
+                            {{ __('and') }} <a href="{{ \App\Support\LocalizedUrl::to('/pages/privacy-policy') }}" class="text-fn-blue-l hover:underline">{{ __('Privacy Policy') }}</a>
                         </label>
                     </div>
                     @error('terms')
@@ -295,7 +295,7 @@
             <!-- Sign in link -->
             <p class="text-center text-sm text-fn-text3 mt-6">
                 {{ __('Already have an account?') }}
-                <a href="/login" class="text-fn-blue-l font-semibold hover:underline ms-1">{{ __('Sign in') }}</a>
+                <a href="{{ \App\Support\LocalizedUrl::to('/login') }}" class="text-fn-blue-l font-semibold hover:underline ms-1">{{ __('Sign in') }}</a>
             </p>
 
             <!-- Trust badges -->

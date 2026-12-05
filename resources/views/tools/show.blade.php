@@ -10,17 +10,17 @@
         <div class="max-w-4xl mx-auto px-3 sm:px-6 relative z-10">
             {{-- Breadcrumb --}}
             <nav class="flex items-center gap-1 md:gap-2 text-sm text-fn-text3 mb-6">
-                <a href="/" class="hover:text-fn-text transition-colors">{{ __('Home') }}</a>
+                <a href="{{ \App\Support\LocalizedUrl::to('/') }}" class="hover:text-fn-text transition-colors">{{ __('Home') }}</a>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="9 18 15 12 9 6" />
                 </svg>
-                <a href="/tools" class="hover:text-fn-text transition-colors">{{ __('Tools') }}</a>
+                <a href="{{ \App\Support\LocalizedUrl::to('/tools') }}" class="hover:text-fn-text transition-colors">{{ __('Tools') }}</a>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                     stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="9 18 15 12 9 6" />
                 </svg>
-                <a href="/tools?category={{ $tool->category->slug }}" class="hover:text-fn-text transition-colors">
+                <a href="{{ \App\Support\LocalizedUrl::to('/tools?category='.($tool->category->slug)) }}" class="hover:text-fn-text transition-colors">
                     {{ $tool->category->localized('title') }}
                 </a>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -272,7 +272,7 @@
             <h2 class="text-base font-bold tracking-tight mb-5">{{ __('Related tools') }}</h2>
             <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-3">
                 @foreach($relatedTools as $related)
-                <a href="/tools/{{ $related->slug }}"
+                <a href="{{ \App\Support\LocalizedUrl::to('/tools/'.($related->slug)) }}"
                     class="bg-fn-surface border border-fn-text/8 rounded-xl p-4 flex items-center gap-3.5 hover:border-fn-text/20 transition-colors group">
                     <div
                         class="w-9 h-9 rounded-lg bg-fn-surface2 border border-fn-text/10 flex items-center justify-center text-base shrink-0">

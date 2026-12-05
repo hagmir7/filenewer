@@ -15,7 +15,7 @@
                 <div class="step-item {{ $n === '1' ? 'active' : '' }} flex items-center gap-2" id="step-{{ $n }}">
                     <div
                         class="step-dot w-6 h-6 rounded-full border-2 border-fn-text/20 bg-fn-surface flex items-center justify-center transition-all duration-300">
-                        <span class="text-sm font-bold">{{ __(Str::squish((string) $n)) }}</span>
+                        <span class="text-sm font-bold">{{ $n }}</span>
                     </div>
                     <span class="step-label text-sm font-semibold text-fn-text3 transition-colors">{{ __(Str::squish($label)) }}</span>
                 </div>
@@ -389,7 +389,7 @@ grey07,2070,Depot,London') }}"
                             <select id="opt-page-size"
                                 class="bg-fn-surface2 border border-fn-text/10 text-fn-text text-xs rounded-lg px-2 py-1 font-sans focus:outline-none cursor-pointer">
                                 @foreach([25, 50, 100, 250, 500] as $ps)
-                                <option value="{{ $ps }}" {{ $ps===100 ? 'selected' : '' }}>{{ __(Str::squish((string) $ps)) }}</option>
+                                <option value="{{ $ps }}" {{ $ps===100 ? 'selected' : '' }}>{{ $ps }}</option>
                                 @endforeach
                             </select>
                         </div>

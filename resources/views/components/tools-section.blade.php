@@ -37,7 +37,7 @@
                     {{ __('Convert any PDF into a fully editable Word document. Preserves layout, fonts, and tables with industry-leading accuracy.') }}
                 </p>
 
-                <a href="/tools/pdf-to-word"
+                <a href="{{ \App\Support\LocalizedUrl::to('/tools/pdf-to-word') }}"
                     class="group inline-flex items-center self-start gap-1.5 mt-4 py-1.5 text-xs sm:text-sm font-semibold text-fn-blue-l rounded focus-visible:outline-2 focus-visible:outline-fn-blue focus-visible:outline-offset-4">
                     {{ __('Use Tool') }}
                     <span class="sr-only">{{ __('— PDF to Word Converter') }}</span>
@@ -71,7 +71,7 @@
                     {{ __('Upload any CSV and get clean, ready-to-run SQL INSERT statements. A must-have free tool for developers and data analysts.') }}
                 </p>
 
-                <a href="/tools/csv-to-sql"
+                <a href="{{ \App\Support\LocalizedUrl::to('/tools/csv-to-sql') }}"
                     class="group inline-flex items-center self-start gap-1.5 mt-4 py-1.5 text-xs sm:text-sm font-semibold text-fn-blue-l rounded focus-visible:outline-2 focus-visible:outline-fn-blue focus-visible:outline-offset-4">
                     {{ __('Use Tool') }}
                     <span class="sr-only">{{ __('— CSV to SQL Converter') }}</span>
@@ -106,7 +106,7 @@
                     {{ __('Create professional branded invoices in seconds. Download as PDF and send immediately — no account needed.') }}
                 </p>
 
-                <a href="/tools/invoice-generator"
+                <a href="{{ \App\Support\LocalizedUrl::to('/tools/invoice-generator') }}"
                     class="group inline-flex items-center self-start gap-1.5 mt-4 py-1.5 text-xs sm:text-sm font-semibold text-fn-blue-l rounded focus-visible:outline-2 focus-visible:outline-fn-blue focus-visible:outline-offset-4">
                     {{ __('Use Tool') }}
                     <span class="sr-only">{{ __('— Invoice PDF Generator') }}</span>
@@ -141,7 +141,7 @@
                     {{ __('Reduce image file size by up to 90% without visible quality loss. Supports JPG, PNG, and WebP for web performance and bulk processing.') }}
                 </p>
 
-                <a href="/tools/compress-image"
+                <a href="{{ \App\Support\LocalizedUrl::to('/tools/compress-image') }}"
                     class="group inline-flex items-center self-start gap-1.5 mt-4 py-1.5 text-xs sm:text-sm font-semibold text-fn-blue-l rounded focus-visible:outline-2 focus-visible:outline-fn-blue focus-visible:outline-offset-4">
                     {{ __('Use Tool') }}
                     <span class="sr-only">{{ __('— Image Compressor') }}</span>
@@ -155,7 +155,7 @@
         </div>
 
         <div class="text-center mt-6 sm:mt-10">
-            <a href="/tools"
+            <a href="{{ \App\Support\LocalizedUrl::to('/tools') }}"
                 class="inline-flex items-center justify-center gap-2 px-4 sm:px-7 py-2 sm:py-3 text-xs sm:text-sm font-semibold text-fn-text2 border border-white/[0.07] rounded-lg sm:rounded-xl hover:text-fn-text hover:bg-fn-surface2 hover:border-white/[0.15] focus-visible:outline-2 focus-visible:outline-fn-blue focus-visible:outline-offset-4 transition-all">
                 {{ __('View All Tools') }}
                 <svg class="shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"

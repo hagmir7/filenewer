@@ -13,15 +13,15 @@ it('renders the default English interface', function () {
 
 it('remembers each supported language and renders its interface', function (string $locale, string $language, string $direction, string $heading) {
     $this->post(route('locale.update'), ['locale' => $locale, 'return_to' => '/login?source=tools'])
-        ->assertRedirect('/login?source=tools')
+        ->assertRedirect(\App\Support\LocalizedUrl::to('/login?source=tools', $locale))
         ->assertSessionHas('locale', $locale);
 
-    $this->get('/login')
+    $this->get(\App\Support\LocalizedUrl::to('/login', $locale))
         ->assertSuccessful()
         ->assertSee('lang="'.$language.'" dir="'.$direction.'"', false)
         ->assertSee($heading);
 
-    $this->get('/signup')->assertSuccessful()->assertSee(__('Create your account', [], $locale));
+    $this->get(\App\Support\LocalizedUrl::to('/signup', $locale))->assertSuccessful()->assertSee(__('Create your account', [], $locale));
 })->with([
     ['en', 'en', 'ltr', 'Welcome back'],
     ['ar', 'ar', 'rtl', 'مرحبًا بعودتك'],
@@ -54,9 +54,8 @@ it('falls back to English when a session contains an unsupported language', func
         ->assertSee('Welcome back');
 });
 
-it('does not carry a previous requests locale into a session without a language preference', function () {
-    $this->withSession(['locale' => 'ar'])->get('/login')->assertSee('lang="ar"', false);
-    session()->forget('locale');
+it('keeps unprefixed URLs in English regardless of remembered language', function () {
+    $this->withSession(['locale' => 'ar'])->get('/ar/login')->assertSee('lang="ar"', false);
     $this->get('/login')->assertSee('lang="en"', false);
 });
 
@@ -79,7 +78,7 @@ it('falls back to English for missing application translations', function () {
 
 it('translates the login password placeholder', function (string $locale, string $placeholder) {
     $this->withSession(['locale' => $locale])
-        ->get('/login')
+        ->get(\App\Support\LocalizedUrl::to('/login', $locale))
         ->assertSuccessful()
         ->assertSee('placeholder="'.e($placeholder).'"', false);
 

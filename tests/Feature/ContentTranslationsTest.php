@@ -71,7 +71,7 @@ it('renders translated database content and metadata while preserving URLs and f
     $blog = $records['blog'];
     $page = $records['page'];
 
-    $this->get('/tools?category=stable-category')->assertSuccessful()
+    $this->get(\App\Support\LocalizedUrl::to('/tools?category=stable-category', $locale))->assertSuccessful()
         ->assertSee('Saved category title '.$locale)
         ->assertSee('Saved category description '.$locale)
         ->assertSee('Saved tool name '.$locale)
@@ -80,7 +80,7 @@ it('renders translated database content and metadata while preserving URLs and f
         ->assertSee('data-tags="popular,new"', false)
         ->assertSee('/tools/'.$tool->slug, false);
 
-    $this->get('/tools/'.$tool->slug)->assertSuccessful()
+    $this->get(\App\Support\LocalizedUrl::to('/tools/'.$tool->slug, $locale))->assertSuccessful()
         ->assertSee('Saved tool name '.$locale)
         ->assertSee('<title>Saved tool title '.$locale.' | Filenewer</title>', false)
         ->assertSee('content="Saved tool tags '.$locale.', Second keyword '.$locale.'"', false)
@@ -89,23 +89,23 @@ it('renders translated database content and metadata while preserving URLs and f
         ->assertSee(__('New', [], $locale))
         ->assertSee('/tools?category=stable-category', false);
 
-    $this->get('/blog')->assertSuccessful()
+    $this->get(\App\Support\LocalizedUrl::to('/blog', $locale))->assertSuccessful()
         ->assertSee('Saved blog title '.$locale)
         ->assertSee('Saved blog excerpt '.$locale)
         ->assertSee('Saved blog category '.$locale)
         ->assertSee('/blog/'.$blog->slug, false);
-    $this->get('/blog/'.$blog->slug)->assertSuccessful()
+    $this->get(\App\Support\LocalizedUrl::to('/blog/'.$blog->slug, $locale))->assertSuccessful()
         ->assertSee('<title>Saved blog title '.$locale.' | Filenewer</title>', false)
         ->assertSee('content="Saved blog excerpt '.$locale.'"', false)
         ->assertSee(contentTranslationValue('blog', 'content', 'rich', $locale), false)
         ->assertSee('/blog?cat=source-blog-category', false)
         ->assertDontSee('Source blog content');
 
-    $this->get('/pages')->assertSuccessful()
+    $this->get(\App\Support\LocalizedUrl::to('/pages', $locale))->assertSuccessful()
         ->assertSee('Saved page title '.$locale)
         ->assertSee('Saved page description '.$locale)
         ->assertSee('/pages/'.$page->slug, false);
-    $this->get('/pages/'.$page->slug)->assertSuccessful()
+    $this->get(\App\Support\LocalizedUrl::to('/pages/'.$page->slug, $locale))->assertSuccessful()
         ->assertSee('<title>Saved page title '.$locale.' | Filenewer</title>', false)
         ->assertSee('content="Saved page description '.$locale.'"', false)
         ->assertSee(contentTranslationValue('page', 'content', 'rich', $locale), false)

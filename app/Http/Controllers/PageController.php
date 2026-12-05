@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Page;
-use Illuminate\Support\Str;
 
 class PageController extends Controller
 {
@@ -14,17 +13,17 @@ class PageController extends Controller
             ->firstOrFail();
 
         $title = $page->localized('title');
-        $description = $page->localized('description') ?: Str::limit(trim(strip_tags($page->localized('content') ?? '')), 160);
+        $description = \App\Support\LanguageSeo::description($page);
 
-        return view('page.show', compact('page', 'title', 'description'));
+        return view('page.show', compact('page', 'title', 'description'), ['seoRecord' => $page]);
     }
 
     public function index()
     {
-        $pages = Page::all();
+        $pages = Page::where('is_published', true)->get();
 
-        $title = 'All Pages | Filenewer';
-        $description = 'Browse all Filenewer pages: guides, policies and resources about our online file conversion and processing tools.';
+        $title = __('All Pages | Filenewer');
+        $description = __('Browse all Filenewer pages: guides, policies and resources about our online file conversion and processing tools.');
 
         return view('page.index', compact('pages', 'title', 'description'));
     }

@@ -16,7 +16,7 @@
                     id="step-{{ $n }}">
                     <div
                         class="step-dot w-4 h-4 sm:w-6 sm:h-6 rounded-full border-2 border-fn-text/20 bg-fn-surface flex items-center justify-center transition-all duration-300">
-                        <span class="text-[10px] sm:text-sm font-bold">{{ __(Str::squish((string) $n)) }}</span>
+                        <span class="text-[10px] sm:text-sm font-bold">{{ $n }}</span>
                     </div>
                     <span
                         class="step-label text-[10px] sm:text-sm font-semibold text-fn-text3 transition-colors whitespace-nowrap">{{ __(Str::squish((string) $label)) }}</span>

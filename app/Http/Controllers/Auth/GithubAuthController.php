@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
-use Laravel\Socialite\Facades\Socialite;
 use Illuminate\Support\Str;
+use Laravel\Socialite\Facades\Socialite;
 
 class GithubAuthController extends Controller
 {
@@ -24,23 +24,23 @@ class GithubAuthController extends Controller
                 ->orWhere('email', $githubUser->email)
                 ->first();
 
-            if (!$user) {
+            if (! $user) {
                 $user = User::create([
-                    'name'      => $githubUser->name ?? $githubUser->nickname,
-                    'email'     => $githubUser->email,
+                    'name' => $githubUser->name ?? $githubUser->nickname,
+                    'email' => $githubUser->email,
                     'provider_id' => $githubUser->id,
-                    'provider'  => 'github',
-                    'avatar'    => $githubUser->avatar,
-                    'password'  => bcrypt(Str::random(24)),
+                    'provider' => 'github',
+                    'avatar' => $githubUser->avatar,
+                    'password' => bcrypt(Str::random(24)),
                     'role_name' => 'User',
-                    'status'    => 'Active',
+                    'status' => 'Active',
                     'join_date' => now(),
                 ]);
             } else {
-                if (!$user->github_id) {
+                if (! $user->github_id) {
                     $user->update([
                         'github_id' => $githubUser->id,
-                        'provider'  => 'github',
+                        'provider' => 'github',
                     ]);
                 }
             }
@@ -51,13 +51,13 @@ class GithubAuthController extends Controller
 
             Auth::login($user);
 
-            return redirect()->route('home');
+            return redirect()->to(\App\Support\LocalizedUrl::to('/'));
         } catch (\Exception $e) {
             \Log::error('GitHub OAuth Error', [
                 'message' => $e->getMessage(),
             ]);
 
-            return redirect()->route('login')
+            return redirect()->to(\App\Support\LocalizedUrl::to('/login'))
                 ->withErrors('GitHub authentication failed.');
         }
     }

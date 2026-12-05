@@ -1,7 +1,7 @@
 @extends('layouts.base')
 
 @php
-$isHome = request()->is('/');
+$isHome = \App\Support\LocalizedUrl::is(request(), '/');
 $activeCategory = request('category') && $categories->isNotEmpty() ? $categories->first() : null;
 $totalTools = $categories->sum(fn ($category) => $category->tools->count());
 
@@ -88,7 +88,7 @@ $totalTools = $categories->sum(fn ($category) => $category->tools->count());
                 <h1 class="text-3xl sm:text-4xl font-bold text-fn-text tracking-tight leading-tight">
                     @if ($activeCategory)
                     {{ $activeCategory->localized('title') }}
-                    @elseif (request()->is('tools') || request()->is('tools/*'))
+                    @elseif (\App\Support\LocalizedUrl::is(request(), 'tools', 'tools/*'))
                     {{ __('Free Online File Tools for') }} <br> {{ __('PDF, Images, Documents & More') }}
                     @else
                     {{ __('Free Online File Tools – PDF, Word, Excel & Image,') }}<br>
@@ -115,7 +115,7 @@ $totalTools = $categories->sum(fn ($category) => $category->tools->count());
             <div class="animate-fade-up opacity-0 delay-2 max-w-2xl mx-auto mb-6">
                 @if ($isHome)
                 {{-- Homepage search sends visitors to the full directory --}}
-                <form action="/tools" method="GET" role="search" class="flex gap-3">
+                <form action="{{ \App\Support\LocalizedUrl::to('/tools') }}" method="GET" role="search" class="flex gap-3">
                     <label for="home-search" class="sr-only">{{ __('Search tools') }}</label>
                     <input id="home-search" name="q" type="search" required
                         placeholder="{{ __('What do you want to do? e.g. merge PDF, CSV to Excel') }}"
@@ -192,7 +192,7 @@ $totalTools = $categories->sum(fn ($category) => $category->tools->count());
                     @endunless
                     <div class="flex-1 h-px bg-fn-text/7"></div>
                     @if ($isHome)
-                    <a href="/tools" class="text-fn-blue-l text-sm font-semibold hover:underline shrink-0">
+                    <a href="{{ \App\Support\LocalizedUrl::to('/tools') }}" class="text-fn-blue-l text-sm font-semibold hover:underline shrink-0">
                         {{ __('View all :count tools', ['count' => $totalTools]) }} &rarr;
                     </a>
                     @endif
@@ -205,7 +205,7 @@ $totalTools = $categories->sum(fn ($category) => $category->tools->count());
                     // Compare whole tags: "filenewer tools" contains "new" and was triggering the New badge.
                     $tagList = collect($tool->sourceTags())->map(fn ($tag) => strtolower(trim($tag)));
                     @endphp
-                    <a href="/tools/{{ $tool->slug }}"
+                    <a href="{{ \App\Support\LocalizedUrl::to('/tools/'.($tool->slug)) }}"
                         class="tool-card bg-fn-surface border border-fn-text/8 rounded-xl p-4 flex items-start gap-3.5"
                         data-cat="{{ $section->slug }}" data-tags="{{ implode(',', $tool->sourceTags()) }}"
                         data-name="{{ Str::lower(trim($tool->localized('name').' '.$tool->name.' '.implode(' ', $tool->localized('tags')))) }}">
@@ -281,7 +281,7 @@ $totalTools = $categories->sum(fn ($category) => $category->tools->count());
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 @foreach ($categories as $category)
                 @if ($category->tools->isNotEmpty())
-                <a href="/tools?category={{ $category->slug }}"
+                <a href="{{ \App\Support\LocalizedUrl::to('/tools?category='.($category->slug)) }}"
                     class="bg-fn-bg border border-fn-text/8 rounded-xl p-5 flex items-center gap-4 hover:border-white/[0.15] transition-all">
                     <div
                         class="w-10 h-10 rounded-xl bg-fn-surface2 border border-fn-text/10 flex items-center justify-center shrink-0">
@@ -470,7 +470,7 @@ $totalTools = $categories->sum(fn ($category) => $category->tools->count());
                     </div>
                     <div>
                         <h3 class="font-semibold text-sm mb-1">{{ __('We don\'t sell your files') }}</h3>
-                        <p class="text-fn-text3 text-sm leading-relaxed">{{ __('We never sell your files or use them for advertising. Tools marked as AI-powered send your input to an AI provider to generate the result; see our') }} <a href="/pages/privacy-policy" class="underline hover:text-fn-text">{{ __('Privacy Policy') }}</a> {{ __('for details.') }}</p>
+                        <p class="text-fn-text3 text-sm leading-relaxed">{{ __('We never sell your files or use them for advertising. Tools marked as AI-powered send your input to an AI provider to generate the result; see our') }} <a href="{{ \App\Support\LocalizedUrl::to('/pages/privacy-policy') }}" class="underline hover:text-fn-text">{{ __('Privacy Policy') }}</a> {{ __('for details.') }}</p>
                     </div>
                 </div>
 
@@ -490,7 +490,7 @@ $totalTools = $categories->sum(fn ($category) => $category->tools->count());
                     </div>
                     <div>
                         <h3 class="font-semibold text-sm mb-1">{{ __('Your data rights') }}</h3>
-                        <p class="text-fn-text3 text-sm leading-relaxed">{{ __('You can contact us at any time about the personal data we hold. Read our') }} <a href="/pages/gdpr-compliance-policy"
+                        <p class="text-fn-text3 text-sm leading-relaxed">{{ __('You can contact us at any time about the personal data we hold. Read our') }} <a href="{{ \App\Support\LocalizedUrl::to('/pages/gdpr-compliance-policy') }}"
                                 class="underline hover:text-fn-text">{{ __('GDPR policy') }}</a> {{ __('to see how requests are handled.') }}
                         </p>
                     </div>
@@ -528,7 +528,7 @@ $totalTools = $categories->sum(fn ($category) => $category->tools->count());
             <p class="text-fn-text2 text-base max-w-md mx-auto leading-relaxed mb-8">
                 {{ __('Convert, compress, merge and generate files in your browser. Free to use, no account required.') }}
             </p>
-            <a href="/tools"
+            <a href="{{ \App\Support\LocalizedUrl::to('/tools') }}"
                 class="inline-flex items-center gap-2 px-7 py-3.5 text-base font-semibold text-fn-text2 border border-white/[0.07] rounded-xl hover:text-fn-text hover:bg-fn-surface2 hover:border-white/[0.15] transition-all">
                 {{ __('Browse all tools') }}
             </a>

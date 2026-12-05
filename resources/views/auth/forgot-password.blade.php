@@ -8,7 +8,7 @@
         class="hidden lg:flex lg:w-[45%] xl:w-[42%] relative flex-col justify-between p-12 bg-fn-surface border-e border-fn-text/7 overflow-hidden panel-glow panel-glow-b grid-bg">
 
         <!-- Logo -->
-        <a href="/" class="flex items-center gap-2.5 font-bold text-xl tracking-tight relative z-10">
+        <a href="{{ \App\Support\LocalizedUrl::to('/') }}" class="flex items-center gap-2.5 font-bold text-xl tracking-tight relative z-10">
             <div class="w-9 h-9 bg-fn-blue rounded-xl flex items-center justify-center shrink-0">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"
                     stroke-linecap="round" stroke-linejoin="round">
@@ -134,10 +134,10 @@
 
                 <p class="text-sm text-fn-text3 mb-6">
                     {{ __('Didn\'t receive the email? Check your spam folder or') }}
-                    <a href="/forgot-password" class="text-fn-blue-l hover:underline font-medium">{{ __('try again') }}</a>.
+                    <a href="{{ \App\Support\LocalizedUrl::to('/forgot-password') }}" class="text-fn-blue-l hover:underline font-medium">{{ __('try again') }}</a>.
                 </p>
 
-                <a href="/login"
+                <a href="{{ \App\Support\LocalizedUrl::to('/login') }}"
                     class="flex items-center justify-center gap-2 w-full py-3 bg-fn-surface border border-fn-text/10 text-fn-text2 font-semibold text-sm rounded-xl transition-all hover:-translate-y-0.5">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                         stroke-linecap="round" stroke-linejoin="round">
@@ -153,7 +153,7 @@
             <!-- ══ FORM STATE ══ -->
 
             <!-- Back link -->
-            <a href="/login"
+            <a href="{{ \App\Support\LocalizedUrl::to('/login') }}"
                 class="inline-flex items-center gap-1.5 text-sm text-fn-text3 hover:text-fn-text2 transition-colors mb-8 font-medium">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                     stroke-linecap="round" stroke-linejoin="round">
@@ -237,7 +237,7 @@
             <!-- Sign up link -->
             <p class="text-center text-sm text-fn-text3 mt-6">
                 {{ __('Remember your password?') }}
-                <a href="/login" class="text-fn-blue-l font-semibold hover:underline ms-1">{{ __('Sign in') }}</a>
+                <a href="{{ \App\Support\LocalizedUrl::to('/login') }}" class="text-fn-blue-l font-semibold hover:underline ms-1">{{ __('Sign in') }}</a>
             </p>
 
             <!-- Trust badges -->

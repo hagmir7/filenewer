@@ -8,7 +8,7 @@
         class="hidden lg:flex lg:w-[45%] xl:w-[42%] relative flex-col justify-between p-12 bg-fn-surface border-e border-fn-text/7 overflow-hidden panel-glow panel-glow-b grid-bg">
 
         <!-- Logo -->
-        <a href="/">
+        <a href="{{ \App\Support\LocalizedUrl::to('/') }}">
             <img src="/filenewer-logo.svg" alt="{{ __('The Fastest Online File Tools') }}" width="100" height="50"
                 class="h-[40px] w-auto md:h-[57px]">
         </a>
@@ -201,7 +201,7 @@
             </div>
 
             <!-- Form -->
-            <form id="login-form" class="space-y-4" action="{{ route('login.store') }}" method="POST">
+            <form id="login-form" class="space-y-4" action="{{ \App\Support\LocalizedUrl::to(route('login.store', [], false)) }}" method="POST">
                 @csrf
 
                 <!-- Email -->
@@ -227,7 +227,7 @@
                 <div class="space-y-1.5">
                     <div class="flex items-center justify-between">
                         <label class="text-sm font-semibold text-fn-text2" for="password">{{ __('Password') }}</label>
-                        <a href="/forgot-password" class="text-sm text-fn-blue-l hover:underline font-medium">{{ __('Forgot password?') }}</a>
+                        <a href="{{ \App\Support\LocalizedUrl::to('/forgot-password') }}" class="text-sm text-fn-blue-l hover:underline font-medium">{{ __('Forgot password?') }}</a>
                     </div>
                     <div class="relative">
                         <svg class="absolute start-3.5 top-1/2 -translate-y-1/2 text-fn-text3 w-4 h-4 pointer-events-none"
@@ -275,7 +275,7 @@
             <!-- Sign up link -->
             <p class="text-center text-sm text-fn-text3 mt-6">
                 {{ __('Don\'t have an account?') }}
-                <a href="/signup" class="text-fn-blue-l font-semibold hover:underline ms-1">{{ __('Sign up free') }}</a>
+                <a href="{{ \App\Support\LocalizedUrl::to('/signup') }}" class="text-fn-blue-l font-semibold hover:underline ms-1">{{ __('Sign up free') }}</a>
             </p>
 
             <!-- Trust badges -->

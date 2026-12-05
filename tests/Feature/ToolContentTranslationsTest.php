@@ -30,7 +30,7 @@ it('displays saved tool descriptions and rich content in the selected language',
             'is_active' => true,
         ]);
 
-        $this->withSession(['locale' => $locale])->get('/tools/'.$tool->slug)
+        $this->withSession(['locale' => $locale])->get(\App\Support\LocalizedUrl::to('/tools/'.$tool->slug, $locale))
             ->assertSuccessful()
             ->assertSee('Saved description '.$locale)
             ->assertSee('<meta name="description" content="Saved description '.$locale.'"', false)
@@ -42,7 +42,7 @@ it('displays saved tool descriptions and rich content in the selected language',
             ->and($tool->fresh()->body)->toBe('<p>Original body.</p>');
     }
 
-    $this->get('/tools')->assertSuccessful()->assertSee('Saved description '.$locale);
+    $this->get(\App\Support\LocalizedUrl::to('/tools', $locale))->assertSuccessful()->assertSee('Saved description '.$locale);
 })->with(['en', 'ar', 'fr', 'es', 'hi', 'zh_CN']);
 
 it('falls back for missing or empty translations without translating rich markup', function () {

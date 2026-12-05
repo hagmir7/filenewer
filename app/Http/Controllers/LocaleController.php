@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\UpdateLocaleRequest;
+use App\Support\LocalizedUrl;
 use Illuminate\Http\RedirectResponse;
 
 class LocaleController extends Controller
@@ -14,6 +15,6 @@ class LocaleController extends Controller
     {
         $request->session()->put('locale', $request->validated('locale'));
 
-        return redirect()->to($request->validated('return_to'));
+        return redirect()->to(LocalizedUrl::to($request->validated('return_to'), $request->validated('locale')));
     }
 }

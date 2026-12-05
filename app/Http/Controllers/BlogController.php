@@ -10,7 +10,7 @@ class BlogController extends Controller
     {
         $blogs = Blog::where('is_published', true)
             ->latest('published_at')
-            ->paginate(10);
+            ->paginate(10)->withQueryString();
 
         return view('blog.index', [
             'blogs' => $blogs,
@@ -31,10 +31,10 @@ class BlogController extends Controller
             ->limit(3)
             ->get();
 
-        $description = $blog->localized('excerpt');
+        $description = \App\Support\LanguageSeo::description($blog);
         $image = $blog->featured_image;
         $title = $blog->localized('title');
 
-        return view('blog.show', compact('blog', 'title', 'description', 'image', 'recommended'));
+        return view('blog.show', compact('blog', 'title', 'description', 'image', 'recommended'), ['seoRecord' => $blog]);
     }
 }

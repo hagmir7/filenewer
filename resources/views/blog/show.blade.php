@@ -10,12 +10,12 @@ $readMinutes = min(20, max(1, (int) ($blog->read_time ?: 5)));
 
         <!-- Breadcrumb -->
         <nav class="flex items-center gap-2 text-sm text-fn-text3 mb-8" aria-label="{{ __('Breadcrumb') }}">
-            <a href="/" class="hover:text-fn-text2 transition-colors">{{ __('Home') }}</a>
+            <a href="{{ \App\Support\LocalizedUrl::to('/') }}" class="hover:text-fn-text2 transition-colors">{{ __('Home') }}</a>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="9 18 15 12 9 6" />
             </svg>
-            <a href="/blog" class="hover:text-fn-text2 transition-colors">{{ __('Blog') }}</a>
+            <a href="{{ \App\Support\LocalizedUrl::to('/blog') }}" class="hover:text-fn-text2 transition-colors">{{ __('Blog') }}</a>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="9 18 15 12 9 6" />
@@ -27,7 +27,7 @@ $readMinutes = min(20, max(1, (int) ($blog->read_time ?: 5)));
             <!-- Category + meta -->
             <div class="flex items-center gap-3 mb-5 flex-wrap">
                 @if($blog->localized('category'))
-                <a href="/blog?cat={{ Str::slug($blog->category) }}"
+                <a href="{{ \App\Support\LocalizedUrl::to('/blog?cat='.(Str::slug($blog->category))) }}"
                     class="px-3 py-1 bg-fn-blue/10 border border-fn-blue/25 rounded-full text-fn-blue-l text-sm font-semibold hover:bg-fn-blue/15 transition-colors">
                     {{ $blog->localized('category') }}
                 </a>
@@ -171,7 +171,7 @@ $readMinutes = min(20, max(1, (int) ($blog->read_time ?: 5)));
             @if($blog->localized('category'))
             <div class="flex flex-wrap gap-2 mt-10 pt-8 border-t border-fn-text/7">
                 <span class="text-fn-text3 text-sm font-medium mr-1">{{ __('Tags:') }}</span>
-                <a href="/blog?cat={{ Str::slug($blog->category) }}"
+                <a href="{{ \App\Support\LocalizedUrl::to('/blog?cat='.(Str::slug($blog->category))) }}"
                     class="px-3 py-1 bg-fn-surface border border-fn-text/10 rounded-full text-fn-text3 text-sm hover:border-fn-blue/30 hover:text-fn-blue-l transition-all">
                     #{{ str_replace(' ', '-', $blog->localized('category')) }}
                 </a>
@@ -207,7 +207,7 @@ $readMinutes = min(20, max(1, (int) ($blog->read_time ?: 5)));
                     <p class="text-fn-blue-l text-sm font-semibold uppercase tracking-widest mb-2">{{ __('Try It Free') }}</p>
                     <h3 class="font-serif text-xl font-normal mb-2">{{ __('Process your files right now') }}</h3>
                     <p class="text-fn-text3 text-sm mb-5">{{ __('No account needed · Fast & secure · 100% free') }}</p>
-                    <a href="/tools"
+                    <a href="{{ \App\Support\LocalizedUrl::to('/tools') }}"
                         class="inline-flex items-center gap-2 px-6 py-2.5 bg-fn-blue hover:bg-fn-blue-l text-white text-sm font-semibold rounded-xl transition-all hover:-translate-y-0.5">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -272,7 +272,7 @@ $readMinutes = min(20, max(1, (int) ($blog->read_time ?: 5)));
                     @if($tool->localizedDescription())
                     <p class="text-fn-text3 text-sm leading-relaxed mb-4">{{ Str::limit($tool->localizedDescription(), 80) }}</p>
                     @endif
-                    <a href="/tools/{{ $tool->slug }}"
+                    <a href="{{ \App\Support\LocalizedUrl::to('/tools/'.($tool->slug)) }}"
                         class="block text-center py-2 bg-fn-blue hover:bg-fn-blue-l text-white text-sm font-semibold rounded-lg transition-all">
                         {{ __('Try for Free →') }}
                     </a>
@@ -297,7 +297,7 @@ $readMinutes = min(20, max(1, (int) ($blog->read_time ?: 5)));
             @php
             $postReadMinutes = min(20, max(1, (int) ($post->read_time ?: 5)));
             @endphp
-            <a href="/blog/{{ $post->slug }}"
+            <a href="{{ \App\Support\LocalizedUrl::to('/blog/'.($post->slug)) }}"
                 class="related-card group flex flex-col bg-fn-bg border border-fn-text/7 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-fn-blue/20 cursor-pointer">
 
                 @if($post->featured_image)
@@ -342,7 +342,7 @@ $readMinutes = min(20, max(1, (int) ($blog->read_time ?: 5)));
         </div>
 
         <div class="text-center mt-10">
-            <a href="/blog"
+            <a href="{{ \App\Support\LocalizedUrl::to('/blog') }}"
                 class="inline-flex items-center gap-2 px-6 py-2.5 border border-fn-text/10 text-fn-text2 text-sm font-semibold rounded-xl hover:text-fn-text hover:bg-fn-surface2 transition-all">
                 {{ __('View all articles') }}
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"

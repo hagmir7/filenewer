@@ -28,7 +28,7 @@
         @else
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach ($pages as $page)
-            <a href="/pages/{{ $page->slug }}"
+            <a href="{{ \App\Support\LocalizedUrl::to('/pages/'.($page->slug)) }}"
                 class="group flex flex-col bg-fn-surface border border-fn-text/7 rounded-2xl p-6 hover:border-fn-blue/30 hover:-translate-y-1 transition-all duration-300">
 
                 <h2 class="font-serif text-lg font-normal leading-snug tracking-tight mb-2.5">

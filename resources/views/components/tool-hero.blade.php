@@ -5,21 +5,21 @@
         {{-- Breadcrumb --}}
         <nav aria-label="{{ __('Breadcrumb') }}"
             class="flex flex-wrap items-center gap-x-1.5 gap-y-2 mb-5 sm:mb-6 text-xs sm:text-sm text-fn-text3 [&>svg]:shrink-0">
-            <a href="/" class="hover:text-fn-text transition-colors">{{ __('Home') }}</a>
+            <a href="{{ \App\Support\LocalizedUrl::to('/') }}" class="hover:text-fn-text transition-colors">{{ __('Home') }}</a>
 
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6" />
             </svg>
 
-            <a href="/tools" class="hover:text-fn-text transition-colors">{{ __('Tools') }}</a>
+            <a href="{{ \App\Support\LocalizedUrl::to('/tools') }}" class="hover:text-fn-text transition-colors">{{ __('Tools') }}</a>
 
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6" />
             </svg>
 
-            <a href="/tools?category={{ $tool->category->slug }}"
+            <a href="{{ \App\Support\LocalizedUrl::to('/tools?category='.($tool->category->slug)) }}"
                 class="min-w-0 break-words hover:text-fn-text transition-colors">
                 {{ $tool->category->localized('title') }}
             </a>

@@ -6,12 +6,12 @@
 
         <!-- Breadcrumb -->
         <nav class="flex items-center gap-2 text-sm text-fn-text3 mb-8" aria-label="{{ __('Breadcrumb') }}">
-            <a href="/" class="hover:text-fn-text2 transition-colors">{{ __('Home') }}</a>
+            <a href="{{ \App\Support\LocalizedUrl::to('/') }}" class="hover:text-fn-text2 transition-colors">{{ __('Home') }}</a>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="9 18 15 12 9 6" />
             </svg>
-            <a href="/pages" class="hover:text-fn-text2 transition-colors">{{ __('Pages') }}</a>
+            <a href="{{ \App\Support\LocalizedUrl::to('/pages') }}" class="hover:text-fn-text2 transition-colors">{{ __('Pages') }}</a>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="9 18 15 12 9 6" />
@@ -59,7 +59,7 @@
                     <h3 class="font-serif text-xl font-normal mb-2">{{ __('Convert your first PDF to Word right now') }}</h3>
                     <p class="text-fn-text3 text-sm mb-5">{{ __('No account needed · Results in under 10 seconds · 100% free') }}
                     </p>
-                    <a href="/tools/pdf-to-word"
+                    <a href="{{ \App\Support\LocalizedUrl::to('/tools/pdf-to-word') }}"
                         class="inline-flex items-center gap-2 px-6 py-2.5 bg-fn-blue hover:bg-fn-blue-l text-white text-sm font-semibold rounded-xl transition-all hover:-translate-y-0.5">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -91,7 +91,7 @@
                         <p class="font-semibold text-sm">{{ __('PDF to Word Converter') }}</p>
                     </div>
                     <p class="text-fn-text3 text-sm leading-relaxed mb-4">{{ __('Convert any PDF to editable Word. Preserves all formatting, tables, and fonts.') }}</p>
-                    <a href="/tools/pdf-to-word"
+                    <a href="{{ \App\Support\LocalizedUrl::to('/tools/pdf-to-word') }}"
                         class="block text-center py-2 bg-fn-blue hover:bg-fn-blue-l text-white text-sm font-semibold rounded-lg transition-all">
                         {{ __('Try for Free →') }}
                     </a>

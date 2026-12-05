@@ -1,5 +1,5 @@
 @php
-    $toolUrl = url()->current();
+    $toolUrl = \App\Support\LocalizedUrl::canonical(request());
     $category = $tool->category;
 
     $webApplicationSchema = [
@@ -7,6 +7,7 @@
         '@type' => 'WebApplication',
         'name' => $tool->localized('name'),
         'url' => $toolUrl,
+        'inLanguage' => config('app.supported_locales.'.app()->getLocale().'.language'),
         'description' => $tool->localizedDescription() ?: $tool->localized('title'),
         'applicationCategory' => 'UtilitiesApplication',
         'operatingSystem' => 'Any',
@@ -25,14 +26,14 @@
     ];
 
     $breadcrumbItems = [
-        ['name' => __('Home'), 'item' => url('/')],
-        ['name' => __('Tools'), 'item' => url('/tools')],
+        ['name' => __('Home'), 'item' => \App\Support\LocalizedUrl::absolute('/')],
+        ['name' => __('Tools'), 'item' => \App\Support\LocalizedUrl::absolute('/tools')],
     ];
 
     if ($category) {
         $breadcrumbItems[] = [
             'name' => $category->localized('title'),
-            'item' => url('/tools') . '?' . http_build_query(['category' => $category->slug]),
+            'item' => \App\Support\LocalizedUrl::absolute('/tools?'.http_build_query(['category' => $category->slug])),
         ];
     }
 

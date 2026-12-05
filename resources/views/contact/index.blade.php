@@ -7,7 +7,7 @@
     <div
         class="hidden lg:flex lg:w-[45%] xl:w-[42%] relative flex-col justify-between p-12 bg-fn-surface border-e border-fn-text/7 overflow-hidden panel-glow panel-glow-b grid-bg">
         <!-- Logo -->
-        <a href="/" class="flex items-center gap-2.5 font-bold text-xl tracking-tight relative z-10">
+        <a href="{{ \App\Support\LocalizedUrl::to('/') }}" class="flex items-center gap-2.5 font-bold text-xl tracking-tight relative z-10">
             <div class="w-9 h-9 bg-fn-blue text-white rounded-xl flex items-center justify-center shrink-0">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -135,7 +135,7 @@
             @endif
 
             <!-- Form -->
-            <form action="{{ route('contact.store') }}" method="POST" class="space-y-4">
+            <form action="{{ \App\Support\LocalizedUrl::to(route('contact.store', [], false)) }}" method="POST" class="space-y-4">
                 @csrf
 
                 <!-- Name -->

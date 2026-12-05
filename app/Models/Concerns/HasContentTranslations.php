@@ -6,6 +6,24 @@ use Illuminate\Support\Str;
 
 trait HasContentTranslations
 {
+    public function hasTranslation(string $attribute, string $locale): bool
+    {
+        $type = static::TRANSLATABLE_CONTENT[$attribute] ?? throw new \InvalidArgumentException("{$attribute} is not translatable.");
+        $translation = ($this->getAttribute($attribute.'_translations') ?? [])[$locale] ?? null;
+
+        if ($type === 'tags') {
+            return $this->normalizeTags($translation) !== [];
+        }
+
+        if (! is_string($translation)) {
+            return false;
+        }
+
+        $text = html_entity_decode(strip_tags($translation), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        return Str::squish($text) !== '' || ($type === 'rich' && (bool) preg_match('/<(img|video|audio|iframe|figure|table|hr)\b/i', $translation));
+    }
+
     public function localized(string $attribute, ?string $locale = null): string|array|null
     {
         $type = static::TRANSLATABLE_CONTENT[$attribute] ?? throw new \InvalidArgumentException("{$attribute} is not translatable.");
@@ -15,24 +33,8 @@ trait HasContentTranslations
         foreach (array_unique([$locale, config('app.fallback_locale')]) as $language) {
             $translation = $translations[$language] ?? null;
 
-            if ($type === 'tags') {
-                $tags = $this->normalizeTags($translation);
-
-                if ($tags !== []) {
-                    return $tags;
-                }
-
-                continue;
-            }
-
-            if (! is_string($translation)) {
-                continue;
-            }
-
-            $text = html_entity_decode(strip_tags($translation), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-
-            if (Str::squish($text) !== '' || ($type === 'rich' && preg_match('/<(img|video|audio|iframe|figure|table|hr)\b/i', $translation))) {
-                return $translation;
+            if ($this->hasTranslation($attribute, $language)) {
+                return $type === 'tags' ? $this->normalizeTags($translation) : $translation;
             }
         }
 

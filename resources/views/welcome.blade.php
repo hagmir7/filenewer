@@ -22,7 +22,7 @@
         <!-- CTAs -->
         <div
             class="animate-fade-up opacity-0 delay-3 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-10 sm:mb-14 px-4">
-            {{-- <a href="/signup"
+            {{-- <a href="{{ \App\Support\LocalizedUrl::to('/signup') }}"
                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 text-sm sm:text-base font-semibold text-white bg-fn-blue rounded-xl hover:bg-fn-blue-l btn-glow hover:-translate-y-0.5 transition-all">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                     stroke-linecap="round" stroke-linejoin="round">
@@ -408,7 +408,7 @@
             {{ __('Join small businesses who rely on Filenewer\'s online file tools every day. No credit card required.') }}
         </p>
         <div class="flex flex-wrap justify-center gap-3">
-            <a href="/tools"
+            <a href="{{ \App\Support\LocalizedUrl::to('/tools') }}"
                 class="inline-flex items-center gap-2 px-7 py-3.5 text-base font-semibold text-fn-text2 border border-white/[0.07] rounded-xl hover:text-fn-text hover:bg-fn-surface2 hover:border-white/[0.15] transition-all">
                 {{ __('Browse All Tools') }}
             </a>
