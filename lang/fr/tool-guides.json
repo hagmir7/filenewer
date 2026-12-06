@@ -1,0 +1,728 @@
+{
+    "heading": "Conseils pratiques et mode d’emploi",
+    "faq_heading": "Questions fréquentes",
+    "families": {
+        "pdf": {
+            "paragraphs": [
+                "Conservez le PDF d’origine et travaillez sur une copie. Ouvrez-le dans un lecteur pour vérifier le nombre de pages, leur orientation et la possibilité de sélectionner le texte. Une page numérisée reste une image, même si elle ressemble à du texte saisi. Cette distinction compte lorsque vous souhaitez modifier le contenu plutôt que reproduire simplement son apparence.",
+                "Choisissez les réglages selon l’usage prévu. Essayez d’abord un document court contenant un tableau, une illustration et des caractères particuliers. Après téléchargement, comparez le début, le milieu et la fin au document source. Vérifiez l’ordre des pages, les bords, la lisibilité et les liens importants pour votre travail."
+            ],
+            "faqs": [
+                [
+                    "Pourquoi le traitement du PDF échoue-t-il ?",
+                    "Vérifiez que le fichier s’ouvre normalement dans un lecteur PDF. Un mot de passe, un téléchargement endommagé ou une taille refusée par l’interface peuvent empêcher le traitement. Essayez une petite copie non protégée que vous êtes autorisé à utiliser. Si elle fonctionne, examinez le document initial plutôt que de le renvoyer sans changement. Modifier son extension ne le répare pas."
+                ],
+                [
+                    "Puis-je supprimer l’original après téléchargement ?",
+                    "Gardez-le jusqu’à la vérification du résultat dans l’application prévue. Formulaires, annotations, signets et signatures ne réagissent pas toujours de la même façon aux modifications. Une signature numérique peut devoir être renouvelée. Enregistrez le résultat sous un nouveau nom pour comparer les versions et retrouver la source si un élément manque."
+                ]
+            ]
+        },
+        "document": {
+            "paragraphs": [
+                "Travaillez sur une copie et déterminez si vous avez besoin d’un contenu modifiable ou d’une présentation figée. Word décrit des paragraphes et des styles ; un PDF ou une image organise davantage le contenu par page. Le passage entre ces formats peut modifier les retours à la ligne, les sauts de page et les tableaux. Le téléchargement ne suffit donc pas à confirmer la fidélité du résultat.",
+                "Avant de commencer, acceptez ou refusez les modifications suivies dans l’application source. Examinez les en-têtes, pieds de page et pages blanches. Testez un extrait contenant la mise en page la plus complexe. Ouvrez ensuite le résultat dans l’éditeur prévu et vérifiez listes, accents, tableaux et illustrations. Conservez la source pour les révisions futures."
+            ],
+            "faqs": [
+                [
+                    "Pourquoi la présentation change-t-elle selon l’éditeur ?",
+                    "Les logiciels n’utilisent pas tous les mêmes polices ou règles d’espacement. Une police absente peut être remplacée et déplacer le texte. Comparez les documents avec le même format de papier et des polices disponibles. Pour une présentation fixe, contrôlez un export PDF ; pour les modifications futures, gardez l’original modifiable."
+                ],
+                [
+                    "Que vérifier avant de partager le résultat ?",
+                    "Relisez la première et la dernière page ainsi qu’une section complexe. Vérifiez les tableaux, listes numérotées, liens et informations confidentielles. Le texte brut et les images ne conservent pas toutes les fonctions de Word. Pour un document important, faites confirmer son ouverture par le destinataire avant de renoncer à d’autres copies."
+                ]
+            ]
+        },
+        "data": {
+            "paragraphs": [
+                "Une conversion de données doit conserver le sens des valeurs, pas seulement le nombre de lignes. Repérez l’en-tête, le séparateur, l’encodage et la représentation des valeurs vides. Gardez les codes postaux, numéros de compte et identifiants sous forme de texte si leurs zéros initiaux comptent. Une chaîne vide, une valeur absente et le nombre zéro ne sont pas nécessairement équivalents.",
+                "Testez quelques enregistrements avec des guillemets, des accents, des dates et des décimales. Comparez les noms des champs et le nombre de lignes avec la source, puis importez cet échantillon dans l’application cible. Un fichier qui s’ouvre peut encore contenir des dates inversées ou des nombres arrondis. Conservez l’export initial et les paramètres utilisés."
+            ],
+            "faqs": [
+                [
+                    "Pourquoi les colonnes ou les caractères sont-ils incorrects ?",
+                    "Vérifiez si le séparateur est une virgule, un point-virgule ou une tabulation. Un séparateur placé dans un champ entre guillemets doit y rester. Des accents illisibles peuvent signaler un problème d’encodage ; un nouvel export UTF-8 peut aider. Examinez la première ligne incorrecte plutôt que de déplacer manuellement des colonnes entières."
+                ],
+                [
+                    "La conversion remplace-t-elle la validation des données ?",
+                    "Non. Contrôlez les champs obligatoires, identifiants uniques, totaux et exemples représentatifs selon vos règles. Un tableur peut réinterpréter les dates et nombres longs. Pour des données non fiables commençant par un caractère de formule, vérifiez le comportement de l’application cible avant ouverture. La conversion ne garantit pas l’exactitude des enregistrements."
+                ]
+            ]
+        },
+        "image": {
+            "paragraphs": [
+                "Choisissez le résultat selon son usage : site web, pièce jointe, document ou impression. Les dimensions en pixels déterminent le niveau de détail disponible ; le poids détermine la quantité de données à transférer. Réduire le poids ne signifie pas toujours réduire les dimensions. À l’inverse, agrandir une image ne recrée pas les détails absents.",
+                "Gardez l’original intact et modifiez un réglage à la fois. Comparez le résultat à sa taille réelle d’affichage et inspectez les petits textes, contours, dégradés et visages. Si la transparence compte, testez sur un fond clair et sombre. Nommez les exports selon leur usage. Pour éviter l’accumulation de pertes, repartez de l’original lors des nouvelles exportations."
+            ],
+            "faqs": [
+                [
+                    "Quel format d’image choisir ?",
+                    "Le JPG convient souvent aux photos sans transparence. Le PNG convient aux graphismes nets et aux zones transparentes ; le WebP peut convenir au web moderne. Vérifiez surtout ce qu’accepte l’application destinataire. Comparez un véritable export : aucun format n’est toujours le plus léger. Transformer une photo médiocre en PNG ne restaure pas ses détails."
+                ],
+                [
+                    "Pourquoi l’image devient-elle floue ou plus lourde ?",
+                    "Un redimensionnement modifie les détails disponibles et un export avec pertes peut adoucir les contours. Un changement de format peut aussi augmenter le poids sans améliorer l’image. Comparez dimensions et octets, gardez les proportions et recommencez depuis l’original avec un réglage moins agressif. Vérifiez le fichier téléchargé plutôt que la seule miniature."
+                ]
+            ]
+        },
+        "ebook": {
+            "paragraphs": [
+                "Vérifiez un livre numérique comme un ouvrage à lire, pas seulement comme un fichier téléchargé. Une page fixe et un livre à mise en page adaptable organisent le contenu différemment. La taille de police et la largeur de l’écran peuvent changer les lignes et la pagination. Tableaux, colonnes, légendes et notes demandent donc une attention particulière.",
+                "Privilégiez une source avec des titres clairs et un ordre de lecture logique. Ouvrez le livre dans l’application prévue et augmentez la police. Contrôlez le sommaire, les chapitres, illustrations, liens et paragraphes proches des sauts de page. Examinez plusieurs sections au-delà de la couverture. Gardez la source : la corriger est généralement plus simple que réparer le livre converti."
+            ],
+            "faqs": [
+                [
+                    "Pourquoi l’ordre de lecture est-il incorrect ?",
+                    "La source peut placer du texte en colonnes ou disposer visuellement des fragments sans ordre logique. La conversion peut suivre ces fragments de manière incorrecte. Comparez un chapitre avec colonnes ou encadrés à l’original. Une source numérisée peut nécessiter une reconnaissance de texte préalable ; une image de paragraphe ne devient pas automatiquement du texte adaptable."
+                ],
+                [
+                    "Le livre sera-t-il identique sur tous les lecteurs ?",
+                    "Non. Les applications diffèrent par les formats, polices et styles pris en charge. Vérifiez la compatibilité avant conversion. Un aperçu correct sur ordinateur ne garantit pas le même résultat sur téléphone ou liseuse. Testez navigation, illustrations et longs paragraphes sur l’appareil réellement utilisé avant diffusion."
+                ]
+            ]
+        },
+        "developer": {
+            "paragraphs": [
+                "Commencez par un petit exemple sans données sensibles et précisez l’usage du résultat. Un utilitaire peut changer la représentation d’une valeur ou produire une donnée qu’un autre système devra interpréter selon les mêmes règles. Espaces, encodage, échappement et distinction entre nombre et chaîne peuvent influencer le résultat, même si l’affichage semble familier.",
+                "Conservez l’entrée et comparez la sortie à un exemple attendu. Avant de copier dans du code, une configuration ou une requête API, vérifiez les besoins d’échappement du contexte cible. Ne testez pas un format avec des identifiants de production. Pour un travail récurrent, notez les options et validez un échantillon dans l’application destinataire."
+            ],
+            "faqs": [
+                [
+                    "Pourquoi une sortie valide est-elle refusée par mon application ?",
+                    "Un format valide ne garantit pas le respect du schéma ou des conventions d’un service. Vérifiez noms de champs, types, encodage et syntaxe environnante. Copiez la sortie complète plutôt qu’un aperçu tronqué. Comparez un exemple minimal fonctionnel avec l’entrée problématique, puis ajoutez progressivement la complexité pour isoler la différence."
+                ],
+                [
+                    "Comment vérifier le résultat ?",
+                    "Employez un contrôle adapté et indépendant : analyser des données structurées, décoder du texte, comparer une empreinte connue ou vérifier une date dans le fuseau voulu. Incluez des entrées vides, des caractères non anglais et les cas limites pertinents. L’intégration détermine toujours si la valeur produite a le sens attendu."
+                ]
+            ]
+        },
+        "security": {
+            "paragraphs": [
+                "Avant de traiter des données importantes, essayez le parcours avec un fichier ou un compte de test. La sécurité dépend de l’ensemble du processus : appareil utilisé, création du secret, stockage et destinataires. Un mot de passe complexe ou un fichier chiffré ne protège pas un secret ensuite publié dans un message ou laissé sur un ordinateur partagé.",
+                "Conservez les informations de récupération séparément des fichiers protégés et utilisez un gestionnaire de mots de passe fiable. Transmettez le mot de passe par un autre canal que le fichier. Vérifiez le fonctionnement avec le destinataire sur un exemple avant d’envoyer une copie importante. Respectez les règles de votre organisation pour les données sensibles et gardez une sauvegarde adaptée."
+            ],
+            "faqs": [
+                [
+                    "Que faire si je perds le mot de passe ?",
+                    "Ne supposez pas qu’un outil puisse récupérer un secret oublié. La récupération dépend du système et peut être impossible pour des données correctement chiffrées. Stockez les informations nécessaires en sécurité et testez une restauration ou un déchiffrement. Garder le mot de passe dans le même dossier non protégé réduit l’intérêt de la protection."
+                ],
+                [
+                    "Un seul bon mot de passe suffit-il pour plusieurs comptes ?",
+                    "Utilisez un mot de passe différent par compte. La réutilisation permet à une fuite sur un service de menacer les autres. Longueur et imprévisibilité comptent, mais aussi stockage et récupération. Activez l’authentification multifacteur lorsqu’elle est disponible. Ne montrez jamais de vrais mots de passe dans des captures ou demandes d’assistance."
+                ]
+            ]
+        },
+        "media": {
+            "paragraphs": [
+                "Utilisez des médias vous appartenant ou que vous avez l’autorisation de traiter. Vérifiez la source exacte, la langue et le passage : des titres proches peuvent correspondre à des enregistrements différents. Une conversion ne peut pas améliorer les informations absentes de l’original. Bruit, saturation, paroles manquantes et faible résolution peuvent rester dans le résultat.",
+                "Essayez un court extrait représentatif lorsque c’est possible. Lisez ensuite le début, le milieu et la fin dans l’application prévue. Écoutez les variations de volume et contrôlez la synchronisation audio-vidéo. Gardez source et résultat sous des noms distincts. Pour une transcription, vérifiez directement noms, nombres et termes techniques dans l’enregistrement avant citation ou publication."
+            ],
+            "faqs": [
+                [
+                    "Pourquoi un lien public peut-il échouer ?",
+                    "La source peut demander une connexion, limiter les régions, retirer une piste ou changer de disponibilité. Vérifiez sa lecture dans le navigateur et recopiez le lien direct. N’utilisez pas l’outil pour contourner un contrôle d’accès. Si une source autorisée reste inaccessible, essayez votre copie locale lorsque l’interface l’accepte."
+                ],
+                [
+                    "Un réglage de qualité supérieur améliore-t-il la source ?",
+                    "Un débit ou une résolution plus élevés ne recréent pas des informations absentes. Ils peuvent seulement alourdir le fichier. Choisissez un réglage adapté à la source et à l’usage, puis examinez le résultat. L’intelligibilité, la synchronisation et la compatibilité sont souvent plus importantes que l’option de qualité maximale."
+                ]
+            ]
+        },
+        "publishing": {
+            "paragraphs": [
+                "Considérez le document produit comme un export reproductible de sa source. Gardez le texte, carnet ou projet avec ses ressources associées. Un export peut échouer s’il dépend d’un chemin, d’une police, d’une image ou d’un paquet présent seulement sur votre ordinateur. Pour diagnostiquer un problème, partez d’un exemple minimal fonctionnel et réintroduisez progressivement le contenu.",
+                "Avant partage, contrôlez titres, équations, blocs de code, tableaux et sauts de page. Des lignes longues peuvent dépasser les marges même après une compilation réussie. Vérifiez les illustrations à un zoom normal et la version des résultats présentés. Nommez clairement source et export pour corriger les erreurs dans le projet d’origine plutôt que dans le PDF fini."
+            ],
+            "faqs": [
+                [
+                    "Pourquoi l’export fonctionne-t-il localement mais pas ici ?",
+                    "L’environnement de traitement peut ne pas disposer des mêmes dépendances, polices ou fichiers locaux. Les chemins relatifs dépendent aussi de l’organisation des fichiers transmis. Lisez le message d’erreur et réduisez l’exemple. Testez un document simple, puis réintroduisez images, paquets et mise en forme spéciale un à un."
+                ],
+                [
+                    "Que vérifier après un export réussi ?",
+                    "Examinez plusieurs pages : code coupé, caractères absents, numérotation des équations, graphiques et tableaux scindés. Si les résultats proviennent de code, vérifiez quand ils ont été calculés ; l’export n’implique pas forcément une nouvelle exécution. Gardez une copie relue pour diffusion et la source modifiable pour les révisions."
+                ]
+            ]
+        },
+        "business": {
+            "paragraphs": [
+                "Rassemblez les faits avant de choisir la formulation ou la présentation. Noms, dates, adresses, montants et références doivent venir de documents vérifiables. Une belle mise en page peut masquer des informations incomplètes. Testez d’abord les textes longs, plusieurs lignes de détail et les caractères accentués, puis remplacez les exemples par vos données.",
+                "Relisez l’export du point de vue du destinataire : à qui s’adresse-t-il, quelle action attend-il et quels éléments nécessitent une réponse ? Vérifiez séparément totaux et dates. Gardez une copie modifiable et une version finale distinctes. Retirez les exemples et données inutiles, puis assurez-vous que le fichier s’ouvre sans texte coupé ni section manquante."
+            ],
+            "faqs": [
+                [
+                    "Le document est-il prêt à envoyer immédiatement ?",
+                    "Relisez-le d’abord. Un modèle ne connaît pas tous les faits de votre situation et un champ manquant peut changer le sens. Vérifiez orthographe, montants, références, engagements et échéances. Faites réaliser une vérification adaptée pour les questions juridiques, fiscales ou d’emploi si nécessaire. L’outil prépare un document sans valider les faits."
+                ],
+                [
+                    "Comment gérer les modifications ultérieures ?",
+                    "Gardez les données initiales et une version modifiable pour corriger de façon cohérente. Identifiez chaque export final par une version ou une date. Si le destinataire a déjà agi, expliquez clairement toute correction importante. Évitez les changements silencieux qui laisseraient différentes personnes se fier à des conditions différentes."
+                ]
+            ]
+        },
+        "ai": {
+            "paragraphs": [
+                "Précisez l’objectif, le public et les contraintes avant de générer un résultat. Un exemple court du style ou de la structure attendue est souvent plus utile qu’une longue liste d’adjectifs vagues. N’ajoutez pas d’informations confidentielles sans avoir vérifié que le service et les règles de votre organisation le permettent. Même convaincant, le résultat reste un brouillon.",
+                "Comparez la sortie à la demande et révisez par étapes ciblées. Vérifiez noms, dates, chiffres, citations et affirmations à partir de sources fiables. Pour les images, inspectez petits détails, texte et adéquation au public. Gardez les instructions et modifications importantes pour expliquer la création de la version finale et reproduire les réglages utiles."
+            ],
+            "faqs": [
+                [
+                    "Puis-je me fier aux faits et citations générés ?",
+                    "Vérifiez-les indépendamment. Un système génératif peut présenter avec assurance des éléments inexacts, incomplets ou inventés. Une référence crédible en apparence peut être inexistante ou hors sujet. Pour une décision importante, consultez les sources d’origine et une personne qualifiée si nécessaire. La fluidité du texte n’établit pas sa véracité."
+                ],
+                [
+                    "Pourquoi le résultat change-t-il entre deux essais ?",
+                    "La génération peut varier même avec des instructions proches. Définissez des exigences concrètes et les éléments qui doivent rester stables. Révisez à partir d’une liste de critères au lieu de relancer sans objectif. Consultez les contrôles proposés : modèles, limites et fonctions dépendent du service réellement connecté."
+                ]
+            ]
+        }
+    },
+    "tools": {
+        "pdf-to-word": {
+            "intro": "Convertissez un PDF pour modifier son texte dans Word. Contrôlez ensuite colonnes, tableaux et en-têtes : un résultat modifiable ne reproduit pas nécessairement chaque détail de la page.",
+            "faq": [
+                "Pourquoi le texte reste-t-il impossible à modifier ?",
+                "Le PDF peut contenir des images numérisées. Essayez l’option OCR disponible ou une reconnaissance préalable. Relisez soigneusement noms, nombres et pages mêlant plusieurs langues."
+            ],
+            "family": "pdf"
+        },
+        "pdf-to-excel": {
+            "intro": "Extrayez les tableaux d’un PDF pour calculer ou analyser leurs valeurs. Commencez par un tableau simple et comparez en-têtes, limites des lignes et totaux à la source.",
+            "faq": [
+                "Pourquoi certaines valeurs changent-elles de colonne ?",
+                "Un PDF place visuellement le texte sans grille de tableur. Titres fusionnés, cellules sur plusieurs lignes et scans compliquent l’extraction. Corrigez les lignes concernées avant calcul ou import."
+            ],
+            "family": "data"
+        },
+        "pdf-to-jpg": {
+            "intro": "Le JPG permet de partager un aperçu visuel de chaque page. Il transforme le contenu en image, sans conserver les mêmes possibilités de recherche et de modification que le PDF.",
+            "faq": [
+                "Comment garder les petits caractères lisibles ?",
+                "Choisissez une résolution adaptée à l’affichage ou à l’impression, puis examinez une page téléchargée. Évitez les exports JPG successifs ; repartez du PDF d’origine pour modifier la qualité."
+            ],
+            "family": "pdf"
+        },
+        "pdf-to-png": {
+            "intro": "Les images PNG conviennent aux aperçus de pages et schémas nets. Elles reproduisent l’apparence du document, sans conserver son texte modifiable ni ses champs interactifs.",
+            "faq": [
+                "Le PNG rend-il un scan flou plus net ?",
+                "Non. Il peut conserver les pixels disponibles sans pertes de type JPG, mais ne recrée pas les détails absents. Améliorez le scan source et comparez les dimensions avant d’alourdir l’export."
+            ],
+            "family": "pdf"
+        },
+        "word-to-pdf": {
+            "intro": "Exportez Word en PDF pour partager une présentation fixe. Vérifiez au préalable les polices et sauts de page, particulièrement avec un modèle personnalisé.",
+            "faq": [
+                "Pourquoi un paragraphe passe-t-il à la page suivante ?",
+                "Le remplacement d’une police, le format du papier ou l’espacement peuvent modifier la pagination. Comparez PDF et source, puis ajustez celle-ci. Inspectez particulièrement les tableaux près des changements de page."
+            ],
+            "family": "document"
+        },
+        "merge-pdf": {
+            "intro": "Réunissez rapports, reçus ou chapitres dans un seul PDF. Mettez les fichiers dans l’ordre de lecture avant fusion ; des noms clairs facilitent le repérage des documents similaires.",
+            "faq": [
+                "La fusion uniformise-t-elle la taille des pages ?",
+                "Pas nécessairement. Vérifiez dimensions et orientation aux transitions entre documents. Si un format uniforme est indispensable, préparez les pages sources avant fusion au lieu de supposer un redimensionnement automatique."
+            ],
+            "family": "pdf"
+        },
+        "split-pdf": {
+            "intro": "Extrayez uniquement les pages utiles à un destinataire. Vérifiez leurs positions réelles dans le PDF : les numéros imprimés peuvent différer du comptage du lecteur.",
+            "faq": [
+                "Comment éviter de sélectionner les mauvaises pages ?",
+                "Repérez le début et la fin de chaque plage dans la source. Couvertures et inserts non numérotés décalent le comptage. Contrôlez ensuite les omissions et les pages qui auraient dû être exclues."
+            ],
+            "family": "pdf"
+        },
+        "compress-pdf": {
+            "intro": "Allégez un PDF sans rendre son contenu important illisible. Les scans riches en images ne réagissent pas comme les documents composés surtout de texte ou de dessins vectoriels.",
+            "faq": [
+                "Pourquoi le fichier diminue-t-il très peu ?",
+                "Il peut déjà être optimisé ou contenir peu d’images compressibles. Des réglages plus forts peuvent sacrifier du détail. Comparez petits caractères et schémas avant de retenir la version réduite."
+            ],
+            "family": "pdf"
+        },
+        "encrypt-decrypt-pdf": {
+            "intro": "Utilisez un mot de passe pour limiter l’accès à un PDF. Protégez ou déverrouillez uniquement les fichiers que vous êtes autorisé à traiter et gardez une sauvegarde.",
+            "faq": [
+                "L’outil retrouve-t-il un mot de passe inconnu ?",
+                "Ne comptez pas sur une récupération. Le déverrouillage nécessite normalement le bon mot de passe et une autorisation. Testez la copie protégée dans un lecteur et transmettez le secret séparément du fichier."
+            ],
+            "family": "pdf"
+        },
+        "ocr-pdf": {
+            "intro": "L’OCR reconnaît les caractères des scans pour faciliter recherche et réutilisation. Des pages nettes et droites, avec la langue appropriée, demandent généralement moins de corrections.",
+            "faq": [
+                "Pourquoi certains mots sont-ils mal reconnus ?",
+                "Flou, inclinaison, écriture manuscrite et caractères similaires peuvent tromper la reconnaissance. Comparez noms, décimales et références au scan. Relisez avant de traiter le résultat comme un document fiable."
+            ],
+            "family": "pdf"
+        },
+        "rotate-pdf": {
+            "intro": "Corrigez les pages renversées ou tournées avant partage. Déterminez si la même rotation concerne tout le document ou seulement quelques pages mal numérisées.",
+            "faq": [
+                "Pourquoi l’orientation correcte disparaît-elle à la réouverture ?",
+                "Une rotation temporaire du lecteur n’est pas forcément enregistrée. Téléchargez le PDF traité, fermez-le, puis rouvrez cette nouvelle copie pour vérifier que l’orientation persiste hors de la session initiale."
+            ],
+            "family": "pdf"
+        },
+        "watermark-pdf": {
+            "intro": "Indiquez qu’un PDF est un brouillon ou précisez son usage. Choisissez position et opacité sans masquer tableaux, petits caractères ou signatures.",
+            "faq": [
+                "Un filigrane empêche-t-il la copie ?",
+                "Il indique un statut ou une propriété, sans contrôler l’accès. Ce n’est pas non plus une méthode de caviardage : un texte recouvert peut rester récupérable. Vérifiez contraste et placement sur plusieurs pages."
+            ],
+            "family": "pdf"
+        },
+        "compress-image": {
+            "intro": "Allégez vos images pour le web ou les pièces jointes. Comparez simultanément poids et détail visible plutôt que de chercher le fichier le plus petit à tout prix.",
+            "faq": [
+                "Faut-il réduire la qualité ou les dimensions ?",
+                "Si les dimensions dépassent largement l’affichage prévu, réduisez-les d’abord. Ajustez ensuite la qualité si possible. Les logos et petits textes peuvent se dégrader plus vite que les photographies."
+            ],
+            "family": "image"
+        },
+        "image-to-jpg": {
+            "intro": "Choisissez le JPG pour des photographies largement compatibles. Prévoyez le fond lorsque la source est transparente, car ce format ne conserve pas la transparence.",
+            "faq": [
+                "Que devient un fond transparent ?",
+                "Il devient une couleur opaque. Vérifiez le réglage de fond proposé et le résultat téléchargé dans votre composition. Gardez un original PNG ou un format adapté si la transparence reste utile ailleurs."
+            ],
+            "family": "image"
+        },
+        "image-to-png": {
+            "intro": "Utilisez le PNG pour des graphismes ou des pixels transparents. La conversion conserve les détails disponibles sans corriger les pertes déjà présentes dans un JPG.",
+            "faq": [
+                "Convertir un JPG en PNG supprime-t-il les défauts ?",
+                "Non. Les blocs et halos appartiennent déjà à l’image source. Le PNG peut simplement les conserver dans un fichier plus lourd. Préférez le graphisme original ou une source de meilleure qualité."
+            ],
+            "family": "image"
+        },
+        "resize-image": {
+            "intro": "Redimensionnez selon les pixels exigés par le site, profil ou document cible. Définissez largeur et hauteur et conservez les proportions lorsque vous voulez éviter les déformations.",
+            "faq": [
+                "Pourquoi l’image est-elle étirée ?",
+                "Modifier indépendamment largeur et hauteur change les proportions. Utilisez un redimensionnement proportionnel si disponible. Pour une forme imposée, recadrez d’abord plutôt que d’étirer toute l’image."
+            ],
+            "family": "image"
+        },
+        "crop-image": {
+            "intro": "Recadrez pour enlever des bords inutiles ou adapter la composition. Gardez assez d’espace autour des visages, légendes et autres détails qui risqueraient d’être coupés.",
+            "faq": [
+                "Puis-je récupérer la partie supprimée ?",
+                "Il faut généralement l’original conservé ou un éditeur qui le préserve. Le fichier recadré contient normalement seulement la zone choisie. Enregistrez-le sous un autre nom et gardez l’image complète."
+            ],
+            "family": "image"
+        },
+        "watermark-image": {
+            "intro": "Ajoutez une marque identifiable sans cacher le sujet. Prévisualisez-la sur les parties claires et sombres, puis à la taille finale d’affichage.",
+            "faq": [
+                "Où placer le filigrane ?",
+                "Un coin est discret mais facile à recadrer. Une grande marque centrale gêne davantage la lecture. Choisissez un emplacement lisible qui préserve les détails essentiels ; aucun placement ne garantit l’impossibilité de copie."
+            ],
+            "family": "image"
+        },
+        "image-converter": {
+            "intro": "Choisissez un format accepté par l’application destinataire. Vérifiez avant conversion si la source dépend de la transparence ou d’une animation.",
+            "faq": [
+                "Toutes les caractéristiques sont-elles conservées ?",
+                "Pas toujours. Un format statique peut perdre l’animation et le JPG ne garde pas les pixels transparents. Les métadonnées peuvent aussi varier. Contrôlez le fichier téléchargé plutôt que son extension seule."
+            ],
+            "family": "image"
+        },
+        "blur-image": {
+            "intro": "Le flou peut atténuer des détails gênants ou modifier l’attention portée à l’image. Examinez la zone à taille réelle pour repérer les contours restés visibles.",
+            "faq": [
+                "Le flou suffit-il à cacher des informations privées ?",
+                "Ne comptez pas sur un léger flou pour un texte sensible ou des détails identifiants. Employez un véritable caviardage si nécessaire et inspectez l’export. Gardez l’original non modifié confidentiel."
+            ],
+            "family": "image"
+        },
+        "word-to-jpg": {
+            "intro": "Transformez les pages Word en images pour un aperçu visuel. Le résultat représente la page mais ne permet pas de modifier ses paragraphes comme du texte Word.",
+            "faq": [
+                "Peut-on rechercher le texte dans le JPG ?",
+                "Un JPG ordinaire ne contient pas la structure textuelle de Word. Une reconnaissance séparée peut être nécessaire. Préférez un PDF vérifié ou le DOCX pour la recherche, la copie et l’accessibilité."
+            ],
+            "family": "document"
+        },
+        "word-to-txt": {
+            "intro": "Extrayez le texte lorsque le contenu compte davantage que la présentation. Cette forme convient à l’analyse ou au transfert vers un éditeur sans les styles Word.",
+            "faq": [
+                "Pourquoi les images et styles ont-ils disparu ?",
+                "Le TXT stocke du texte, pas la mise en page ni les images incorporées. Les tableaux peuvent devenir de simples lignes. Gardez le DOCX si ces fonctions comptent et vérifiez l’ordre de lecture."
+            ],
+            "family": "document"
+        },
+        "text-to-word": {
+            "intro": "Créez un document Word modifiable depuis du texte brut. Vérifiez les sauts de paragraphe et l’encodage pour ne pas conserver des retours à la ligne indésirables.",
+            "faq": [
+                "La mise en page d’origine sera-t-elle recréée ?",
+                "Le texte brut ne décrit ni polices, ni colonnes, ni images. Ajoutez-les dans Word ou avec les contrôles proposés. Vérifiez titres et paragraphes avant d’appliquer un modèle final."
+            ],
+            "family": "document"
+        },
+        "merge-docx": {
+            "intro": "Réunissez plusieurs documents en un fichier modifiable. Définissez l’ordre des chapitres et repérez les sources qui emploient les mêmes noms de styles avec des présentations différentes.",
+            "faq": [
+                "Pourquoi les titres changent-ils après fusion ?",
+                "Des sources peuvent définir différemment un même style. En-têtes, sauts de section et numérotation interagissent aussi. Harmonisez les styles dans Word avant de considérer pagination et sommaire comme définitifs."
+            ],
+            "family": "document"
+        },
+        "split-docx": {
+            "intro": "Séparez Word en sections adaptées à votre travail. Repérez des limites significatives, comme les titres ou sauts explicites, avant de choisir la méthode proposée.",
+            "faq": [
+                "Une page Word est-elle une limite stable ?",
+                "La pagination dépend des polices, marges et logiciels. Une page visuelle n’est pas toujours une frontière structurelle. Vérifiez le début et la fin de chaque sortie ainsi que le maintien des titres avec leur contenu."
+            ],
+            "family": "document"
+        },
+        "csv-to-json": {
+            "intro": "Transformez un tableau CSV en enregistrements exploitables par une application. Nettoyez les en-têtes pour que chaque champ de sortie ait un sens distinct.",
+            "faq": [
+                "Les nombres et booléens auront-ils le bon type ?",
+                "Le CSV ne définit pas de types riches. Vérifiez chaînes, nombres, booléens et valeurs nulles selon le schéma cible. Gardez les identifiants comme texte pour préserver leurs zéros initiaux."
+            ],
+            "family": "data"
+        },
+        "json-to-csv": {
+            "intro": "Exportez des enregistrements JSON pour un tableur. Un tableau d’objets de même structure se convertit plus clairement qu’un mélange d’objets, listes et valeurs simples.",
+            "faq": [
+                "Que deviennent les objets et tableaux imbriqués ?",
+                "Le CSV est plat et nécessite une règle d’aplatissement ou de sérialisation. Testez un enregistrement imbriqué avant l’ensemble. Vérifiez que des chemins différents ne créent pas des noms de colonnes ambigus."
+            ],
+            "family": "data"
+        },
+        "csv-viewer": {
+            "intro": "Inspectez le CSV avant import. Contrôlez alignement des en-têtes, caractères particuliers et lignes contenant des champs entre guillemets plutôt que de vous limiter au texte brut.",
+            "faq": [
+                "Le CSV calcule-t-il des formules de tableur ?",
+                "Il contient du texte et des valeurs, sans modèle de calcul de classeur. Le lecteur peut différer d’Excel. Examinez les valeurs ressemblant à des formules avant d’ouvrir des données non fiables dans un tableur."
+            ],
+            "family": "data"
+        },
+        "excel-to-csv": {
+            "intro": "Exportez les données d’une feuille pour un système qui attend un tableau simple. Choisissez la feuille et les colonnes utiles : le CSV ne représente pas tout un classeur.",
+            "faq": [
+                "Formules, styles et onglets sont-ils conservés ?",
+                "Le CSV ne possède ni onglets ni styles de cellules. Vérifiez les valeurs exportées et le traitement des formules. Exportez séparément les feuilles utiles si possible et gardez l’original Excel."
+            ],
+            "family": "data"
+        },
+        "csv-to-excel": {
+            "intro": "Placez les données CSV dans un classeur pour les lire et les présenter. Vérifiez d’abord séparateurs et en-têtes, puis l’interprétation des identifiants et dates.",
+            "faq": [
+                "Pourquoi 00123 devient-il 123 ?",
+                "Une interprétation numérique supprime les zéros initiaux. Traitez les codes comme texte et contrôlez les identifiants longs. Des zéros déjà perdus à la source ne reviennent pas en changeant l’apparence des cellules."
+            ],
+            "family": "data"
+        },
+        "csv-to-sql": {
+            "intro": "Préparez des lignes pour un import en base. Faites correspondre noms de colonnes et types à la table cible, puis examinez un petit exemple des instructions produites.",
+            "faq": [
+                "Puis-je exécuter directement le SQL en production ?",
+                "Testez d’abord dans une base jetable ou une transaction. Vérifiez guillemets, valeurs nulles, doublons de clés et tables visées. Un script produit ne garantit pas sa compatibilité avec votre schéma."
+            ],
+            "family": "data"
+        },
+        "sql-to-excel": {
+            "intro": "Transformez les instructions de données prises en charge en classeur. Distinguez les enregistrements présents dans un export des requêtes qui nécessitent une base en fonctionnement.",
+            "faq": [
+                "Une instruction SELECT suffit-elle à produire mes données ?",
+                "Une requête décrit comment lire des enregistrements sans les contenir. Exportez les résultats depuis la base si nécessaire. Vérifiez les entrées acceptées sans supposer une connexion ou l’exécution de SQL arbitraire."
+            ],
+            "family": "data"
+        },
+        "json-to-excel": {
+            "intro": "Examinez des enregistrements JSON dans un tableur. Définissez la correspondance des chemins imbriqués et testez des objets avec des champs absents.",
+            "faq": [
+                "Pourquoi certaines cellules sont-elles vides ?",
+                "Une propriété peut être absente ou nulle. Comparez l’enregistrement source à sa ligne. Vérifiez le traitement des tableaux et objets imbriqués avant d’en déduire que des données métier manquent."
+            ],
+            "family": "data"
+        },
+        "markdown-to-excel": {
+            "intro": "Transférez un tableau Markdown vers un classeur. Vérifiez séparateurs d’en-tête, barres verticales échappées et contenu multilignes ; un paragraphe n’est pas automatiquement un tableau.",
+            "faq": [
+                "Pourquoi une cellule se sépare-t-elle en deux colonnes ?",
+                "Une barre verticale peut délimiter une colonne. Contrôlez son échappement et comparez la ligne d’origine. Simplifiez la mise en forme et vérifiez le nombre attendu de cellules sur toutes les lignes."
+            ],
+            "family": "data"
+        },
+        "excel-to-markdown": {
+            "intro": "Convertissez une petite table de feuille en texte pour la documentation. Limitez la plage afin de garder le résultat lisible dans un dépôt ou un article.",
+            "faq": [
+                "Les graphiques et couleurs seront-ils reproduits ?",
+                "Un tableau Markdown de base contient du texte en lignes et colonnes, pas tout le modèle visuel d’Excel. Exportez les graphiques séparément et expliquez le sens porté par les couleurs. Prévisualisez dans le moteur cible."
+            ],
+            "family": "data"
+        },
+        "merge-excel": {
+            "intro": "Décidez si les feuilles doivent rester distinctes ou si leurs lignes doivent être réunies. Alignez le sens des colonnes : des positions identiques ne garantissent pas des données compatibles.",
+            "faq": [
+                "Comment éviter de mélanger des colonnes différentes ?",
+                "Comparez noms et types dans chaque source. Une date peut occuper la position d’un montant ailleurs. Testez deux fichiers et contrôlez lignes, doublons et totaux avant de retenir la fusion."
+            ],
+            "family": "data"
+        },
+        "split-excel": {
+            "intro": "Divisez un classeur selon votre besoin. Examinez d’abord les dépendances des formules vers d’autres feuilles ou des lignes situées hors de la sélection.",
+            "faq": [
+                "Les formules fonctionneront-elles après division ?",
+                "Certaines références peuvent viser des cellules absentes. Inspectez résultats et références externes dans chaque fichier. Gardez l’original et envisagez des copies vérifiées ne contenant que les valeurs si les calculs actifs sont inutiles."
+            ],
+            "family": "data"
+        },
+        "json-to-yaml": {
+            "intro": "Représentez des données JSON en YAML pour une configuration compatible. Vérifiez les chaînes ressemblant à des booléens, dates ou nombres selon l’analyseur cible.",
+            "faq": [
+                "Les commentaires peuvent-ils être conservés ?",
+                "Le JSON standard ne contient pas de commentaires à transférer. Ajoutez-les après vérification du YAML et séparez les annotations manuelles des données générées si de nouveaux exports risquent de les écraser."
+            ],
+            "family": "developer"
+        },
+        "yaml-to-json": {
+            "intro": "Convertissez le YAML structuré en JSON strict. Contrôlez indentation et chaînes entre guillemets avant de chercher une incohérence dans la sortie.",
+            "faq": [
+                "Pourquoi commentaires et alias changent-ils ?",
+                "Le JSON représente les données sans commentaires ni syntaxe d’ancrage YAML. Comparez valeurs résolues et types plutôt qu’une reproduction littérale. Vérifiez aussi les clés répétées et erreurs de lecture dans la source."
+            ],
+            "family": "developer"
+        },
+        "json-to-xml": {
+            "intro": "Créez du XML pour une intégration qui attend des éléments balisés. Définissez la racine et la représentation des tableaux avant d’exploiter le résultat.",
+            "faq": [
+                "Tout XML produit conviendra-t-il à mon API ?",
+                "Non. Un service peut exiger schéma, espace de noms, ordre des éléments ou attributs précis. Comparez à un exemple accepté et validez les contraintes du destinataire avant de transmettre de vraies données."
+            ],
+            "family": "developer"
+        },
+        "json-formatter": {
+            "intro": "Mettez le JSON en forme pour lire les structures imbriquées et repérer les erreurs de syntaxe. Une meilleure lisibilité ne valide pas le schéma de votre application.",
+            "faq": [
+                "Pourquoi commentaires et virgules finales sont-ils refusés ?",
+                "Ils n’appartiennent pas au JSON standard. Retirez-les ou employez une variante explicitement acceptée. Mettez les chaînes entre guillemets et distinguez validation syntaxique et contrôle des clés ou types obligatoires."
+            ],
+            "family": "developer"
+        },
+        "base64-encoder": {
+            "intro": "Encodez des octets en texte ou décodez une représentation Base64. Choisissez la variante attendue par le destinataire et gardez l’encodage des caractères pour les textes multilingues.",
+            "faq": [
+                "Le Base64 protège-t-il un secret ?",
+                "Non. C’est un encodage réversible, pas un chiffrement. Une personne disposant de la valeur peut normalement la décoder. Ne publiez pas d’identifiants encodés dans des journaux ou captures d’écran."
+            ],
+            "family": "developer"
+        },
+        "hash-generator": {
+            "intro": "Calculez une empreinte pour comparer un contenu exact. Un détail invisible, comme un saut de ligne ou un encodage différent, peut modifier le résultat.",
+            "faq": [
+                "Peut-on déchiffrer une empreinte pour récupérer le fichier ?",
+                "Une empreinte n’est pas une copie chiffrée et ne restaure pas le fichier. Comparez le même algorithme appliqué aux mêmes octets. Pour l’authenticité, obtenez l’empreinte attendue auprès d’une source fiable."
+            ],
+            "family": "developer"
+        },
+        "uuid-generator": {
+            "intro": "Produisez des identifiants pour des enregistrements ou tests. Vérifiez la version UUID attendue et réutilisez la même valeur lorsque vous désignez le même objet.",
+            "faq": [
+                "Un UUID peut-il servir de mot de passe ?",
+                "Un identifiant ne remplace ni authentification ni autorisation. L’application doit vérifier les droits d’accès. Imposez aussi l’unicité en stockage plutôt que de supposer que le format évite tous les conflits."
+            ],
+            "family": "developer"
+        },
+        "timestamp": {
+            "intro": "Passez d’un horodatage machine à une date lisible. Identifiez d’abord l’unité et le fuseau ; une valeur correcte dans la mauvaise unité peut désigner une autre époque.",
+            "faq": [
+                "Pourquoi la date est-elle décalée de décennies ou d’heures ?",
+                "Secondes et millisecondes diffèrent d’un facteur mille. Un décalage horaire indique souvent le fuseau. Vérifiez ces deux points avec une référence connue, surtout autour des changements d’heure."
+            ],
+            "family": "developer"
+        },
+        "html-previewer": {
+            "intro": "Prévisualisez du HTML pour examiner sa structure et son apparence. Utilisez un exemple non sensible : l’aperçu ne teste pas entièrement les ressources ni le comportement du site déployé.",
+            "faq": [
+                "Pourquoi l’aperçu diffère-t-il de mon site ?",
+                "Styles, polices, scripts et chemins relatifs peuvent manquer dans l’extrait. Testez la page finale dans son environnement réel et sur mobile. Un aperçu ne constitue pas un assainissement du HTML non fiable."
+            ],
+            "family": "developer"
+        },
+        "compare-text-online": {
+            "intro": "Comparez des versions pour repérer ajouts, suppressions et modifications. Décidez si espaces et casse comptent avant d’interpréter les différences affichées.",
+            "faq": [
+                "Un texte identique prouve-t-il que les documents sont identiques ?",
+                "Seuls le texte fourni et les règles choisies sont comparés. Mise en forme, images et métadonnées peuvent différer. Pour des fichiers exacts, comparez octets ou empreintes fiables plutôt qu’un simple affichage textuel."
+            ],
+            "family": "developer"
+        },
+        "file-encryptor": {
+            "intro": "Essayez un cycle complet de chiffrement puis déchiffrement sur un fichier jetable. Gardez mot de passe et original disponibles jusqu’à la vérification de la récupération.",
+            "faq": [
+                "Tout logiciel peut-il ouvrir le fichier chiffré ?",
+                "Il faut un mécanisme de déchiffrement compatible, pas seulement le mot de passe. Testez le format avec le destinataire. Renommer l’extension ne déchiffre pas le contenu et ne rend pas un logiciel compatible."
+            ],
+            "family": "security"
+        },
+        "password-generator": {
+            "intro": "Créez un mot de passe unique conforme aux règles du site cible. Privilégiez longueur et imprévisibilité, puis enregistrez-le dans un gestionnaire plutôt que de réutiliser des variantes mémorisables.",
+            "faq": [
+                "Faut-il modifier le résultat pour le mémoriser ?",
+                "Une fin familière ou des substitutions prévisibles peuvent l’affaiblir. Réglez les caractères autorisés puis gardez si possible la valeur produite. Ne réutilisez jamais un mot de passe de démonstration public."
+            ],
+            "family": "security"
+        },
+        "pdf-to-epub": {
+            "intro": "L’EPUB adapte la lecture à diverses largeurs d’écran. Un PDF à colonnes ou à mise en page complexe peut demander davantage de corrections qu’un texte continu.",
+            "faq": [
+                "Les numéros de page restent-ils utilisables ?",
+                "La pagination change selon police et écran. Vérifiez les chapitres et privilégiez les références structurelles. Si la position exacte sur la page compte, gardez le PDF avec l’EPUB plutôt que d’attendre une présentation identique."
+            ],
+            "family": "ebook"
+        },
+        "pdf-to-mobi": {
+            "intro": "Vérifiez la compatibilité de votre lecteur avant de créer un MOBI. Testez un chapitre, surtout si le PDF contient des colonnes, notes ou pages numérisées.",
+            "faq": [
+                "Le MOBI est-il adapté à mon lecteur ?",
+                "Cela dépend de l’appareil, de l’application et du mode de transfert. Consultez leurs exigences actuelles. EPUB ou PDF peuvent mieux convenir ; créer un MOBI ne garantit pas sa livraison ni son ouverture."
+            ],
+            "family": "ebook"
+        },
+        "html-to-epub": {
+            "intro": "Préparez du HTML avec des titres significatifs et un ordre logique. Vérifiez images et liens : une page locale peut dépendre de fichiers absents du contenu transmis.",
+            "faq": [
+                "Les éléments interactifs du site fonctionneront-ils ?",
+                "Ne supposez pas que scripts, formulaires et widgets seront utilisables dans une liseuse. Rendez le contenu essentiel lisible en texte et images. Contrôlez navigation et ressources hors ligne avant diffusion."
+            ],
+            "family": "ebook"
+        },
+        "markdown-to-word": {
+            "intro": "Transformez un brouillon Markdown en document Word modifiable. Repérez d’abord titres, listes, tableaux et code pour vérifier ensuite leurs équivalents dans Word.",
+            "faq": [
+                "Toutes les extensions Markdown sont-elles acceptées ?",
+                "Les moteurs diffèrent pour tableaux, cases à cocher et HTML intégré. Testez les fonctions réellement utilisées. Vérifiez le DOCX sans supposer que l’aperçu et le convertisseur appliquent les mêmes règles."
+            ],
+            "family": "document"
+        },
+        "word-to-markdown": {
+            "intro": "Transférez Word vers un format texte pour documentation ou suivi de versions. Titres et paragraphes simples demandent généralement moins de nettoyage que les mises en page complexes.",
+            "faq": [
+                "Que deviennent images flottantes et zones de texte ?",
+                "Markdown ne reproduit pas toutes les fonctions de Word. Vérifiez ordre de lecture et chemins des images, ainsi que les ressources à conserver séparément. Prévisualisez dans le moteur destinataire avant publication."
+            ],
+            "family": "document"
+        },
+        "word-to-latex": {
+            "intro": "Utilisez le LaTeX converti comme point de départ pour une composition structurée. Contrôlez séparément titres, tableaux et équations plutôt que d’attendre une traduction visuelle parfaite.",
+            "faq": [
+                "Le code produit compile-t-il sans vérification ?",
+                "Testez avec le compilateur et les paquets prévus. Caractères spéciaux, chemins d’images et tableaux complexes peuvent nécessiter des corrections. Modifiez la source LaTeX en gardant le DOCX pour comparaison."
+            ],
+            "family": "publishing"
+        },
+        "latex-to-pdf": {
+            "intro": "Compilez une source LaTeX en PDF partageable. Choisissez le compilateur disponible adapté aux polices et paquets du projet et vérifiez les ressources référencées.",
+            "faq": [
+                "Pourquoi une image ou un paquet manque-t-il ?",
+                "Le compilateur doit accéder à chaque dépendance. Un chemin local peut ne pas exister dans l’environnement de traitement. Lisez l’erreur, vérifiez noms et casse, puis testez une source minimale."
+            ],
+            "family": "publishing"
+        },
+        "ipynb-to-pdf": {
+            "intro": "Exportez un carnet pour partager une analyse sous forme fixe. Relisez Markdown, graphiques et sorties enregistrées et retirez les secrets ou informations de débogage temporaires.",
+            "faq": [
+                "L’export prouve-t-il une nouvelle exécution du carnet ?",
+                "Non. Des sorties enregistrées peuvent être anciennes. Réexécutez et vérifiez le carnet dans un environnement fiable si des résultats frais sont nécessaires. Inspectez ensuite le PDF pour repérer code ou graphiques coupés."
+            ],
+            "family": "publishing"
+        },
+        "add-audio-to-video": {
+            "intro": "Associez une vidéo à une piste audio autorisée. Déterminez si celle-ci remplace ou accompagne le son original, puis examinez les contrôles proposés.",
+            "faq": [
+                "Que faire si les durées diffèrent ?",
+                "Choisissez le comportement de découpe, répétition ou fin lorsqu’il est proposé. Ne présumez pas une synchronisation automatique. Contrôlez début et fin pour repérer silences, coupures et changements du son original."
+            ],
+            "family": "media"
+        },
+        "download-youtube-shorts": {
+            "intro": "Traitez les Shorts vous appartenant ou que vous avez le droit de télécharger. Vérifiez le lien direct et les sorties proposées sans supposer que toute vidéo publique est disponible.",
+            "faq": [
+                "Pourquoi une qualité est-elle indisponible ?",
+                "Les variantes dépendent de la source et du service. Un réglage ne crée pas les détails absents. Examinez les formats offerts et testez la lecture de la copie avant utilisation dans un autre projet."
+            ],
+            "family": "media"
+        },
+        "youtube-to-mp3": {
+            "intro": "Créez une copie audio uniquement avec les autorisations nécessaires. Vérifiez que la vidéo correspond au bon enregistrement, à la bonne langue et à la bonne version.",
+            "faq": [
+                "Pourquoi un MP3 plus lourd ne sonne-t-il pas mieux ?",
+                "Un débit supérieur ne restaure pas les détails absents de l’audio source. Comparez à l’écoute et choisissez une taille compatible. Bruit et distorsion de l’original peuvent rester dans le résultat."
+            ],
+            "family": "media"
+        },
+        "youtube-transcript": {
+            "intro": "Utilisez une transcription pour parcourir un contenu parlé. Vérifiez la langue et comparez les passages difficiles à l’enregistrement, surtout avec des sous-titres automatiques.",
+            "faq": [
+                "Puis-je citer sans écouter l’original ?",
+                "Vérifiez d’abord la citation dans l’audio. Noms, nombres, ponctuation et voix superposées peuvent être mal transcrits. Notez le moment correspondant pour contrôler une citation importante dans son contexte."
+            ],
+            "family": "media"
+        },
+        "invoice-generator": {
+            "intro": "Préparez la facture à partir de coordonnées et de lignes vérifiées. Contrôlez quantités, prix unitaires, devise et ajustements avant de relire le total.",
+            "faq": [
+                "La facture respecte-t-elle automatiquement les règles fiscales locales ?",
+                "Un modèle ne couvre pas nécessairement toute juridiction. Vérifiez identifiants, numérotation, traitement fiscal et mentions exigées dans votre situation. Contrôlez vous-même montants et coordonnées de paiement dans l’export."
+            ],
+            "family": "business"
+        },
+        "resume-builder": {
+            "intro": "Présentez une expérience pertinente pour le poste visé. Privilégiez des réalisations précises et vérifiables et contrôlez vos coordonnées avant de travailler l’apparence.",
+            "faq": [
+                "Faut-il inclure tous mes anciens emplois ?",
+                "Privilégiez les expériences utiles et clarifiez dates et responsabilités. Gardez des affirmations exactes sans ajouter une compétence suggérée par un modèle. Vérifiez lisibilité du texte et ordre de lecture avant candidature."
+            ],
+            "family": "business"
+        },
+        "cover-letter": {
+            "intro": "Rédigez autour du poste, de l’employeur et de preuves concrètes de votre adéquation. Un exemple vécu apporte davantage qu’une formule générale sur votre motivation.",
+            "faq": [
+                "Puis-je envoyer la même lettre partout ?",
+                "Adaptez organisation, poste et exemples. Vérifiez qu’aucun ancien destinataire ne reste. Gardez la lettre cohérente avec le CV et retirez toute affirmation que vous ne pourriez pas expliquer honnêtement en entretien."
+            ],
+            "family": "business"
+        },
+        "contract-generator": {
+            "intro": "Précisez parties, périmètre, paiements et dates avant rédaction. Le texte produit reste un brouillon qui doit refléter l’accord réel entre les personnes concernées.",
+            "faq": [
+                "Le contrat produit est-il forcément juridiquement adapté ?",
+                "Non. Cela dépend des faits, de la juridiction et des exigences applicables. Clarifiez les ambiguïtés et obtenez une vérification juridique adaptée si nécessaire. Un modèle ne comble pas automatiquement les obligations manquantes."
+            ],
+            "family": "business"
+        },
+        "ai-text": {
+            "intro": "Précisez public, objectif et structure attendue pour le brouillon. Séparez faits vérifiés et consignes de style afin de comparer le texte à une demande claire.",
+            "faq": [
+                "Comment obtenir un texte moins générique ?",
+                "Ajoutez contexte concret, exemple utile et points indispensables. Demandez une révision ciblée plutôt que davantage d’adjectifs vagues. Retirez les détails inventés et adaptez le langage au lecteur prévu."
+            ],
+            "family": "ai"
+        },
+        "ai-image": {
+            "intro": "Décrivez sujet, composition et usage prévu de l’image. Distinguez détails essentiels et style facultatif pour orienter clairement les révisions.",
+            "faq": [
+                "Que vérifier avant publication ?",
+                "Inspectez mains, petits textes, logos, objets répétés et détails trompeurs. Examinez conditions du service et autorisations nécessaires. Une image convaincante ne prouve ni son exactitude ni vos droits de publication."
+            ],
+            "family": "ai"
+        },
+        "ai-pdf-summary": {
+            "intro": "Utilisez le résumé pour vous orienter dans un document, sans remplacer ses preuves. Définissez les questions importantes et gardez le PDF pour vérifier les affirmations.",
+            "faq": [
+                "Le résumé peut-il omettre une réserve importante ?",
+                "Oui. Comparez conclusions, dates, chiffres et exceptions aux pages sources. Examinez directement scans et tableaux difficiles. Ne prenez pas une décision importante sur la seule base d’un résumé généré."
+            ],
+            "family": "ai"
+        }
+    }
+}

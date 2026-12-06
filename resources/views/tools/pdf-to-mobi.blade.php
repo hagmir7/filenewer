@@ -433,46 +433,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-6">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @foreach([
-            ['What is the difference between .mobi and .epub output?', 'MOBI uses Calibre for conversion and produces a
-            native Kindle format with 5-star quality — preserving headings, images, tables, and metadata precisely. EPUB
-            is a universal open format readable on Apple Books, Kobo, and most eReaders, but it uses a lighter
-            conversion path. Choose MOBI for Kindle, EPUB for everything else.'],
-            ['How do I read the MOBI file on my Kindle?', 'You can send the .mobi file to your personal Kindle email
-            address (found in your Amazon account settings) and it will appear in your library wirelessly.
-            Alternatively, connect your Kindle via USB and copy the file to the "documents" folder.'],
-            ['Can I convert a password-protected PDF?', 'Yes. Enter the PDF password in the "PDF password" field before
-            converting. The password is used only to unlock the file for conversion and is never stored or logged.'],
-            ['What metadata fields are embedded?', 'The title, author, and language fields are written directly into the
-            eBook metadata. This means the book title and author name appear correctly in your Kindle library instead of
-            a generic filename.'],
-            ['Is my PDF safe and private?', 'All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently
-            deleted
-            after processing. We never read, share, or store your content. PDF passwords are used only during conversion
-            and are not retained.'],
-            ] as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 <x-tools-section />
 <style>

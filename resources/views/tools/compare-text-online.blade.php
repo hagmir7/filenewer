@@ -492,44 +492,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-3 sm:px-6 lg:px-8">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @foreach([
-            ['What does this tool do?','It compares two pieces of text or two files and highlights the differences
-            line-by-line, word-by-word, character-by-character, or sentence-by-sentence. You get a similarity
-            percentage, stats on what was added/removed/changed, and a visual diff.'],
-            ['What compare modes are supported?','Four: Line (best for code, config, documents), Word (best for prose
-            and essays), Char (fine-grained string diff), and Sentence (best for paragraphs and articles).'],
-            ['What view formats can I use?','Side by side (two-column view with A and B next to each other), Unified
-            (Git-style single column), Inline (HTML diff with highlights), and Raw JSON (structured array of changes for
-            developers).'],
-            ['Can I ignore case or whitespace?','Yes — toggle Ignore case, Ignore whitespace, and Ignore blank lines to
-            tune what counts as a real difference. Useful when comparing code that has formatting changes but the same
-            logic.'],
-            ['Is my content safe and private?','All uploads use TLS 1.3 / HTTPS encryption in transit. and are
-            permanently
-            deleted after processing. We never read, share or store your content.'],
-            ] as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 {{-- ══ RELATED TOOLS ══ --}}
 <x-tools-section />

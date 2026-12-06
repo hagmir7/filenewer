@@ -358,45 +358,7 @@ tags:
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-6">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @foreach([
-            ['Why convert YAML to JSON?','Many APIs, JavaScript apps, and configuration tools expect JSON specifically.
-            Converting YAML configs to JSON lets you feed them into systems that do not natively understand YAML, or use
-            them with browser/Node.js code that natively parses JSON.'],
-            ['What about multi-document YAML files?','Multi-document YAML files (separated by `---`) are automatically
-            merged into a single JSON array, with each document becoming an array element. The "Documents" stat in the
-            result tells you how many documents were detected.'],
-            ['How are YAML-specific features handled?','Anchors and aliases (`&name` / `*name`) are resolved inline so
-            the JSON output is fully self-contained. Timestamps are converted to ISO 8601 strings. YAML
-            "yes/no/on/off" become true/false. Null variants (`null`, `~`, empty) all become JSON null.'],
-            ['Should I escape non-ASCII characters?','By default, accents and emoji are kept as-is for readability.
-            Enable "Escape non-ASCII" if you need pure 7-bit ASCII output (`café` → `caf\\\u00e9`) for systems that
-            do not handle UTF-8 cleanly.'],
-            ['Is my data safe and private?','All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently
-            deleted
-            after processing. We never read, share or store your content.'],
-            ] as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 <x-tools-section />
 <style>

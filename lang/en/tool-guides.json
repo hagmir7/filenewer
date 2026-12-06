@@ -1,0 +1,728 @@
+{
+    "heading": "Practical guide and tips",
+    "faq_heading": "Frequently asked questions",
+    "families": {
+        "pdf": {
+            "paragraphs": [
+                "Keep the original PDF and work on a copy. Before starting, open it in a reader and check its page count, orientation, and whether you can select the text. A scanned page is an image even when it looks like typed text. This difference matters when you need editable output rather than a document that simply looks the same.",
+                "Choose settings for the result you actually need, then try a small representative document before processing a large one. Include a page with a table, an image, and unusual characters in that trial. After downloading, compare the beginning, middle, and end against the source. Check page order, cropped edges, legibility, and any links that matter to your workflow."
+            ],
+            "faqs": [
+                [
+                    "Why does a PDF fail to process?",
+                    "First confirm that the file opens normally in a PDF reader. A password requirement, damaged download, or file larger than the interface accepts can prevent processing. Try a smaller, unprotected copy that you are authorized to use. If that works, check the original document rather than repeatedly submitting the same file. Changing its extension does not repair a damaged PDF."
+                ],
+                [
+                    "Should I delete the original after downloading?",
+                    "Keep it until you have checked the result in the application where it will be used. PDF operations can affect forms, annotations, bookmarks, or signatures differently. A digitally signed document may need a new signature after modification. Save the output under a new name so you can compare versions and return to the source if something important is missing."
+                ]
+            ]
+        },
+        "document": {
+            "paragraphs": [
+                "Start with a copy of the document and decide whether you need editable content or a fixed visual result. Word documents describe paragraphs and styles; PDFs and page images describe a page more rigidly. Moving between these formats can change line wrapping, page breaks, and the way tables are represented. A successful download alone does not establish that every detail survived.",
+                "Before processing, accept or reject tracked changes in your source application and check headers, footers, and blank pages. Use a short sample that contains your most complicated layout. Afterward, open the result in the intended editor or viewer and inspect lists, accented characters, tables, and image placement. Save the source separately so that later revisions do not depend on converting the output back."
+            ],
+            "faqs": [
+                [
+                    "Why does the layout look different in another editor?",
+                    "Editors can use different fonts, spacing rules, and page measurements. A missing font may be substituted, moving text onto another line or page. Compare with the source using the same page size and available fonts. For sharing a fixed appearance, check a PDF export; for ongoing editing, keep an editable original and review any substituted formatting."
+                ],
+                [
+                    "What should I check before sharing the result?",
+                    "Read the first and last page and at least one complex section. Verify table boundaries, numbered lists, links, and any content that should remain private. Plain text and image outputs cannot retain all Word features. If the document is important, ask the recipient to confirm it opens correctly before treating the converted copy as the only version."
+                ]
+            ]
+        },
+        "data": {
+            "paragraphs": [
+                "A useful data conversion preserves meaning, not just the number of rows. Identify the header row, field separator, text encoding, and how empty values are represented before starting. Keep account numbers, postal codes, and identifiers as text when leading zeros matter. Values such as 0012, an empty string, and a missing value may need different treatment in the receiving system.",
+                "Test with a few representative records, including quoted text, non-English characters, dates, and decimal amounts. Compare the output field names and row count with the source. Then import that sample into the actual destination application. A file that opens successfully can still contain dates interpreted in a different order or numbers rounded unexpectedly. Keep the original export and record any settings used so that the conversion can be repeated."
+            ],
+            "faqs": [
+                [
+                    "Why are columns shifted or characters unreadable?",
+                    "A separator inside a quoted field should stay inside that field. Check whether the source uses commas, semicolons, or tabs, and select matching options when offered. Garbled accents often indicate an encoding mismatch. Re-exporting from the source as UTF-8 can help. Inspect the first problematic record rather than manually moving entire columns, which can hide inconsistent rows."
+                ],
+                [
+                    "Can a converted file replace validation?",
+                    "No. Check required fields, unique identifiers, totals, and representative records against your own rules. Spreadsheet applications may reinterpret dates or long numbers when opening a file. For text that starts with a formula character, review how the destination handles it before opening untrusted data. Conversion prepares data for a workflow; it does not establish that the records are accurate."
+                ]
+            ]
+        },
+        "image": {
+            "paragraphs": [
+                "Choose an image result for its intended use: a web page, an email attachment, a document, or print. Pixel dimensions determine how much detail is available; file size determines how much data must be transferred. These are related but different. Reducing bytes does not always require changing width and height, and increasing dimensions cannot recover detail that was never captured.",
+                "Keep an untouched original and change one setting at a time. Compare the output at its actual display size and zoom in on small text, fine edges, gradients, and faces. Check transparent areas against both light and dark backgrounds when relevant. Save with a descriptive name that records the size or purpose. Repeatedly exporting an already compressed image can accumulate visible damage, so create new versions from the original."
+            ],
+            "faqs": [
+                [
+                    "Which image format should I choose?",
+                    "JPG is often useful for photographs when transparency is unnecessary. PNG is useful for sharp graphics and transparent areas, while WebP can suit modern web delivery. The best choice depends on what the receiving application accepts. Compare an actual export rather than assuming one format is always smaller. Converting a low-quality photo to PNG will not restore missing detail."
+                ],
+                [
+                    "Why does the saved image look softer or larger?",
+                    "A resize can change the available detail, and a lossy export can soften edges. Conversely, saving to a different format can increase file size without improving the picture. Compare dimensions as well as bytes, preserve the aspect ratio when appropriate, and export again from the original with a less aggressive setting. Check the downloaded file, since a scaled preview can be misleading."
+                ]
+            ]
+        },
+        "ebook": {
+            "paragraphs": [
+                "An ebook should be tested as reading material, not only as a downloaded file. A fixed page and a reflowable book organize content differently. When text reflows, line endings and page numbers can change with the reader's font size and screen width. Complex tables, columns, captions, and footnotes therefore deserve a closer check than a simple chapter of continuous prose.",
+                "Use a source with clear headings and a logical reading order whenever possible. After conversion, open the book in your intended reading application and try a larger font size. Inspect the table of contents, chapter boundaries, images, links, and paragraphs around page breaks. Check several sections rather than only the cover. Keep the source and the generated book separately, since editing the original is usually easier than repairing a converted ebook."
+            ],
+            "faqs": [
+                [
+                    "Why is the reading order wrong?",
+                    "A source page may place text in separate columns or position fragments visually rather than in reading order. Conversion can follow those fragments incorrectly. Test a chapter containing columns or sidebars and compare it with the original. For a scanned source, recognizable text may need to be created first; an image of a paragraph does not automatically become reflowable text."
+                ],
+                [
+                    "Will every reader show the book the same way?",
+                    "No. Reading applications differ in supported formats, fonts, and styling. Confirm the format accepted by your device or application before converting. A successful desktop preview does not guarantee the same layout on a phone or dedicated reader. Check navigation, image sizing, and a few long paragraphs on the actual device before distributing the book."
+                ]
+            ]
+        },
+        "developer": {
+            "paragraphs": [
+                "Use a small, non-sensitive example first and decide exactly what the output will be used for. Developer utilities can change a representation without changing its meaning, or produce a value that another system must interpret using the same rules. Whitespace, text encoding, escaping, and the difference between a number and a string can all affect the result even when the display looks familiar.",
+                "Keep the original input and compare the generated output with an expected example. When copying into source code, configuration, or an API request, check whether the receiving context needs additional escaping. Do not paste production credentials just to test a format. For repeated work, record the selected options and validate a sample in the target application so that the same assumptions are used consistently."
+            ],
+            "faqs": [
+                [
+                    "Why does valid output still fail in my application?",
+                    "Validity within one format does not guarantee compatibility with another system's schema or conventions. Check expected field names, types, character encoding, and any surrounding syntax. Copy the actual output rather than a truncated preview. Compare a minimal working example with your failing input and add complexity gradually to isolate the mismatch without changing unrelated settings."
+                ],
+                [
+                    "How can I verify the result?",
+                    "Use an independent check suited to the task: parse structured output, decode encoded text, compare a known digest, or inspect a converted date in the required timezone. Include empty input, non-English characters, and boundary cases relevant to your application. A utility can help produce a value, but your integration still determines whether that value has the intended meaning."
+                ]
+            ]
+        },
+        "security": {
+            "paragraphs": [
+                "Before handling important data, try the workflow with a disposable file or account. Security depends on the whole process: the device you use, how a secret is generated, where it is stored, and who receives it. A strong-looking password or an encrypted download does not protect a secret that is then shared in a public message or left on a shared computer.",
+                "Keep recovery information separately from protected material and use a trusted password manager for secrets you need again. When sharing a protected file, send its password through a separate channel. Verify that the intended recipient can use a test copy before transferring the only copy of important data. Check your organization's handling rules before placing sensitive information into any online tool, and retain an appropriate backup."
+            ],
+            "faqs": [
+                [
+                    "What if I lose a password?",
+                    "Do not assume that a tool can recover a forgotten secret. Recovery depends on the system involved and may be impossible for properly encrypted data. Store credentials safely before relying on them, and test a restore or decryption workflow with a sample. Keeping a password in the same unprotected folder as the file weakens the purpose of protecting it."
+                ],
+                [
+                    "Is one strong password enough for several accounts?",
+                    "Use a different password for each account. Reuse means that a breach at one service can put other accounts at risk. Length and unpredictability help, but storage and account recovery also matter. Where available, enable multi-factor authentication and review recovery options. Avoid sending real passwords in screenshots or support requests while diagnosing a problem."
+                ]
+            ]
+        },
+        "media": {
+            "paragraphs": [
+                "Start with media you own or are authorized to use. Confirm the exact source, language, and segment before processing; similar titles can lead to the wrong recording. A download or conversion cannot improve the quality of the original audio or video. Noise, clipping, missing speech, and low resolution can remain visible or audible in the output.",
+                "Test a short representative sample when possible. After processing, play the beginning, a section in the middle, and the ending in the application where the result will be used. Listen for volume changes and check synchronization where audio accompanies video. Save the result under a new name, keeping the source separate. For transcripts, compare names, figures, and technical terms directly with the recording before quoting or publishing them."
+            ],
+            "faqs": [
+                [
+                    "Why can a public link still fail?",
+                    "A source can require sign-in, restrict access by region, remove a track, or change availability after the link was copied. Confirm it plays normally in your browser and copy the direct media-page link again. Do not use a conversion tool to bypass access controls. If an authorized source remains unavailable, try your own local copy where the interface supports it."
+                ],
+                [
+                    "Does a higher output setting improve the source?",
+                    "A larger bitrate or resolution cannot recreate information missing from the recording. It can increase the output size without adding useful detail. Choose a setting appropriate to the source and destination, then check the actual result. Speech intelligibility, timing, and compatibility are often more useful checks than selecting the largest available output option."
+                ]
+            ]
+        },
+        "publishing": {
+            "paragraphs": [
+                "Treat a generated document as a reproducible export of its source. Keep the source text, notebook, or project together with any referenced assets. An export can fail when it depends on a file path, font, image, or package that exists only on your computer. Start with a minimal working sample and add the relevant content gradually when diagnosing a problem.",
+                "Before sharing the PDF, inspect headings, equations, code blocks, tables, and page breaks. Long lines can extend beyond the printable area even when compilation succeeds. Check that images are readable at normal zoom and that the document contains the intended version of any results. Save both source and output with clear names so that a later correction can be made at the source rather than by editing the finished PDF."
+            ],
+            "faqs": [
+                [
+                    "Why does an export work locally but fail here?",
+                    "The processing environment may not have the same dependencies, fonts, or local files. Relative paths and external resources also depend on how the source is packaged. Read the error message and reduce the input to the smallest failing example. Test a plain document first, then restore images, packages, and special formatting one at a time to identify the dependency."
+                ],
+                [
+                    "What should I inspect after a successful export?",
+                    "Check more than the first page. Look for clipped code, missing glyphs, incorrect equation numbering, unreadable plots, and tables split across pages. If results come from code, confirm when they were computed rather than assuming an export reran the analysis. Keep a reviewed copy for distribution and retain the editable source for future revisions."
+                ]
+            ]
+        },
+        "business": {
+            "paragraphs": [
+                "Prepare the facts before choosing wording or a layout. Names, dates, addresses, amounts, and reference numbers should come from records you can check. A polished document can still be incomplete or inaccurate. Use a sample first to see how long text, multiple items, and non-English characters fit, then replace the sample with the intended details.",
+                "Read the exported document from the recipient's perspective. Confirm who it is for, what action it requests, and which details need a response. Check totals and dates independently rather than trusting the appearance of a template. Keep an editable copy and a final export with distinct names. Before sharing, remove example text and information the recipient does not need, and verify that the file opens without clipped text or missing sections."
+            ],
+            "faqs": [
+                [
+                    "Is a generated document ready to send immediately?",
+                    "Review it first. Templates cannot know every fact about your situation, and a missing field may change the meaning of a sentence. Check spelling, amounts, references, and any promises or deadlines. For documents with legal, tax, or employment implications, obtain an appropriate review when needed. The tool helps prepare the document; it does not validate the underlying facts."
+                ],
+                [
+                    "How should I manage later changes?",
+                    "Keep the original details and an editable version so that corrections can be made consistently. Give each final export a recognizable version or date and check it before replacing an earlier copy. If a recipient has already acted on the document, explain any material correction clearly. Avoid silently changing a shared copy in a way that leaves people relying on different terms."
+                ]
+            ]
+        },
+        "ai": {
+            "paragraphs": [
+                "Give the task a clear purpose, audience, and constraints before generating a result. A short example of the style or structure you need is often more useful than a long list of vague adjectives. Leave out confidential information unless you have established that the service and your organization's rules allow it. A plausible result should still be treated as a draft.",
+                "Check the output against the original request and revise it in small steps. Verify names, dates, figures, quotations, and any factual claims using reliable sources. For images, inspect small details, text, and the suitability of the result for the intended audience. Keep a record of the prompt and important revisions so that you can explain how a final piece was produced and reproduce useful settings later."
+            ],
+            "faqs": [
+                [
+                    "Can I rely on generated facts or quotations?",
+                    "Verify them independently. Generative systems can produce confident wording that is inaccurate, incomplete, or invented. A reference that looks credible may not exist or may not support the claim. For consequential decisions, use the original sources and a qualified reviewer where appropriate. Correct errors before publishing rather than assuming fluent language establishes accuracy."
+                ],
+                [
+                    "Why does the result change between attempts?",
+                    "Generation can produce different wording or visual details even with similar instructions. Make the requirements concrete and identify which parts must remain unchanged. Revise a draft against a checklist instead of regenerating repeatedly without a goal. Check the interface for available controls, since model choice, limits, and editing features depend on the service actually connected to the tool."
+                ]
+            ]
+        }
+    },
+    "tools": {
+        "pdf-to-word": {
+            "family": "pdf",
+            "intro": "Convert a PDF when you need to revise its wording in Word. Check columns, tables, and headers afterward; editable output may not reproduce the original page exactly.",
+            "faq": [
+                "Why is the text still not editable?",
+                "The source may contain scanned images rather than text. Try the available OCR option or an OCR workflow first. Recognition still needs proofreading, especially for names, figures, and mixed-language pages."
+            ]
+        },
+        "pdf-to-excel": {
+            "family": "data",
+            "intro": "Extract PDF tables for calculations and analysis. Begin with one clearly structured table and compare its headers, row boundaries, and totals with the original page.",
+            "faq": [
+                "Why are some values in the wrong column?",
+                "PDFs position text visually rather than storing a spreadsheet grid. Merged headings, wrapped cells, and scanned pages can disrupt extraction. Check those rows manually before using formulas or importing the workbook."
+            ]
+        },
+        "pdf-to-jpg": {
+            "family": "pdf",
+            "intro": "Use JPG output for page previews and photo-based sharing. Each page becomes an image, so text search and editing are different from working with the PDF.",
+            "faq": [
+                "How do I keep small text readable?",
+                "Choose enough resolution for the intended display or print size, then inspect a downloaded page at normal viewing size. Avoid repeated JPG exports; create another version from the original PDF when changing quality."
+            ]
+        },
+        "pdf-to-png": {
+            "family": "pdf",
+            "intro": "PNG page images are useful for screenshots, diagrams, and sharp document previews. They represent the visible page rather than preserving editable text or interactive PDF fields.",
+            "faq": [
+                "Does PNG make a blurry scan sharper?",
+                "No. It can preserve the pixels it receives without JPG-style loss, but it cannot recreate missing detail. Improve the source scan if small text is unreadable and compare output dimensions before increasing file size."
+            ]
+        },
+        "word-to-pdf": {
+            "family": "document",
+            "intro": "Export a Word document to share a fixed page layout. Check fonts and page breaks before conversion, especially when the original uses a custom template.",
+            "faq": [
+                "Why has a paragraph moved to another page?",
+                "Font substitution, paper size, and paragraph spacing can change pagination. Review the PDF alongside the Word source and adjust the source settings if necessary. Check tables near page boundaries before sharing."
+            ]
+        },
+        "merge-pdf": {
+            "family": "pdf",
+            "intro": "Combine reports, receipts, or chapters into one PDF. Arrange the file list in reading order before merging; a clear filename scheme helps when several documents look similar.",
+            "faq": [
+                "Will merging make every page the same size?",
+                "Combining files does not necessarily normalize page dimensions or orientation. Check transitions between source documents in the result. If a consistent size is essential, prepare the source pages before merging rather than assuming automatic resizing."
+            ]
+        },
+        "split-pdf": {
+            "family": "pdf",
+            "intro": "Extract the pages needed for a specific recipient or task. Check the actual PDF page positions because printed page numbers may differ from the reader's count.",
+            "faq": [
+                "How can I avoid extracting the wrong pages?",
+                "Open the source and verify the first and last page of each intended range. Covers and unnumbered inserts affect counting. Review the downloaded extract for both missing pages and material that should have been excluded."
+            ]
+        },
+        "compress-pdf": {
+            "family": "pdf",
+            "intro": "Reduce a PDF for easier sharing while keeping important content readable. Image-heavy scans often behave differently from documents containing mostly text and vector graphics.",
+            "faq": [
+                "Why is the compressed PDF barely smaller?",
+                "The source may already be optimized or contain little compressible image data. Stronger settings can trade image detail for size. Compare small print and diagrams before accepting a smaller output, and keep the original."
+            ]
+        },
+        "encrypt-decrypt-pdf": {
+            "family": "pdf",
+            "intro": "Use PDF password controls when sharing a document with a limited audience. Work only with files you are authorized to protect or unlock, and retain a backup.",
+            "faq": [
+                "Can this recover an unknown PDF password?",
+                "Do not rely on it for password recovery. Unlocking normally requires the correct password and appropriate authorization. Test the protected output in a PDF reader and share its password separately from the file."
+            ]
+        },
+        "ocr-pdf": {
+            "family": "pdf",
+            "intro": "OCR recognizes characters in scanned pages so that their content can be searched or reused. Straight, clear scans with the appropriate recognition language usually need less correction.",
+            "faq": [
+                "Why are some recognized words wrong?",
+                "Blur, skewed pages, handwriting, and similar-looking characters can cause recognition errors. Compare names, decimal values, and reference numbers directly with the scan. OCR output should be proofread before it is used as a reliable record."
+            ]
+        },
+        "rotate-pdf": {
+            "family": "pdf",
+            "intro": "Correct sideways or upside-down pages before sharing a PDF. Decide whether every page needs the same change or only a few pages were scanned incorrectly.",
+            "faq": [
+                "Why does a page look correct only in my viewer?",
+                "A viewer's temporary rotation may not be saved to the document. Download the processed PDF, close it, and reopen that downloaded copy to confirm the intended orientation persists independently of the original viewing session."
+            ]
+        },
+        "watermark-pdf": {
+            "family": "pdf",
+            "intro": "Mark a PDF as a draft or identify its intended use. Choose a position and opacity that keep tables, small text, and signatures legible.",
+            "faq": [
+                "Does a watermark prevent copying?",
+                "A visible watermark communicates ownership or status but is not access control. Do not treat it as redaction either: covering text visually can leave underlying content recoverable. Inspect several pages to check contrast and placement."
+            ]
+        },
+        "compress-image": {
+            "family": "image",
+            "intro": "Make images lighter for web pages or attachments. Compare file size and visible detail together rather than targeting the smallest download regardless of quality.",
+            "faq": [
+                "Should I lower quality or resize first?",
+                "If the image is much larger than its display area, reducing dimensions can help. Then adjust output quality if available. Check logos and small text carefully, as they may show damage sooner than photographs."
+            ]
+        },
+        "image-to-jpg": {
+            "family": "image",
+            "intro": "Choose JPG for photographic images where broad compatibility matters. Consider the background first if the original has transparent areas, since JPG does not support transparency.",
+            "faq": [
+                "What happens to a transparent background?",
+                "It must become an opaque color in JPG. Check the available background setting and inspect the downloaded result against your intended layout. Keep a PNG or another suitable original if transparency is still needed elsewhere."
+            ]
+        },
+        "image-to-png": {
+            "family": "image",
+            "intro": "Use PNG when you need a widely supported format for graphics or transparent pixels. Conversion preserves available detail; it does not repair compression already visible in a JPG.",
+            "faq": [
+                "Will converting JPG to PNG remove artifacts?",
+                "No. Blocks or halos already present are part of the source image. PNG may retain them in a larger file. Start from the original artwork or a higher-quality source when you need cleaner edges."
+            ]
+        },
+        "resize-image": {
+            "family": "image",
+            "intro": "Resize to the pixel dimensions required by your website, profile, or document. Establish the intended width and height before exporting, and preserve proportions when distortion is unwanted.",
+            "faq": [
+                "Why does the image look stretched?",
+                "Changing width and height independently alters the aspect ratio. Use proportional resizing where available. If a fixed shape is required, crop to that shape first instead of stretching the entire image to fit."
+            ]
+        },
+        "crop-image": {
+            "family": "image",
+            "intro": "Crop away unwanted edges or compose an image for a particular frame. Leave enough space around faces, captions, and other details that could be cut off.",
+            "faq": [
+                "Can I recover the cropped area later?",
+                "Only from a retained original or an editing workflow that preserves it. A downloaded crop usually contains only the selected area. Save it under a new name and keep the full image for alternate compositions."
+            ]
+        },
+        "watermark-image": {
+            "family": "image",
+            "intro": "Add an identifying mark without hiding the subject. Preview it over both light and dark parts of the image, and check how it looks at the final display size.",
+            "faq": [
+                "Where should I place the watermark?",
+                "Choose a location that remains readable without covering essential detail. A corner is discreet but can be cropped away. A larger central mark is more intrusive. Neither placement guarantees that copying will be prevented."
+            ]
+        },
+        "image-converter": {
+            "family": "image",
+            "intro": "Select an output format supported by the application receiving the image. Check whether the source relies on transparency or animation before choosing a replacement format.",
+            "faq": [
+                "Will every feature survive a format change?",
+                "Not necessarily. A static format may lose animation, and JPG cannot retain transparent pixels. Metadata handling can also vary. Check the downloaded result rather than assuming that changing the extension preserves all source features."
+            ]
+        },
+        "blur-image": {
+            "family": "image",
+            "intro": "Blur can soften distracting details or change an image's visual emphasis. Review the selected region at full size so that important edges are not left exposed.",
+            "faq": [
+                "Is blur enough to hide private information?",
+                "Do not rely on a light blur for sensitive text or identifying details. Use a proper redaction workflow when disclosure matters, and inspect the final exported pixels. Keep the unedited original private rather than sharing both versions."
+            ]
+        },
+        "word-to-jpg": {
+            "family": "document",
+            "intro": "Turn Word pages into images for previews or visual sharing. The output is a picture of the page, so recipients cannot edit its paragraphs as Word text.",
+            "faq": [
+                "Can recipients search the image text?",
+                "An ordinary JPG does not contain Word's editable text structure. Separate recognition may be needed. Share a reviewed PDF or the original DOCX instead when text search, copying, or accessible document structure is important."
+            ]
+        },
+        "word-to-txt": {
+            "family": "document",
+            "intro": "Extract plain text when wording matters more than page design. This is useful for text analysis or moving content into an editor without carrying Word styles.",
+            "faq": [
+                "Where did the pictures and formatting go?",
+                "TXT stores text, not page layout, embedded pictures, or Word styling. Tables may become lines of text rather than a usable grid. Keep the DOCX when you need those features and check reading order after extraction."
+            ]
+        },
+        "text-to-word": {
+            "family": "document",
+            "intro": "Create an editable Word document from plain text. Review paragraph breaks and encoding first so that unwanted line wrapping does not become part of the new document.",
+            "faq": [
+                "Will the tool recreate the original design?",
+                "Plain text does not describe fonts, columns, or image placement. Those details must be added in Word or through the offered formatting controls. Check headings and paragraph breaks before applying a final template."
+            ]
+        },
+        "merge-docx": {
+            "family": "document",
+            "intro": "Combine Word material when you want one editable document. Establish the chapter order and check whether different sources reuse style names for different formatting.",
+            "faq": [
+                "Why do headings change after merging?",
+                "Source documents can define the same style name differently. Headers, section breaks, and numbering can also interact. Review the combined file in Word and normalize styles before treating its table of contents or pagination as final."
+            ]
+        },
+        "split-docx": {
+            "family": "document",
+            "intro": "Separate a Word document into manageable sections. Identify meaningful boundaries in the source, such as headings or explicit breaks, before choosing the available splitting method.",
+            "faq": [
+                "Are Word pages fixed boundaries?",
+                "Word pagination depends on fonts, margins, and the editor. A visual page is not always a stable structural boundary. Review the start and end of every output document and check that headings remain with the content they introduce."
+            ]
+        },
+        "csv-to-json": {
+            "family": "data",
+            "intro": "Turn a flat CSV table into records that an application can parse. Clean and distinguish header names first so each output field has an unambiguous meaning.",
+            "faq": [
+                "Will numbers and booleans have the right types?",
+                "CSV does not define rich field types. Inspect whether values become strings, numbers, booleans, or nulls and compare with the destination schema. Preserve identifiers as text rather than losing leading zeros through automatic conversion."
+            ]
+        },
+        "json-to-csv": {
+            "family": "data",
+            "intro": "Export JSON records as rows for spreadsheet analysis. A consistent array of similarly shaped records is easier to convert than a mixture of objects, lists, and scalar values.",
+            "faq": [
+                "What happens to nested objects or arrays?",
+                "CSV is a flat table, so nested structures need a flattening or serialization rule. Inspect a record containing nested data before converting the full set. Check that different paths do not produce ambiguous column names."
+            ]
+        },
+        "csv-viewer": {
+            "family": "data",
+            "intro": "Inspect CSV records before importing them elsewhere. Check header alignment, unusual characters, and the first few records with quoted fields rather than relying on a raw text glance.",
+            "faq": [
+                "Does opening CSV calculate spreadsheet formulas?",
+                "CSV itself contains values and text, not a workbook calculation model. A viewer's behavior may differ from Excel's import behavior. Review untrusted formula-like values before opening the same file in a spreadsheet application."
+            ]
+        },
+        "excel-to-csv": {
+            "family": "data",
+            "intro": "Export worksheet data for systems expecting a plain table. Decide which sheet and columns are needed; CSV cannot represent the full structure of a multi-sheet workbook.",
+            "faq": [
+                "Will formulas, styles, and multiple tabs survive?",
+                "CSV has no workbook tabs or cell styling. Formula handling depends on the export, so verify the resulting values. Export the required sheets separately where supported and keep the Excel original for calculations and formatting."
+            ]
+        },
+        "csv-to-excel": {
+            "family": "data",
+            "intro": "Put CSV records into a workbook that is easier to inspect and format. Confirm separators and header names first, then review how identifiers and dates were interpreted.",
+            "faq": [
+                "Why did 00123 become 123?",
+                "A numeric interpretation can remove leading zeros. Treat codes as text where possible and check long identifiers for rounding. If the zeros were already lost in the source export, changing the workbook's appearance will not recover them."
+            ]
+        },
+        "csv-to-sql": {
+            "family": "data",
+            "intro": "Prepare tabular records for a database import. Match column names and data types to the destination table, and inspect a small generated statement before using a larger export.",
+            "faq": [
+                "Should I run the SQL immediately in production?",
+                "No. Review the statements and test them in a disposable database or transaction first. Check quoting, null handling, duplicate keys, and target table names. A generated script does not establish compatibility with your database schema."
+            ]
+        },
+        "sql-to-excel": {
+            "family": "data",
+            "intro": "Turn supported SQL data statements into a workbook for inspection. Distinguish literal records in a dump from queries that require a running database to produce results.",
+            "faq": [
+                "Can a SELECT statement alone produce my data?",
+                "A query describes how to retrieve records; it does not contain those records. Export results from the database when necessary. Check which SQL input the interface accepts rather than assuming it connects to your database or executes arbitrary queries."
+            ]
+        },
+        "json-to-excel": {
+            "family": "data",
+            "intro": "Review JSON records in spreadsheet form. Decide how nested paths should map to columns and test records with missing fields before converting the entire collection.",
+            "faq": [
+                "Why do some cells appear empty?",
+                "Some records may omit a property or contain null rather than a displayable value. Compare the source record with the spreadsheet row. Confirm the treatment of arrays and nested objects before interpreting empty cells as missing business data."
+            ]
+        },
+        "markdown-to-excel": {
+            "family": "data",
+            "intro": "Move Markdown table data into a workbook. Check header separators, escaped pipes, and multiline content first; ordinary prose is not automatically a well-defined spreadsheet table.",
+            "faq": [
+                "Why was a cell split into two columns?",
+                "A pipe character can mark a Markdown column boundary. Check escaping and compare the original row with the output. Simplify complex inline formatting and verify all rows have the expected number of cells before using the workbook."
+            ]
+        },
+        "excel-to-markdown": {
+            "family": "data",
+            "intro": "Convert a small worksheet table into text suitable for documentation. Choose a focused range so that the result remains readable in a repository or article.",
+            "faq": [
+                "Will charts or cell colors appear in Markdown?",
+                "A basic Markdown table represents rows and columns of text, not Excel's full visual model. Export important charts separately and describe any meaning carried only by color. Preview the table in the actual Markdown renderer before publishing."
+            ]
+        },
+        "merge-excel": {
+            "family": "data",
+            "intro": "Combine workbooks only after deciding whether sheets should stay separate or records should be appended. Align column meanings first; matching positions alone do not guarantee matching data.",
+            "faq": [
+                "How do I avoid mixing incompatible columns?",
+                "Compare header names and types across every source. A date column in one workbook might occupy the same position as an amount in another. Test two files first and verify row counts, duplicates, and totals before accepting the combined result."
+            ]
+        },
+        "split-excel": {
+            "family": "data",
+            "intro": "Break a workbook into smaller outputs for a specific workflow. Check dependencies first, especially formulas that refer to another sheet or to rows outside the intended selection.",
+            "faq": [
+                "Will formulas still work after splitting?",
+                "References can depend on cells that are no longer present. Open each output and inspect formula results and external references. Keep the original workbook and consider reviewed values-only copies when recipients do not need live calculations."
+            ]
+        },
+        "json-to-yaml": {
+            "family": "developer",
+            "intro": "Represent JSON data in YAML for a compatible configuration workflow. Review strings that resemble booleans, dates, or numbers, since the receiving YAML parser determines their meaning.",
+            "faq": [
+                "Can comments from the source be retained?",
+                "Standard JSON has no comments to carry across. Add explanatory YAML comments after verifying the converted structure, and keep generated data separate from hand-maintained annotations when repeated exports would otherwise overwrite them."
+            ]
+        },
+        "yaml-to-json": {
+            "family": "developer",
+            "intro": "Convert structured YAML into JSON for applications that require strict JSON syntax. Check indentation and the handling of quoted strings before diagnosing an output mismatch.",
+            "faq": [
+                "Why are comments or aliases different in the output?",
+                "JSON represents data without YAML comments or anchor syntax. Compare the resolved values and types rather than expecting a text-for-text rewrite. Review duplicate keys and parser errors in the YAML before using the JSON output."
+            ]
+        },
+        "json-to-xml": {
+            "family": "developer",
+            "intro": "Create XML from JSON when an integration expects tagged data. Establish the required root element and how arrays should be represented before relying on the result.",
+            "faq": [
+                "Will any generated XML satisfy my API?",
+                "No. APIs may require a particular schema, namespace, element order, or attribute convention. Compare the generated structure with a known accepted example and validate it against the destination requirements before sending real records."
+            ]
+        },
+        "json-formatter": {
+            "family": "developer",
+            "intro": "Format JSON to inspect nested data and locate syntax problems. Formatting improves readability; it does not tell you whether the document follows your application's required schema.",
+            "faq": [
+                "Why are comments and trailing commas rejected?",
+                "They are not part of standard JSON syntax. Remove them or use an explicitly supported alternative format. Keep string values quoted and distinguish syntax validation from checking required keys and permitted value types."
+            ]
+        },
+        "base64-encoder": {
+            "family": "developer",
+            "intro": "Encode bytes as text or decode a Base64 representation. Choose the variant expected by the receiver and preserve the source's character encoding when working with non-English text.",
+            "faq": [
+                "Does Base64 protect a secret?",
+                "No. Base64 is reversible encoding, not encryption. Anyone with the encoded value can normally decode it. Use an appropriate security mechanism for secrets, and do not treat an encoded credential as safe to publish in logs or screenshots."
+            ]
+        },
+        "hash-generator": {
+            "family": "developer",
+            "intro": "Calculate a digest when you need to compare exact content. Even an invisible difference, such as a newline or text encoding change, can produce a different result.",
+            "faq": [
+                "Can I decrypt a hash to recover the file?",
+                "A cryptographic digest is not an encrypted copy and does not provide file recovery. Compare digests made with the same algorithm and exact bytes. For authenticity, obtain the expected digest from a source you trust."
+            ]
+        },
+        "uuid-generator": {
+            "family": "developer",
+            "intro": "Generate identifiers for records, fixtures, or integration tests. Check the UUID version expected by the destination and retain the generated value consistently when referring to the same record.",
+            "faq": [
+                "Can I use a UUID as a password or access check?",
+                "An identifier should not replace authentication or authorization. UUIDs help label records, but access must still be checked by the application. Enforce uniqueness in storage rather than assuming the display format alone prevents every conflict."
+            ]
+        },
+        "timestamp": {
+            "family": "developer",
+            "intro": "Translate between machine timestamps and readable dates. Identify the timestamp unit and the intended timezone first; a correct number in the wrong unit can imply a very different date.",
+            "faq": [
+                "Why is the result decades away or hours off?",
+                "Seconds and milliseconds differ by a factor of one thousand. An hour offset usually points to timezone interpretation instead. Check both settings and compare against a known reference, especially around daylight-saving transitions."
+            ]
+        },
+        "html-previewer": {
+            "family": "developer",
+            "intro": "Preview markup to inspect structure and basic appearance. Use a non-sensitive sample and remember that a preview is not a complete test of your deployed site's assets or behavior.",
+            "faq": [
+                "Why does the preview differ from my website?",
+                "The website may load styles, fonts, scripts, or relative resources that are absent from the snippet. Test the final page in its real environment and at mobile widths. Do not treat a preview as sanitization of untrusted HTML."
+            ]
+        },
+        "compare-text-online": {
+            "family": "developer",
+            "intro": "Compare revisions to find added, removed, or changed text. Decide whether differences in whitespace or letter case matter for the task before interpreting the highlighted result.",
+            "faq": [
+                "Does a matching comparison prove two documents are identical?",
+                "Only the compared text and selected rules are being checked. Formatting, images, metadata, or ignored whitespace can differ. For exact files, compare their bytes or trusted digests rather than relying solely on a text view."
+            ]
+        },
+        "file-encryptor": {
+            "family": "security",
+            "intro": "Protect a file only after checking a full encrypt-and-decrypt round trip with a disposable sample. Keep the password and the original available until recovery has been verified.",
+            "faq": [
+                "Can I open an encrypted file in any application?",
+                "The receiver needs a compatible decryption workflow, not just the password. Test the generated format with the recipient first. Renaming its extension does not decrypt the content or make an incompatible application understand it."
+            ]
+        },
+        "password-generator": {
+            "family": "security",
+            "intro": "Create a unique password that fits the destination's requirements. Prefer a long, unpredictable value and store it immediately in a password manager rather than trying to memorize many reused variations.",
+            "faq": [
+                "Should I edit a generated password to make it memorable?",
+                "Predictable substitutions or a familiar ending can weaken the result. Adjust the generator's allowed characters to meet the site's rules, then keep the generated value intact where possible. Never reuse a demonstration password shown in public documentation."
+            ]
+        },
+        "pdf-to-epub": {
+            "family": "ebook",
+            "intro": "Use EPUB when you want reading text to adapt to different screen widths. A PDF designed around fixed columns or complex page layouts can need more cleanup than continuous prose.",
+            "faq": [
+                "Will the original page numbers remain useful?",
+                "Reflow changes pagination as font size and screen width change. Check chapter navigation and use structural references where possible. If exact page appearance is essential, retain the PDF alongside the EPUB instead of expecting identical layouts."
+            ]
+        },
+        "pdf-to-mobi": {
+            "family": "ebook",
+            "intro": "Check your reading application's accepted formats before creating MOBI. Use a short chapter as a trial, particularly if the PDF contains columns, footnotes, or scanned pages.",
+            "faq": [
+                "Is MOBI the right choice for my reader?",
+                "Compatibility depends on the device, application, and transfer method. Consult the recipient's current format requirements first. An EPUB or the original PDF may be more appropriate; producing a MOBI file alone does not establish that it can be delivered or opened."
+            ]
+        },
+        "html-to-epub": {
+            "family": "ebook",
+            "intro": "Prepare HTML with meaningful headings and a sensible reading order. Check image references and links, since a local webpage can depend on assets outside the submitted content.",
+            "faq": [
+                "Will interactive website features work in an EPUB?",
+                "Do not assume browser scripts, forms, or dynamic widgets will function in a reading application. Make essential content available as readable text and images. Check navigation and offline assets in the generated book before distributing it."
+            ]
+        },
+        "markdown-to-word": {
+            "family": "document",
+            "intro": "Turn Markdown drafts into an editable Word document. Preview the source first to identify headings, lists, tables, and code blocks that need a clear equivalent in Word.",
+            "faq": [
+                "Will every Markdown extension be supported?",
+                "Renderers differ in their handling of tables, task lists, embedded HTML, and other extensions. Test a sample using the features in your document. Review the DOCX rather than assuming the preview and conversion use identical rules."
+            ]
+        },
+        "word-to-markdown": {
+            "family": "document",
+            "intro": "Move Word content into a text format for documentation or version control. Simple heading and paragraph structures usually need less cleanup than complex page-oriented layouts.",
+            "faq": [
+                "Where do floating pictures and text boxes go?",
+                "Markdown does not reproduce every Word layout feature. Review reading order and image references in the output, and check whether any assets need to be saved separately. Publish only after previewing the result in your destination renderer."
+            ]
+        },
+        "word-to-latex": {
+            "family": "publishing",
+            "intro": "Use a converted LaTeX draft as a starting point for structured typesetting. Review headings, tables, and equations individually rather than expecting Word's visual layout to translate directly into source markup.",
+            "faq": [
+                "Should the generated source compile without review?",
+                "Test it with the compiler and packages you intend to use. Special characters, image paths, and complex tables may need adjustment. Make corrections in the generated source and keep the original DOCX for comparison."
+            ]
+        },
+        "latex-to-pdf": {
+            "family": "publishing",
+            "intro": "Compile a LaTeX source into a shareable PDF. Choose the available compiler that fits the document's fonts and packages, and check referenced assets before submitting the source.",
+            "faq": [
+                "Why is an image or package missing?",
+                "The compiler needs access to each referenced dependency. A path on your computer may not exist in the processing environment. Read the reported error, check filenames and case, and test a minimal source before adding dependencies back."
+            ]
+        },
+        "ipynb-to-pdf": {
+            "family": "publishing",
+            "intro": "Export a notebook to share an analysis in a fixed document. Review markdown cells, plots, and saved outputs first, removing credentials or temporary debugging information from the source.",
+            "faq": [
+                "Does exporting prove the notebook was rerun?",
+                "No. Saved outputs can be stale, and export behavior depends on the selected workflow. Rerun and review the notebook in a trusted environment when fresh results are required, then check the PDF for clipped code and plots."
+            ]
+        },
+        "add-audio-to-video": {
+            "family": "media",
+            "intro": "Combine a video with an authorized audio track. Decide whether the new track should replace or accompany the original sound, then check the offered controls before processing.",
+            "faq": [
+                "What if the audio and video have different lengths?",
+                "Choose the intended trim, repeat, or ending behavior where available. Do not assume automatic synchronization. Play the beginning and end of the result and check for unwanted silence, abrupt cuts, or changes in the original soundtrack."
+            ]
+        },
+        "download-youtube-shorts": {
+            "family": "media",
+            "intro": "Work with Shorts that you own or are permitted to download. Verify the direct source link and check the available output instead of assuming every public video can be processed.",
+            "faq": [
+                "Why is a particular quality unavailable?",
+                "The source and processing service determine the available variants. A selected setting cannot create detail absent from the recording. Check the offered formats and test playback of the downloaded copy before relying on it in another project."
+            ]
+        },
+        "youtube-to-mp3": {
+            "family": "media",
+            "intro": "Create an audio copy only when you have the necessary permission. Confirm that the selected video contains the correct recording, language, and version before starting.",
+            "faq": [
+                "Why does a larger MP3 not sound better?",
+                "Encoding at a higher bitrate cannot restore detail missing from the source audio. Compare an actual listening sample and select a compatible size. Noise or distortion in the original recording can remain in the converted track."
+            ]
+        },
+        "youtube-transcript": {
+            "family": "media",
+            "intro": "Use a transcript to search or review spoken content. Check the selected language and compare difficult passages with the recording, especially when captions were generated automatically.",
+            "faq": [
+                "Can I quote the transcript without checking it?",
+                "Verify quotations against the audio first. Captions can mishear names, punctuation, and numbers, or omit overlapping speech. Note the relevant time in the recording so that an important quotation can be checked in context."
+            ]
+        },
+        "invoice-generator": {
+            "family": "business",
+            "intro": "Build an invoice from verified seller, customer, and line-item details. Check quantity, unit price, currency, and any adjustments before reviewing the final total.",
+            "faq": [
+                "Will the invoice automatically meet local tax requirements?",
+                "Do not assume a template covers every jurisdiction or business situation. Verify required identifiers, numbering, tax treatment, and mandatory wording for your circumstances. The exported invoice also needs your own check of amounts and payment details."
+            ]
+        },
+        "resume-builder": {
+            "family": "business",
+            "intro": "Prepare a concise record of experience relevant to the intended role. Use specific, verifiable achievements and review contact details before spending time on visual formatting.",
+            "faq": [
+                "Should I include every past job?",
+                "Prioritize relevant experience and make dates and responsibilities clear. Keep claims accurate and avoid adding skills only because a template suggests them. Test the exported file for readable text and an understandable order before submitting it."
+            ]
+        },
+        "cover-letter": {
+            "family": "business",
+            "intro": "Draft a letter around the actual role, employer, and evidence of your suitability. A concrete example from your experience is more useful than generic claims about enthusiasm.",
+            "faq": [
+                "Can I send the same letter to every employer?",
+                "Adapt the role, organization, and supporting examples each time. Check that no previous employer's name remains. Keep the letter consistent with your resume and remove statements you could not explain honestly in an interview."
+            ]
+        },
+        "contract-generator": {
+            "family": "business",
+            "intro": "Organize the parties, scope, payment terms, and dates before drafting an agreement. Treat generated wording as a draft that must reflect the actual arrangement.",
+            "faq": [
+                "Does generating a contract make it legally suitable?",
+                "No. Suitability depends on the facts, jurisdiction, and applicable requirements. Resolve ambiguous terms and obtain appropriate legal review when needed. Do not rely on a template to settle missing obligations or guarantee enforceability."
+            ]
+        },
+        "ai-text": {
+            "family": "ai",
+            "intro": "Specify the audience, purpose, and desired structure for a text draft. Supply verified facts separately from stylistic instructions so the result can be checked against a clear brief.",
+            "faq": [
+                "How do I make the draft less generic?",
+                "Provide concrete context, a useful example, and points that must be covered. Ask for a focused revision rather than adding more vague adjectives. Remove invented details and edit the draft into language appropriate to the intended reader."
+            ]
+        },
+        "ai-image": {
+            "family": "ai",
+            "intro": "Describe the subject, composition, and intended use of an image. Distinguish essential visual details from optional styling so that revisions have a clear target.",
+            "faq": [
+                "What should I check before publishing an image?",
+                "Inspect hands, small text, logos, repeated objects, and misleading details. Review the applicable service terms and any permissions relevant to the intended use. A visually convincing output does not establish factual accuracy or publication rights."
+            ]
+        },
+        "ai-pdf-summary": {
+            "family": "ai",
+            "intro": "Use a summary to navigate a document, not to replace its evidence. Define the questions you need answered and retain the original PDF for checking important statements.",
+            "faq": [
+                "Can a summary omit an important qualification?",
+                "Yes. Compare conclusions, dates, figures, and exceptions with the source pages. If the PDF contains scans or difficult tables, inspect those sections directly. Do not make a consequential decision using only a generated summary."
+            ]
+        }
+    }
+}

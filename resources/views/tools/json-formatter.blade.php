@@ -369,47 +369,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-6">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @php
-            $jfFaqs = [
-            ['What does the JSON Formatter do?', 'It parses your raw or minified JSON and reformats it with proper
-            indentation, making it human-readable. It also validates the JSON and reports the exact line and column of
-            any syntax error.'],
-            ['What is the difference between Format and Minify?', 'Format adds indentation and line breaks to make JSON
-            easy to read. Minify does the opposite — it removes all whitespace to produce the smallest possible output,
-            ideal for APIs and data transfer.'],
-            ['What does Sort Keys do?', 'Sort Keys reorders all object keys alphabetically at every level of nesting.
-            This is useful for consistent diffing, version control, or simply making large JSON objects easier to
-            scan.'],
-            ['Can I format a large JSON file?', 'Yes — switch to the Upload File tab and upload your .json file
-            directly. Files up to 200MB are supported for free.'],
-            ['What stats does the formatter show?', 'After formatting you can see the JSON type (object, array, other),
-            maximum nesting depth, total key count, top-level item count, and the original vs formatted file size in
-            KB.'],
-            ];
-            @endphp
-            @foreach($jfFaqs as [$q,$a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 {{-- ══ RELATED TOOLS ══ --}}
 <x-tools-section />

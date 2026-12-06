@@ -384,47 +384,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-6">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @php
-            $faqs = [
-            ['Is this really free?', 'Files up to 200MB are completely free with no account needed.'],
-            ['Does it support both .docx and .doc?', 'Yes, both modern .docx (Word 2007+) and legacy .doc (Word 97-2003)
-            formats are fully supported.'],
-            ['What are heading markers?', 'Heading markers add underline characters below headings so they stand out in
-            plain text. For example, Heading 1 gets a row of equal signs (===) and Heading 2 gets dashes (---).'],
-            ['Will tables be preserved?', 'Yes, tables are rendered as ASCII grid tables with borders made of + - and |
-            characters. You can disable this in the options if you prefer plain text only.'],
-            ['Can I include document comments?', 'Yes, toggle Include Comments to extract comments from the Word file
-            and append them to the text output.'],
-            ['What encoding should I choose?', 'UTF-8 (default) supports all languages including Arabic, Chinese, and
-            accented characters. Use ASCII for basic English only, or Latin-1 for Western European languages.'],
-            ['Is my file safe and private?', 'All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently
-            deleted
-            after processing. We never read, share or store your content.'],
-            ];
-            @endphp
-            @foreach($faqs as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 {{-- ══ RELATED TOOLS ══ --}}
 <x-tools-section />

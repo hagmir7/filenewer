@@ -426,43 +426,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-6">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @foreach([
-            ['What are the different split modes?', 'Four modes: Every page (one PDF per page), Every N pages (groups of
-            N), Page ranges (custom ranges like 1-3, 4-6), and Specific pages (individual pages like 1, 3, 5). Pick
-            whichever matches how you want to break up your document.'],
-            ['How do page ranges work?', 'Each range becomes one output PDF. For example, ranges 1-3, 4-6, 7-10 produce
-            three files: pages 1-3 in the first, 4-6 in the second, and 7-10 in the third. Ranges can overlap if
-            needed.'],
-            ['Can I split an encrypted PDF?', 'Yes — enter the PDF password in the optional password field before
-            splitting. The split output files will be plain (unencrypted).'],
-            ['What if I specify a page number that does not exist?', 'The API will return an error if any page or range
-            is out of bounds. Check your PDF document total page count first if you are unsure.'],
-            ['Is my file safe and private?', 'All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently
-            deleted
-            after processing. We never read, share or store your content.'],
-            ] as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 {{-- ══ RELATED TOOLS ══ --}}
 <x-tools-section />

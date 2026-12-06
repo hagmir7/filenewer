@@ -445,42 +445,7 @@ grey07,2070,Depot,London') }}"
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-3 sm:px-6 lg:px-8">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @foreach([
-            ['What can I do with this tool?','View CSV data in a clean, paginated table — sort by any column, filter
-            rows by value or operator, hide/show columns, and see per-column statistics (type, unique values,
-            min/max/mean for numeric columns).'],
-            ['What separators are supported?','Comma, semicolon, tab, and pipe. You can also leave it on Auto-detect and
-            the tool will figure it out from the first rows.'],
-            ['What filter operators are available?','Contains, Equals, Starts with, Ends with, Greater than, Less than,
-            Not empty, and Is empty. Greater/Less than work on numeric columns; the rest work on text.'],
-            ['Can I sort and filter at the same time?','Yes — filtering and sorting are combined in a single request.
-            Set both, click Apply, and the result respects both rules with pagination.'],
-            ['Is my file safe and private?','All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently
-            deleted
-            after processing. We never read, share or store your content.'],
-            ] as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 {{-- ══ RELATED TOOLS ══ --}}
 <x-tools-section />

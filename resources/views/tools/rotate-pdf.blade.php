@@ -295,47 +295,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-6">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @php
-            $rotFaqs = [
-            ['Can I rotate individual pages differently?', 'Yes — every page gets its own rotation control. Click a page
-            thumbnail to cycle through 0°, 90°, 180°, and 270°, or use the ↻ and ↺ buttons on each card for precise
-            control. The thumbnail updates live so you can see exactly how it will look.'],
-            ['What rotation options are available?', '0° (original), 90° clockwise, 180° (upside down), and 270° (90°
-            counter-clockwise). You can also apply a rotation globally to all pages at once using the Rotate All
-            controls.'],
-            ['Does it preserve the existing rotation of my pages?', 'Yes — when you upload a PDF the tool reads the
-            current rotation of every page via the page info API and displays it. Your adjustments are relative
-            additions to the existing rotation.'],
-            ['Can I rotate only specific pages?', 'Yes — simply leave pages you do not want to rotate at 0° (or their
-            current rotation). Only pages where the rotation differs from the original will have rotation applied.'],
-            ['Is my PDF safe and private?', 'All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently
-            deleted
-            after processing. We never read, share or store your content.'],
-            ];
-            @endphp
-            @foreach($rotFaqs as [$q,$a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 {{-- ══ RELATED TOOLS ══ --}}
 <x-tools-section />

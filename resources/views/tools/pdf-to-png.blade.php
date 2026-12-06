@@ -392,46 +392,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-6">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @foreach([
-            ['Why choose PNG over JPG?', 'PNG is lossless — every pixel is preserved exactly, with no compression
-            artifacts. It also supports transparency. Choose PNG when your PDF contains screenshots, sharp text,
-            diagrams, or anything where quality matters more than file size. JPG is better for photographs where small
-            artifacts are invisible and file size matters.'],
-            ['What DPI should I pick?', 'For viewing on screens, 150 DPI is plenty. The default 200 DPI strikes a good
-            balance. Use 300 DPI if you plan to print, and 600 DPI for archival or detailed close-ups. Higher DPI
-            dramatically increases file size — at 600 DPI a single page can be 6MB+.'],
-            ['How do output modes work?', 'ZIP returns all pages packed into one downloadable .zip file. Single returns
-            one PNG (the first page by default, or whichever page number you specify). Base64 returns a JSON object with
-            each page as a base64-encoded string — useful for displaying images directly in a webapp without saving
-            files.'],
-            ['Can I convert an encrypted PDF?', 'Yes — paste the password into the optional password field. The output
-            PNGs themselves are not encrypted.'],
-            ['Is my file safe and private?', 'All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently
-            deleted
-            after processing. We never read, share or store your content.'],
-            ] as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 {{-- ══ RELATED TOOLS ══ --}}
 <x-tools-section />

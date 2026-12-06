@@ -297,7 +297,7 @@
     <div class="max-w-6xl mx-auto px-6">
         <x-tools-content :tool="$tool" />
     </div>
-    <x-faqs />
+
 </div>
 
 <style>

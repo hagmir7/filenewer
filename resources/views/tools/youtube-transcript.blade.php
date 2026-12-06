@@ -523,48 +523,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-8 sm:py-16 border-t border-fn-text/7 bg-fn-surface2 overflow-x-hidden">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6">
-        <h2 class="text-xl sm:text-2xl font-bold tracking-tight mb-5 sm:mb-8 text-center">{{ __('Frequently Asked Questions') }}
-        </h2>
-        <div class="space-y-2 sm:space-y-3">
-            @foreach([
-            ['Which YouTube URL formats are supported?', 'Standard watch URLs (youtube.com/watch?v=...), short URLs
-            (youtu.be/...), Shorts (youtube.com/shorts/...), embed URLs (youtube.com/embed/...), and even bare URLs
-            without the protocol (youtube.com/watch?v=...) are all accepted.'],
-            ['What if the video has no captions?', 'If no caption track is found, the tool automatically falls back to
-            Whisper AI — it downloads the audio and runs the OpenAI speech-to-text model. This produces a high-quality
-            transcript for almost any video, though it takes longer than caption extraction.'],
-            ['Can I get transcripts in languages other than English?', 'Yes — select the transcript language to fetch an
-            existing caption track in that language. You can also translate the transcript to another language after
-            fetching it by selecting a target in the "Translate to" field.'],
-            ['What is the difference between SRT and VTT?', 'SRT (SubRip) is the most widely supported subtitle format —
-            compatible with VLC, Premiere Pro, DaVinci Resolve, and most video tools. VTT (WebVTT) is the standard for
-            HTML5 video elements and browser-based players. Both contain timed captions; the syntax differs slightly.'],
-            ['What does auto-captions do?', 'When enabled (default), the tool will also check for YouTube
-            automatically generated captions if no manual captions are found in the requested language. Auto-captions
-            are generally accurate for clearly spoken English and many other languages.'],
-            ['Is the transcript stored or logged?', 'No. The transcript content is returned directly to your browser and
-            is never stored, indexed, or shared. It is cleared when you close or refresh the page.'],
-            ] as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4 text-left hover:bg-fn-surface transition-colors">
-                    <span class="font-semibold text-sm pr-1">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-4 sm:px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed break-words">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 <x-tools-section />
 <style>

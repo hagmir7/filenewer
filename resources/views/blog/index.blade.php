@@ -14,7 +14,7 @@
                 <span class="w-1.5 h-1.5 rounded-full bg-fn-blue-l animate-pulse"></span>
                 {{ __('The Filenewer Blog') }}
             </div>
-            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.6rem] font-normal tracking-tight leading-[1.1] mb-4">
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-[3.6rem] font-normal tracking-tight leading-[1.1] mb-4">
                 {{ __('Guides, tips & insights on') }}<br />
                 <span class="text-gradient italic">{{ __('smarter file processing') }}</span>
             </h1>
@@ -22,8 +22,6 @@
                 {{ __('Tutorials, deep-dives, and product updates from the Filenewer team — helping you work faster with files.') }}
             </p>
         </div>
-
-
     </div>
 </section>
 

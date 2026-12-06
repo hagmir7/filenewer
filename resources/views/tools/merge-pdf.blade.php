@@ -372,42 +372,7 @@
 
 
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-6">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @foreach([
-            ['How many PDFs can I merge at once?', 'You can merge between 2 and 50 PDF files at once. Each file can be
-            up to 200MB on the free plan.'],
-            ['Can I reorder files before merging?', 'Yes — once your files are uploaded, drag and drop them in the list
-            to set the exact order they should appear in the merged PDF. You can also remove individual files without
-            starting over.'],
-            ['What are bookmarks?', 'Bookmarks are a navigation panel in the merged PDF — one bookmark per source file,
-            named after the original filename. They let readers jump straight to the start of each section. Enabled by
-            default.'],
-            ['Can I password-protect the merged PDF?', 'Yes — enter a password in the optional password field before
-            merging. The output PDF will be encrypted and require that password to open.'],
-            ['Is my file safe and private?', 'All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently deleted
-            after processing. We never read, share or store your content.'],
-            ] as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 
 <x-tools-content :tool="$tool" />
 

@@ -464,51 +464,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface2">
-    <div class="max-w-3xl mx-auto px-6">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @foreach([
-            ['How does the PDF to EPUB conversion work?', 'Each page of the PDF is rendered as a high-quality JPEG image
-            at your chosen DPI, then wrapped in an XHTML chapter file. The first page becomes the cover image. If text
-            extraction is enabled, the text layer from each page is also embedded, making the EPUB searchable and
-            accessible.'],
-            ['What DPI should I choose?', '150 DPI is the default and works well for most eReaders. Use 72–96 DPI for
-            smaller files on mobile devices or quick previews. Use 200–300 DPI for large-screen reading or when the PDF
-            contains fine text or detailed diagrams that need to stay sharp.'],
-            ['What does "Extract text" do?', 'When enabled, the converter reads the text layer from each PDF page and
-            embeds it alongside the rendered image in the EPUB. This makes the eBook searchable and allows text
-            selection. Disable it if your PDF contains no real text (e.g., scanned images only) to keep the file
-            smaller.'],
-            ['Can I convert a password-protected PDF?', 'Yes — enter the PDF password in the password field before
-            converting. It is used only to unlock the file for conversion and is never stored or logged by our
-            servers.'],
-            ['Why is the EPUB file large?', 'EPUB file size is mainly determined by image resolution (DPI) and quality.
-            A 300-page PDF at 300 DPI can produce a very large file. Lower the DPI to 72–96 and reduce JPEG quality to
-            60–70 for a much smaller output while still being readable on mobile screens.'],
-            ['Is my PDF safe and private?', 'All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently
-            deleted
-            after processing. We never read, share, or store your content. Passwords are used only during conversion and
-            are not retained.'],
-            ] as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 <x-tools-section />
 <style>

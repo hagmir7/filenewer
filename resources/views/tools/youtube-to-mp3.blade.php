@@ -285,45 +285,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-10 sm:py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-3 sm:px-6">
-        <h2 class="text-lg sm:text-2xl font-bold tracking-tight mb-5 sm:mb-8 text-center">{{ __('Frequently Asked Questions') }}
-        </h2>
-        <div class="space-y-2.5 sm:space-y-3">
-            @foreach([
-            ['What links are supported?', 'Standard watch links (youtube.com/watch?v=…), short links (youtu.be/…), and
-            Shorts links (youtube.com/shorts/…) all work — anywhere a single video can be identified from the URL.'],
-            ['What bitrate should I pick?', '192 kbps is the default and a good balance of quality and file size. Use
-            320 kbps for music or anything you want the highest fidelity on, or 128 kbps if you just need small files
-            for speech or podcasts.'],
-            ['What does loudness normalization do?', 'It evens out the perceived volume of the track to a consistent
-            target level, useful when the source audio is unusually quiet, loud, or inconsistent across sections.'],
-            ['Is it legal to convert a YouTube video to MP3?', 'Only if you own the content, it is royalty-free or
-            Creative-Commons licensed, or you have explicit permission from the rights holder. Downloading and
-            redistributing audio you do not have rights to typically violates YouTube Terms of Service and copyright
-            law — you are responsible for confirming the source is usable this way.'],
-            ['Is my link and file private?', 'All requests use TLS 1.3 / HTTPS encryption in transit. and any temporary
-            files are
-            permanently deleted after processing. We never read, share, or store your content.'],
-            ] as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-3.5 sm:px-5 py-3 sm:py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-xs sm:text-sm pr-3">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-3.5 h-3.5 sm:w-4 sm:h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-3.5 sm:px-5 pb-3 sm:pb-4">
-                    <p class="text-fn-text2 text-xs sm:text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 <x-tools-section />
 <style>

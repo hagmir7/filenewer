@@ -365,47 +365,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-3 sm:px-6 lg:px-8">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @php
-            $cmpFaqs = [
-            ['Which compression level should I choose?', 'Extreme (default) gives the maximum size reduction — great for
-            sharing or uploading. If quality matters more, use High or Medium. Low is ideal when you need minimal size
-            reduction with no visible quality loss, such as for print-ready documents.'],
-            ['How does compression work?', 'The compressor works in two passes. First it resizes and recompresses
-            embedded images to the target DPI and JPEG quality. Then it cleans the PDF structure by removing unused
-            objects, deflating all streams, and stripping content stream padding.'],
-            ['Will compression affect text or fonts?', 'No — text, fonts, and vector graphics are lossless and are not
-            affected by compression. Only raster images (photos, scanned pages) are affected by the DPI and quality
-            settings.'],
-            ['Can I compress a password-protected PDF?', 'Yes — enter the PDF password in the optional password field
-            before compressing.'],
-            ['Is my PDF safe and private?', 'All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently
-            deleted
-            after processing. We never read, share or store your content.'],
-            ];
-            @endphp
-            @foreach($cmpFaqs as [$q,$a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 {{-- ══ RELATED TOOLS ══ --}}
 <x-tools-section />

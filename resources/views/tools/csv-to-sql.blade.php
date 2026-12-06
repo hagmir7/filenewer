@@ -456,43 +456,7 @@ grey07;2070;Laura;Depot') }}"
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-3 sm:px-6 lg:px-8">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @foreach([
-            ['Is this really free?', 'Files up to 200MB are completely free with no account needed.'],
-            ['Which SQL dialects are supported?', 'MySQL, PostgreSQL, and SQLite are all supported. Each dialect uses
-            the correct syntax for CREATE TABLE and INSERT statements, including appropriate data types and quoting
-            conventions.'],
-            ['What does the converter generate?', 'It produces a complete .sql file with a CREATE TABLE statement (based
-            on inferred column types) followed by INSERT INTO statements for every row in your CSV.'],
-            ['Can I preview the SQL before downloading?', 'Yes — choose "Preview SQL" in the Output options. The
-            generated SQL will be displayed inline so you can inspect and copy it before downloading.'],
-            ['Does it handle different CSV separators?', 'Yes — comma, semicolon, tab, and pipe separators are all
-            auto-detected from your CSV.'],
-            ['Is my data safe and private?', 'All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently
-            deleted
-            after processing. We never read, share or store your content.'],
-            ] as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 {{-- ══ RELATED TOOLS ══ --}}
 <x-tools-section />

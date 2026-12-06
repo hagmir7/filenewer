@@ -302,76 +302,7 @@
     </div>
 </section>
 <!-- ══════════════════════ FAQ ══════════════════════ -->
-<section id="faq" class="py-24 bg-fn-bg" aria-labelledby="faq-heading">
-    <div class="max-w-3xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-            <p class="text-fn-blue-l text-sm font-semibold uppercase tracking-widest mb-3">{{ __('FAQ') }}</p>
-            <h2 id="faq-heading" class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">{{ __('Common questions') }}</h2>
-        </div>
-        <div class="flex flex-col gap-3">
-            <details class="group bg-fn-surface border border-white/[0.07] rounded-xl overflow-hidden">
-                <summary
-                    class="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-sm text-fn-text select-none list-none">
-                    {{ __('What image formats are supported?') }}
-                    <svg class="w-4 h-4 text-fn-text3 group-open:rotate-180 transition-transform flex-shrink-0"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </summary>
-                <p class="px-6 pb-5 text-fn-text2 text-sm leading-relaxed">{{ __('Input supports JPG/JPEG, PNG, and WebP. You can also convert between these formats on output — for example, uploading a PNG and downloading it as a compressed WebP for better web performance.') }}</p>
-            </details>
-            <details class="group bg-fn-surface border border-white/[0.07] rounded-xl overflow-hidden">
-                <summary
-                    class="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-sm text-fn-text select-none list-none">
-                    {{ __('Will I notice any quality loss?') }}
-                    <svg class="w-4 h-4 text-fn-text3 group-open:rotate-180 transition-transform flex-shrink-0"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </summary>
-                <p class="px-6 pb-5 text-fn-text2 text-sm leading-relaxed">{{ __('At quality settings of 75–85%, compression is virtually indistinguishable to the naked eye on most images, while reducing file size by 40–80%. Below 60%, you may notice softening on fine textures. The default setting of 82% is optimized for this balance.') }}</p>
-            </details>
-            <details class="group bg-fn-surface border border-white/[0.07] rounded-xl overflow-hidden">
-                <summary
-                    class="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-sm text-fn-text select-none list-none">
-                    {{ __('Are my images uploaded to your servers?') }}
-                    <svg class="w-4 h-4 text-fn-text3 group-open:rotate-180 transition-transform flex-shrink-0"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </summary>
-                <p class="px-6 pb-5 text-fn-text2 text-sm leading-relaxed">{{ __('No. Compression is performed entirely in your browser using the HTML5 Canvas API and the File API. Your images are never sent to Filenewer\'s servers — they stay on your device at all times.') }}</p>
-            </details>
-            <details class="group bg-fn-surface border border-white/[0.07] rounded-xl overflow-hidden">
-                <summary
-                    class="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-sm text-fn-text select-none list-none">
-                    {{ __('Why does my PNG get larger after compression?') }}
-                    <svg class="w-4 h-4 text-fn-text3 group-open:rotate-180 transition-transform flex-shrink-0"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </summary>
-                <p class="px-6 pb-5 text-fn-text2 text-sm leading-relaxed">{{ __('PNG uses lossless compression, so applying JPEG-style quality reduction and re-encoding can sometimes result in a larger or equal size for already-optimized PNGs. The best approach for PNGs is to convert them to WebP or JPG instead, which you can do with the Output Format option.') }}</p>
-            </details>
-            <details class="group bg-fn-surface border border-white/[0.07] rounded-xl overflow-hidden">
-                <summary
-                    class="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-sm text-fn-text select-none list-none">
-                    {{ __('Can I compress more than 20 images at once?') }}
-                    <svg class="w-4 h-4 text-fn-text3 group-open:rotate-180 transition-transform flex-shrink-0"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </summary>
-                <p class="px-6 pb-5 text-fn-text2 text-sm leading-relaxed">{{ __('The free tool supports up to 20 images per session. For unlimited bulk processing, automated pipelines, or API access for integrating compression into your workflow, .') }}</p>
-            </details>
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 <!-- ══════════════════════ RELATED TOOLS ══════════════════════ -->
 <x-tools-section />

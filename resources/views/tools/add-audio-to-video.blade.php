@@ -510,49 +510,7 @@
 
 
 {{-- ══ FAQ ══ --}}
-<section class="py-10 sm:py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-3 sm:px-6">
-        <h2 class="text-lg sm:text-2xl font-bold tracking-tight mb-5 sm:mb-8 text-center">{{ __('Frequently Asked Questions') }}
-        </h2>
-        <div class="space-y-2.5 sm:space-y-3">
-            @foreach([
-            ['What happens if the video and audio durations don\'t match?', 'You get a 422 response with the exact
-            durations, the difference in seconds, and the speed ratios needed. Resubmit the same sources with
-            speed_adjust_target set to "audio" (speeds the voice track up or down) or "video" (speeds the footage up or
-            down) to bring them within 0.5s of each other.'],
-            ['What\'s the difference between replace and mix?', 'With replace_audio on (default), the original video
-            audio is dropped entirely and swapped for your voice track. Turning it off mixes the voice with the original
-            audio instead, with independent volume_video and volume_audio controls so you can duck the original track
-            under narration.'],
-            ['Can I use a YouTube link as the voice source?', 'Yes — pass any youtube.com/watch or youtu.be link as
-            audio_url and the audio track is extracted automatically. Video sources only accept direct file uploads or
-            HTTP(S) URLs, not YouTube links.'],
-            ['What output formats are supported?', 'mp4, avi, mkv, and webm. MP4 is the default and the safest choice
-            for compatibility across devices and platforms.'],
-            ['Do I have to check durations first?', 'No — if you already know the durations match (or don\'t care),
-            submit both sources directly and it processes in one step. The duration check only blocks you when a
-            mismatch is actually detected.'],
-            ['Is my video and audio private?', 'All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently
-            deleted after processing. We never read, share, or store your content.'],
-            ] as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-3.5 sm:px-5 py-3 sm:py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-xs sm:text-sm pr-3">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-3.5 h-3.5 sm:w-4 sm:h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-3.5 sm:px-5 pb-3 sm:pb-4">
-                    <p class="text-fn-text2 text-xs sm:text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 
 <x-tools-content :tool="$tool" />
 <x-tools-section />

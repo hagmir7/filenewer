@@ -470,48 +470,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-6">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @foreach([
-            ['What cell types are supported?', 'The converter handles all standard Jupyter cell types: code cells
-            (source + outputs), markdown cells (headings, lists, bold, italic, links, tables), and raw cells. Outputs
-            include text/plain, text/html, images (PNG, JPEG, SVG), and error tracebacks.'],
-            ['What is Report mode?', 'Report mode hides all code cell inputs and renders only the outputs (charts,
-            tables, printed values) and markdown cells. This produces a clean report suitable for sharing with
-            stakeholders who do not need to see the underlying code.'],
-            ['Can I use dark theme for the PDF?', 'Yes — select Dark theme to render the PDF with a dark background and
-            light-coloured text and syntax highlighting. Light theme (default) renders with a white background, which is
-            better for printing.'],
-            ['Are chart and image outputs included?', 'Yes. Matplotlib figures, Seaborn plots, Plotly static exports,
-            and any other image outputs (PNG, JPEG, SVG) embedded in the notebook are rendered directly into the PDF at
-            full resolution.'],
-            ['What happens with error outputs?', 'Error tracebacks produced during notebook execution are included in
-            the PDF when "Cell outputs" is enabled. They are styled distinctly (red border) so they stand out. Disable
-            "Cell outputs" to omit them.'],
-            ['Is my notebook safe and private?', 'All uploads use TLS 1.3 / HTTPS encryption in transit. and are
-            permanently
-            deleted after processing. We never read, share, or store your content.'],
-            ] as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 <x-tools-section />
 <style>

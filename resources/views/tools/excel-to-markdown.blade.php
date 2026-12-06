@@ -415,44 +415,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-3 sm:px-6 lg:px-8">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @foreach([
-            ['What gets converted from my Excel file?','Each sheet in the workbook becomes a Markdown table with its own
-            heading, header row, and aligned columns. By default, you also get a table of contents linking to each
-            sheet, plus column statistics (type, unique values, min/max/mean for numeric columns).'],
-            ['Can I convert just one sheet?','Yes — type the exact sheet name in the "Specific sheet" field
-            (case-sensitive). Leave it blank to convert every sheet in the workbook.'],
-            ['What does column alignment do?','Markdown tables let you control how text aligns inside each column with
-            the separator row (`:---` left, `:---:` center, `---:` right). Pick the alignment that matches how your data
-            reads best — left works for most text, right is great for numbers.'],
-            ['What if my workbook has thousands of rows?','Use the "Max rows per sheet" setting to cap how many rows are
-            included from each sheet (default 1000, max 10,000). Useful for huge data dumps where you only want a sample
-            for documentation.'],
-            ['Is my file safe and private?','All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently
-            deleted
-            after processing. We never read, share or store your content.'],
-            ] as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 {{-- ══ RELATED TOOLS ══ --}}
 <x-tools-section />

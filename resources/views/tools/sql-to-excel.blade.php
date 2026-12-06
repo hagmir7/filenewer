@@ -381,47 +381,7 @@ INSERT INTO users VALUES (2, \'bob\', 25);') }}"
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-6">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @foreach([
-            ['What SQL syntax is supported?', 'Standard CREATE TABLE statements (with or without IF NOT EXISTS) for
-            schema, and INSERT INTO statements for data — both `INSERT INTO table VALUES (...)` and `INSERT INTO table
-            (cols) VALUES (...)` forms. Single-line comments (`--`) and block comments (`/* */`) are stripped
-            automatically.'],
-            ['How are multiple tables handled?', 'Each table in your SQL becomes its own sheet in the Excel workbook,
-            named after the table. The Schema sheet (if enabled) lists every table with its columns, types, and
-            constraints in one consolidated view.'],
-            ['What about NULL values and quoted strings?', 'NULL becomes an empty cell. Single-quoted strings have
-            escaped quotes (two consecutive single quotes) handled correctly. Numeric values are auto-detected and
-            right-aligned. Booleans
-            (TRUE/FALSE) are converted appropriately.'],
-            ['What is in the Schema sheet?', 'For each CREATE TABLE statement found, the Schema sheet lists every column
-            with its declared SQL type (TEXT, INTEGER, etc.) and any constraints (PRIMARY KEY, NOT NULL, AUTOINCREMENT,
-            FOREIGN KEY, defaults). Useful for documenting database structures.'],
-            ['Is my SQL safe and private?', 'All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently
-            deleted
-            after processing. We never read, share or store your content.'],
-            ] as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 <x-tools-section />
 <style>

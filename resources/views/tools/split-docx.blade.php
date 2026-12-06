@@ -357,47 +357,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-6">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @php
-            $faqs = [
-            ['Is this really free?', 'Files up to 200MB are completely free with no account needed.'],
-            ['What split modes are available?', 'Four modes: split by page breaks, by heading level (H1-H6), by
-            paragraph count (every N paragraphs), or by specific page ranges.'],
-            ['How does split by heading work?', 'The tool finds every heading of your chosen level (e.g. Heading 1 for
-            chapters) and creates a separate .docx file for each section.'],
-            ['Can I extract specific pages?', 'Yes, use the Page Range mode. Enter individual pages like 1,3,5 or ranges
-            like [[1,3],[4,6]] to extract exactly the pages you need.'],
-            ['What format are the output files?', 'Each part is a standalone .docx file. All parts are bundled together
-            in a single ZIP archive for easy download.'],
-            ['Will formatting be preserved?', 'Yes, all styles, fonts, images, tables, headers, and footers from the
-            original document are preserved in each split part.'],
-            ['Is my file safe and private?', 'All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently
-            deleted
-            after processing. We never read, share or store your content.'],
-            ];
-            @endphp
-            @foreach($faqs as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 {{-- ══ RELATED TOOLS ══ --}}
 <x-tools-section />

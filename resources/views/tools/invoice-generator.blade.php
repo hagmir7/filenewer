@@ -379,76 +379,7 @@
     </div>
 </section>
 <!-- ══════════════════════ FAQ ══════════════════════ -->
-<section id="faq" class="py-24 bg-fn-bg" aria-labelledby="faq-heading">
-    <div class="max-w-3xl mx-auto px-6">
-        <div class="text-center mb-16">
-            <p class="text-fn-blue-l text-sm font-semibold uppercase tracking-widest mb-3">{{ __('FAQ') }}</p>
-            <h2 id="faq-heading" class="text-3xl sm:text-4xl font-bold tracking-tight mb-4">{{ __('Common questions') }}</h2>
-        </div>
-        <div class="flex flex-col gap-3">
-            <details class="group bg-fn-surface border border-white/[0.07] rounded-xl overflow-hidden">
-                <summary
-                    class="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-sm text-fn-text select-none list-none">
-                    {{ __('Is this invoice generator really free?') }}
-                    <svg class="w-4 h-4 text-fn-text3 group-open:rotate-180 transition-transform flex-shrink-0"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </summary>
-                <p class="px-6 pb-5 text-fn-text2 text-sm leading-relaxed">{{ __('Yes — 100% free. No watermarks, no sign-up, no credit card, no usage limits, and no locked features. Everything on this page is available to everyone, forever.') }}</p>
-            </details>
-            <details class="group bg-fn-surface border border-white/[0.07] rounded-xl overflow-hidden">
-                <summary
-                    class="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-sm text-fn-text select-none list-none">
-                    {{ __('Is the generated PDF legally valid?') }}
-                    <svg class="w-4 h-4 text-fn-text3 group-open:rotate-180 transition-transform flex-shrink-0"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </summary>
-                <p class="px-6 pb-5 text-fn-text2 text-sm leading-relaxed">{{ __('The PDF contains all standard invoice fields required in most jurisdictions — invoice number, dates, party details, itemized amounts, and tax. However, tax law varies by country; consult an accountant for jurisdiction-specific compliance requirements.') }}</p>
-            </details>
-            <details class="group bg-fn-surface border border-white/[0.07] rounded-xl overflow-hidden">
-                <summary
-                    class="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-sm text-fn-text select-none list-none">
-                    {{ __('Does my invoice data get saved to your servers?') }}
-                    <svg class="w-4 h-4 text-fn-text3 group-open:rotate-180 transition-transform flex-shrink-0"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </summary>
-                <p class="px-6 pb-5 text-fn-text2 text-sm leading-relaxed">{{ __('No. All invoice generation happens entirely in your browser. Your client names, amounts, uploaded logos, and business details never touch our servers. The PDF is created and downloaded locally.') }}</p>
-            </details>
-            <details class="group bg-fn-surface border border-white/[0.07] rounded-xl overflow-hidden">
-                <summary
-                    class="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-sm text-fn-text select-none list-none">
-                    {{ __('Can I add my company logo?') }}
-                    <svg class="w-4 h-4 text-fn-text3 group-open:rotate-180 transition-transform flex-shrink-0"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </summary>
-                <p class="px-6 pb-5 text-fn-text2 text-sm leading-relaxed">{{ __('Yes, two ways. Paste a publicly accessible image URL into the Logo URL field, or upload an image file directly from your device — the file is read locally in your browser and never uploaded anywhere. PNG, JPG, WEBP, and SVG all work.') }}</p>
-            </details>
-            <details class="group bg-fn-surface border border-white/[0.07] rounded-xl overflow-hidden">
-                <summary
-                    class="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-sm text-fn-text select-none list-none">
-                    {{ __('How are taxes applied?') }}
-                    <svg class="w-4 h-4 text-fn-text3 group-open:rotate-180 transition-transform flex-shrink-0"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </summary>
-                <p class="px-6 pb-5 text-fn-text2 text-sm leading-relaxed">{{ __('A single tax / VAT rate is applied to the subtotal after any discount, then shipping is added to reach the total due. Enter any percentage you need — the calculation updates live in the preview and in the exported PDF.') }}</p>
-            </details>
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 <!-- ══════════════════════ RELATED TOOLS ══════════════════════ -->
 <x-tools-section />

@@ -385,49 +385,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-6">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @php
-            $ocrFaqs = [
-            ['What types of PDF does this work on?', 'Both digital PDFs (with embedded selectable text) and scanned PDFs
-            (image-based pages). Digital pages are extracted instantly with perfect accuracy. Scanned pages are rendered
-            to high-resolution images, preprocessed for contrast and sharpness, and then text is extracted.'],
-            ['What DPI should I use?', '300 DPI is the recommended setting for most scanned PDFs. Use 400–600 DPI for
-            very small or dense text. Lower DPI (72–150) is faster but may reduce accuracy on scanned pages. Digital
-            PDFs are not affected by DPI.'],
-            ['What does the method badge mean?', 'Each page shows either "Digital" or "Image". Digital means text was
-            extracted directly from the PDF — fast and perfectly accurate. Image means the page was rendered and OCR was
-            applied — used for scanned or image-based pages.'],
-            ['Can I extract specific pages only?', 'Yes — enter comma-separated page numbers in the Pages field (e.g.
-            1,3,5). Leave blank to extract all pages.'],
-            ['Can I download the extracted text?', 'Yes — choose "Download .txt file" in the Output options before
-            extracting, or use the Download .txt button that appears alongside the inline preview.'],
-            ['Is my PDF safe and private?', 'All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently
-            deleted
-            after processing. We never read, share or store your content.'],
-            ];
-            @endphp
-            @foreach($ocrFaqs as [$q,$a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 {{-- ══ RELATED TOOLS ══ --}}
 <x-tools-section />

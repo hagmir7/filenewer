@@ -400,45 +400,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-6">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @foreach([
-            ['What is Markdown used for?','Markdown is a lightweight text format used by GitHub READMEs, static site
-            generators (Jekyll, Hugo, Next.js), documentation tools, note-taking apps (Obsidian, Notion), and most
-            developer tooling. It is easy to read as plain text and renders cleanly as formatted HTML.'],
-            ['What elements are preserved?','Headings (H1–H6), bold, italic, lists, tables, code blocks, blockquotes,
-            links, and optional image placeholders. Fonts, colors, and page layout are not preserved since Markdown is a
-            plain-text format.'],
-            ['ATX vs Setext headings — which should I choose?','ATX (default) uses # symbols and supports all 6 heading
-            levels — this is what most tools expect. Setext uses === or --- underlines but only supports H1 and H2. Pick
-            ATX unless you have a specific need for Setext.'],
-            ['Will my tables be preserved?','Yes — tables are converted to Markdown table syntax with | pipes and header
-            separator rows. You can turn this off with the "Convert tables" option if you prefer paragraph text
-            instead.'],
-            ['Is my file safe and private?','All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently
-            deleted
-            after processing. We never read, share or store your content.'],
-            ] as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 {{-- ══ RELATED TOOLS ══ --}}
 <x-tools-section />

@@ -430,43 +430,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-6">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @foreach([
-            ['Is this really free?', 'Files up to 200MB are completely free with no account needed.'],
-            ['What JSON structure is supported?', 'For a single sheet, paste an array of objects: [{...}, {...}]. For
-            multi-sheet workbooks, paste an object where each key is a sheet name and each value is an array of objects:
-            {"Sheet1": [{...}], "Sheet2": [{...}]}.'],
-            ['Does it handle nested JSON?', 'Yes — nested objects are automatically flattened using dot notation. For
-            example {"user": {"name": "Alice"}} becomes a column called user.name.'],
-            ['Can I name my sheets?', 'Yes — enter a sheet name in the Sheet Name field for single-sheet conversions.
-            For multi-sheet mode, the keys of your JSON object become the sheet names automatically.'],
-            ['Can I upload a .json file instead of pasting?', 'Yes — switch to the Upload File tab, drop or browse your
-            .json file, and optionally set a sheet name and output filename.'],
-            ['Is my data safe and private?', 'All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently
-            deleted
-            after processing. We never read, share or store your content.'],
-            ] as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 {{-- ══ RELATED TOOLS ══ --}}
 <x-tools-section />

@@ -478,46 +478,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-6">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @php
-            $wmFaqs = [
-            ['What types of watermark can I add?', 'You can add a text watermark (e.g. CONFIDENTIAL, DRAFT) with full
-            control over colour, font size, opacity, angle, and position — or an image watermark using any PNG or JPG,
-            which is especially useful for logo branding. Transparent-background PNGs work best for image watermarks.'],
-            ['Can I watermark only specific pages?', 'Yes — enter comma-separated page numbers in the Pages field (e.g.
-            1,2,3). Leave the field blank to apply the watermark to every page in the document.'],
-            ['What positions are available?', 'Nine positions are supported: center, top, bottom, top-left, top-right,
-            bottom-left, bottom-right, left, and right. Use the 3×3 position grid to pick visually.'],
-            ['What opacity should I choose?', '0.3 is the default — balanced and visible without obscuring content. Use
-            0.1 for a very subtle watermark, 0.5 for medium visibility, or 0.8+ for a heavy stamp. 1.0 is fully
-            opaque.'],
-            ['Is my PDF safe and private?', 'All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently
-            deleted
-            after processing. We never read, share or store your content.'],
-            ];
-            @endphp
-            @foreach($wmFaqs as [$q,$a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 {{-- ══ RELATED TOOLS ══ --}}
 <x-tools-section />

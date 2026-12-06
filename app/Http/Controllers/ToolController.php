@@ -62,6 +62,10 @@ class ToolController extends Controller
 
         $viewName = 'tools.'.$tool->slug;
 
+        if (in_array($tool->slug, ['image-to-jpg', 'image-to-png', 'resize-image', 'crop-image', 'watermark-image', 'image-converter', 'blur-image'], true)) {
+            $viewName = 'tools.partials.image-editor';
+        }
+
         if (view()->exists($viewName)) {
             return view($viewName, compact('tool', 'relatedTools', 'title', 'description', 'tags'));
         }

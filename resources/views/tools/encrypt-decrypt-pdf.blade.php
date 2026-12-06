@@ -653,46 +653,7 @@
 
 
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-3 sm:px-6 lg:px-8">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @php
-            $faqs = [
-            ['What is the difference between User and Owner password?', 'The User password is required to open and view
-            the PDF. The Owner password grants full access including bypassing any printing, copying, or editing
-            restrictions you have set. If you only set a User password, anyone who knows it gets full access.'],
-            ['What permissions can I restrict?', 'You can independently restrict printing, copying text and images,
-            editing content, and adding annotations or comments. Uncheck any permission to block that action for users
-            who open the PDF with the User password.'],
-            ['Can I decrypt a PDF I no longer have the password for?', 'No — this tool requires the correct password to
-            decrypt a PDF. It cannot bypass or crack passwords.'],
-            ['What does the PDF Info tool show?', 'It returns the page count, file size, PDF version, encryption status,
-            and all embedded metadata including title, author, subject, creator, and creation/modification dates.'],
-            ['Is my PDF safe and private?', 'All uploads use TLS 1.3 / HTTPS encryption in transit. and are permanently
-            deleted
-            after processing. We never read, share or store your content.'],
-            ];
-            @endphp
-            @foreach($faqs as [$q,$a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 
 
 <x-tools-content :tool="$tool" />

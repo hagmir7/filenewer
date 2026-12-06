@@ -386,47 +386,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-6">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @foreach([
-            ['Which LaTeX compilers are supported?', 'Three compilers are available: pdfLaTeX (the standard choice —
-            fast and broadly compatible), LuaLaTeX (best for Unicode content and advanced OpenType font support), and
-            XeLaTeX (ideal for documents that use system-installed fonts). pdfLaTeX is recommended for most
-            documents.'],
-            ['How many compile passes do I need?', 'One pass is fine for simple documents. Two passes (the default)
-            resolves internal cross-references and hyperlinks. Three passes are needed when your document includes a
-            table of contents, bibliography entries, or complex label references that need multiple resolutions.'],
-            ['What happens if my LaTeX has a compile error?', 'If the compiler encounters a fatal error, you will see a
-            descriptive error message. Enable the "Return log" option to receive the full compiler log — this is the
-            most effective way to pinpoint issues like missing packages, undefined commands, or malformed
-            environments.'],
-            ['Can I upload a .tex file with custom packages?', 'Standard LaTeX packages (amsmath, graphicx, hyperref,
-            booktabs, geometry, etc.) are pre-installed on the compile server. Custom or third-party packages not in the
-            TeX Live distribution may not be available and could cause compilation to fail.'],
-            ['Is my LaTeX source safe and private?', 'All uploads use TLS 1.3 / HTTPS encryption in transit. and are
-            permanently
-            deleted after processing. We never read, share, or store your content.'],
-            ] as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 <x-tools-section />
 <style>

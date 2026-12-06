@@ -334,46 +334,7 @@
     </div>
 </section>
 {{-- ══ FAQ ══ --}}
-<section class="py-16 border-t border-fn-text/7 bg-fn-surface">
-    <div class="max-w-3xl mx-auto px-6">
-        <h2 class="text-2xl font-bold tracking-tight mb-8 text-center">{{ __('Frequently Asked Questions') }}</h2>
-        <div class="space-y-3">
-            @foreach([
-            ['What Word elements are converted to LaTeX?', 'Headings 1–6 map to \section, \subsection, \subsubsection,
-            \paragraph, and \subparagraph. Bold becomes \textbf{}, italic \textit{}, underline \underline{},
-            strikethrough \sout{}, and monospace \texttt{}. Bullet lists become itemize, numbered lists enumerate,
-            tables become tabular, and hyperlinks use \href{}.'],
-            ['Which document classes are available?', 'Three classes are supported: article (best for papers and
-            articles without chapters), report (for long documents where Heading 1 maps to \chapter), and book (for full
-            books, also with chapter-level headings).'],
-            ['What do the package and title options do?', 'Enabling "Include packages" adds all necessary \usepackage
-            declarations (inputenc, fontenc, amsmath, graphicx, hyperref, booktabs, etc.). "Include title" adds
-            \maketitle to render the document title. "Table of contents" inserts \tableofcontents after \maketitle.'],
-            ['What font sizes and paper sizes are supported?', 'Font sizes 10pt, 11pt, and 12pt are available. Paper
-            sizes include A4 (default), Letter, Legal, and A3. These are passed directly to the \documentclass
-            options.'],
-            ['Is my Word document safe and private?', 'All uploads use TLS 1.3 / HTTPS encryption in transit. and are
-            permanently
-            deleted after processing. We never read, share, or store your content.'],
-            ] as [$q, $a])
-            <div class="border border-fn-text/8 rounded-xl overflow-hidden">
-                <button type="button"
-                    class="faq-btn w-full flex items-center justify-between px-5 py-4 text-left hover:bg-fn-surface2 transition-colors">
-                    <span class="font-semibold text-sm">{{ __(Str::squish($q)) }}</span>
-                    <svg class="faq-icon w-4 h-4 text-fn-text3 shrink-0 transition-transform duration-200"
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                        stroke-linejoin="round">
-                        <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                </button>
-                <div class="faq-body hidden px-5 pb-4">
-                    <p class="text-fn-text2 text-sm leading-relaxed">{{ __(Str::squish($a)) }}</p>
-                </div>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+
 <x-tools-content :tool="$tool" />
 <x-tools-section />
 <style>
